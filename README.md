@@ -7,7 +7,8 @@ inside openDAW's audio engine, the panel is written in TypeScript. This reposito
 
 1. a testing site, which runs a plugin in openDAW's engine without the studio around it,
 2. the scripts to start and build a plugin,
-3. openDAW's own ports, in [`plugins/`](plugins).
+3. the [manual](skills/opendaw-odplug/manual/README.md) and a skill for AI agents,
+4. openDAW's own ports, in [`plugins/`](plugins).
 
 **This repository takes no pull requests for plugins.** Fork it, build your plugin in your fork and share the finished
 file on the [openDAW Community](https://opendaw.community). The site lists every odPlug shared there and is online at
@@ -34,11 +35,16 @@ npm run site                                       # http://localhost:8140
 `npm run new` starts with an audio effect that has one parameter. The id never changes once you have shared the plugin,
 so choose one that is yours. `npm run build` without a name builds every plugin.
 
-The [plugin docs](https://dev.opendaw.studio/docs/plugins/) explain every file of a plugin. To let an AI agent write it
-with you, teach the agent once:
+The [manual](skills/opendaw-odplug/manual/README.md) explains every file of a plugin, testing, porting and the problems
+others ran into.
+
+## Let an AI agent make it
+
+An agent that works in this folder finds [AGENTS.md](AGENTS.md) and the manual by itself. Describe the plugin you want.
+To teach an agent for every folder, install the skill once:
 
 ```sh
-npx skills add https://dev.opendaw.studio/docs/plugins -g
+npx skills add andremichelle/open-odplugs -g
 ```
 
 ## Test it
@@ -71,9 +77,10 @@ For a new version, raise `version` in `plugin.json`, build, and choose **Upload 
 | Plugin | Description | License |
 |---|---|---|
 | [Tremolo](plugins/tremolo) | The example: two parameters, a panel with a display, a migration from an older version | MIT |
+| [Coopiano](plugins/coopiano) | A modelled piano, ported from Peter Cooper's C++ original. A worker computes the strings and the soundboard | MIT |
 
 ## License
 
-The site, the scripts and Tremolo are MIT ([LICENSE](LICENSE)). The files in [`site/vendor`](site/vendor) come from openDAW
-and are LGPL-3.0-or-later. The site runs on the [openDAW SDK](https://www.npmjs.com/package/@opendaw/studio-sdk), whose
+The site, the scripts, Tremolo and Coopiano are MIT ([LICENSE](LICENSE)). The files in [`site/vendor`](site/vendor) and the
+manual with its skill in [`skills`](skills) come from openDAW and are LGPL-3.0-or-later. The site runs on the [openDAW SDK](https://www.npmjs.com/package/@opendaw/studio-sdk), whose
 studio packages are AGPL-3.0-or-later, so a hosted copy of the site falls under it too. The Rubik font is OFL-1.1. A port keeps the license of its original, named in its folder.

@@ -1,0 +1,110 @@
+[
+    {
+        "type": "box",
+        "class": {
+            "name": "opendaw.coopiano:CoopianoDeviceBox",
+            "fields": {
+                "1": {
+                    "type": "pointer",
+                    "name": "host",
+                    "pointerType": "InstrumentHost",
+                    "mandatory": true
+                },
+                "2": {
+                    "type": "string",
+                    "name": "label"
+                },
+                "3": {
+                    "type": "string",
+                    "name": "icon"
+                },
+                "4": {
+                    "type": "boolean",
+                    "name": "enabled",
+                    "value": true
+                },
+                "5": {
+                    "type": "boolean",
+                    "name": "minimized",
+                    "value": false
+                },
+                "10": {
+                    "type": "float32",
+                    "name": "volume",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": {
+                        "min": -24.0,
+                        "max": 12.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "dB",
+                    "parameter": {
+                        "fractionDigits": 1,
+                        "description": "Volume in dB (-24 to 12, default 0)"
+                    }
+                },
+                "11": {
+                    "type": "float32",
+                    "name": "reverb",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.3,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "description": "Level of the room (0 to 100 %, default 30 %)"
+                    }
+                },
+                "12": {
+                    "type": "float32",
+                    "name": "sustain",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "description": "Position of the sustain pedal (0 is up, 100 % is down, default 0)"
+                    }
+                }
+            }
+        },
+        "pointerRules": {
+            "accepts": [
+                "Device",
+                "Selection",
+                "MetaData",
+                "SideChain"
+            ],
+            "mandatory": false
+        },
+        "tags": {
+            "type": "device",
+            "device-type": "instrument",
+            "content": "notes"
+        }
+    }
+]

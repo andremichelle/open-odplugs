@@ -1,0 +1,17 @@
+[package]
+name = "piano-worker"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[workspace]
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+strip = true

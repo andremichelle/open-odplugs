@@ -1,0 +1,21 @@
+{
+    "id": "opendaw.coopiano",
+    "key": "Coopiano",
+    "version": "1.0.0",
+    "kind": "instrument",
+    "name": "Coopiano",
+    "icon": "Piano",
+    "brief": "Modelled Piano",
+    "description": "Physically modelled piano by Peter Cooper: hammers, strings, soundboard, sympathetic resonance and room",
+    "manual": "",
+    "tags": [
+        "piano",
+        "synth"
+    ],
+    "boxType": "opendaw.coopiano:CoopianoDeviceBox",
+    "module": "opendaw_coopiano.wasm",
+    "editor": "editor.js",
+    "workers": [
+        "piano_worker.wasm"
+    ]
+}
