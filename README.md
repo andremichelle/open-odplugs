@@ -1,0 +1,79 @@
+# open-odplugs
+
+Make plugins for [openDAW](https://opendaw.studio) and test them on your computer.
+
+An odPlug is an instrument, audio effect or MIDI effect in one `.odplug` file: the sound is written in Rust and runs
+inside openDAW's audio engine, the panel is written in TypeScript. This repository holds
+
+1. a testing site, which runs a plugin in openDAW's engine without the studio around it,
+2. the scripts to start and build a plugin,
+3. openDAW's own ports, in [`plugins/`](plugins).
+
+**This repository takes no pull requests for plugins.** Fork it, build your plugin in your fork and share the finished
+file on the [openDAW Community](https://opendaw.community). The site lists every odPlug shared there and is online at
+[odplugs.opendaw.studio](https://odplugs.opendaw.studio). Your own builds show up only in the site on your computer.
+
+## Requirements
+
+1. Node 22 or newer.
+2. Rust nightly: `rustup toolchain install nightly --component rust-src`. A plugin with workers also needs
+   `rustup target add wasm32-unknown-unknown`.
+3. Optional: `wasm-opt` (`brew install binaryen`), it makes the plugin smaller and faster.
+
+## Make a plugin
+
+Fork this repository, clone your fork, then:
+
+```sh
+npm --prefix site install                          # once
+npm run new -- my-gain com.example.gain "My Gain"  # folder, id, name
+npm run build -- my-gain                           # writes plugins/my-gain/dist/com.example.gain-1.0.0.odplug
+npm run site                                       # http://localhost:8140
+```
+
+`npm run new` starts with an audio effect that has one parameter. The id never changes once you have shared the plugin,
+so choose one that is yours. `npm run build` without a name builds every plugin.
+
+The [plugin docs](https://dev.opendaw.studio/docs/plugins/) explain every file of a plugin. To let an AI agent write it
+with you, teach the agent once:
+
+```sh
+npx skills add https://dev.opendaw.studio/docs/plugins -g
+```
+
+## Test it
+
+The site lists the plugins of your checkout above the ones from the Community. A plugin's page shows
+
+- its panel, in the same sandboxed frame openDAW uses,
+- a keyboard for instruments and MIDI effects (mouse, computer keys, MIDI keyboard),
+- the input of an audio effect: microphone, audio file, test tone or noise,
+- every parameter as openDAW sees it, and the messages and errors of the panel.
+
+The page reloads after every build. **Open…** in the header shows any `.odplug` file from your disk.
+
+Some things exist only in openDAW: the sample and soundfont browsers, presets, the clipboard, file pickers, dialogs and
+windows, sidechain sources, modulation and automation. A panel that asks for one of the first gets a refusal, and the page's
+messages name it. Before you share a plugin, install it in openDAW as well (dashboard, **odPlug**, **Install openDAW
+Plugin...**), save a project with it and open it again.
+
+## Share it
+
+1. Sign in to the [openDAW Community](https://opendaw.community) and choose **New plugin**.
+2. Pick the `.odplug` file from your plugin's `dist` folder.
+3. Describe it, choose its license and add the address of its source code, for example your fork.
+4. Confirm that you built it, or ported it as its license allows, and publish.
+
+For a new version, raise `version` in `plugin.json`, build, and choose **Upload new version** on your plugin's page.
+
+## Plugins in this repository
+
+| Plugin | Description | License |
+|---|---|---|
+| [Tremolo](plugins/tremolo) | The example: two parameters, a panel with a display, a migration from an older version | MIT |
+
+## License
+
+The site, the scripts and Tremolo are MIT ([LICENSE](LICENSE)). The files in [`site/vendor`](site/vendor) come from openDAW
+and are LGPL-3.0-or-later. The site runs on the [openDAW SDK](https://www.npmjs.com/package/@opendaw/studio-sdk), whose
+studio packages are AGPL-3.0-or-later, so a hosted copy of the site falls under it too. The Rubik font is OFL-1.1. A port keeps the license of its original, named in its folder.

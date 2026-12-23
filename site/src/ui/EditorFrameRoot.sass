@@ -1,0 +1,44 @@
+@use "@opendaw/plugin-ui/sass/mixins"
+
+html, body
+  height: 100%
+  margin: 0
+  font-size: 16px
+  font-variant-numeric: tabular-nums
+  text-rendering: optimizeLegibility
+  fill: white
+  background: transparent
+  overflow: hidden
+
+body
+  display: flex
+  align-items: flex-start
+
+canvas
+  outline: none
+  image-rendering: pixelated
+
+h1, h2, h3, h4, h5
+  margin: 0
+  font-weight: inherit
+
+*, *::before, *::after
+  box-sizing: border-box
+  user-select: none
+  -webkit-user-select: none
+
+*
+  scrollbar-width: none
+
+.hidden
+  display: none !important
+
+.frame-root
+  display: contents
+
+  h5
+    @include mixins.DeviceLabel
+
+  > *
+    @include mixins.Control
+    flex: none

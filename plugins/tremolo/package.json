@@ -1,0 +1,14 @@
+{
+  "name": "tremolo",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "opendaw-plugin build",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@opendaw/plugin-kit": "^0.0.10",
+    "typescript": "^5.9.2"
+  }
+}

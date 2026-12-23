@@ -1,0 +1,39 @@
+@use "@/colors"
+
+component
+  flex: none
+  align-self: center
+  max-width: 100%
+  display: flex
+  flex-direction: column
+
+  > .titlebar
+    display: flex
+    align-items: center
+    column-gap: 1em
+    padding: 0.25em 0.75em
+    font-size: 0.75rem
+    color: var(--color-dark)
+    border-radius: 0.25em 0.25em 0 0
+    @include colors.panel-background-bright
+
+  > .viewport
+    max-width: 100%
+    min-width: 12em
+    overflow-x: auto
+    overflow-y: hidden
+    font-size: 16px
+    color: var(--color-bright)
+    @include colors.panel-background
+
+    > iframe
+      display: block
+      border: none
+      height: 192px
+      width: 0
+      margin: 0 auto
+
+    > p
+      padding: 1em
+      font-size: 0.75rem
+      color: var(--color-dark)

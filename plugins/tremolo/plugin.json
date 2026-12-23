@@ -1,0 +1,18 @@
+{
+    "id": "acme.tremolo",
+    "key": "Tremolo",
+    "version": "1.1.0",
+    "kind": "audio-effect",
+    "name": "Tremolo",
+    "icon": "Waveform",
+    "brief": "Tremolo",
+    "description": "Modulates the level of the signal with a sine",
+    "manual": "",
+    "tags": [
+        "modulation"
+    ],
+    "boxType": "acme.tremolo:TremoloDeviceBox",
+    "module": "acme_tremolo.wasm",
+    "editor": "editor.js",
+    "migrate": "migrate.js"
+}

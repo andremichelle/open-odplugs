@@ -1,0 +1,45 @@
+@use "@/mixins"
+
+component
+  position: fixed
+  z-index: 9999
+  left: 0
+  top: 0
+
+  &.menu
+    @include mixins.floating
+    flex-direction: column
+    max-height: 80vh
+    overflow-y: auto
+
+    > .entry
+      padding: 0.25em 1.25em
+      white-space: nowrap
+      cursor: pointer
+
+      &.separated
+        border-top: 1px solid rgba(white, 0.08)
+
+      &.checked::before
+        content: "✓"
+        position: absolute
+        left: 0.375em
+
+      &.disabled
+        opacity: 0.4
+        pointer-events: none
+
+      &:hover
+        color: var(--color-blue)
+
+  &.tooltip
+    padding: 0.125em 0.5em
+    font-size: 0.75rem
+    border-radius: 0.25em
+    color: var(--color-bright)
+    background-color: black
+    pointer-events: none
+
+  &.input > input
+    width: 6em
+    font-size: 0.75rem
