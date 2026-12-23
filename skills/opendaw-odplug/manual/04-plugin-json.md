@@ -12,6 +12,7 @@ The manifest. openDAW reads it when the plugin is installed and lists the device
     "icon": "Waveform",
     "brief": "Gain",
     "description": "Changes the level of the signal",
+    "license": "MIT",
     "manual": "",
     "tags": ["utility"],
     "boxType": "com.example.gain:MyGainDeviceBox",
@@ -31,7 +32,8 @@ The manifest. openDAW reads it when the plugin is installed and lists the device
 | `name` | yes | shown in the device browser and on the device |
 | `icon` | yes | the name of one of openDAW's icons |
 | `brief` | yes | a few words in the device browser |
-| `description` | yes | a sentence or two in the device browser |
+| `description` | yes | what it does and how it sounds: shown in the device browser and on its page on the openDAW Community, at most 2000 characters |
+| `license` | no | the license you share it under, see [License](#license) |
 | `manual` | yes | the url of the plugin's manual, `""` without one |
 | `tags` | yes | words the device browser filters by |
 | `boxType` | yes | the device box type in schema.json, `<id>:<Key>DeviceBox` |
@@ -46,6 +48,15 @@ The manifest. openDAW reads it when the plugin is installed and lists the device
 | `shortcuts` | no | the editor's keyboard shortcuts by id |
 | `create` | no | the values a new device starts with |
 | `createBoxes` | no | the plugin's own boxes a new device starts with |
+
+## License
+
+The openDAW Community reads `license` and `description` from this file, they win over what is typed into its form. It
+takes open licenses: `MIT`, `GPL-3.0`, `LGPL-3.0`, `AGPL-3.0`, `MPL-2.0`, `Apache-2.0`, `BSD-3-Clause`, `ISC`, `CC0-1.0`
+and `Unlicense`, the GPL ones also with `-only` or `-or-later`. It refuses a file that names another one. Without
+`license` the form asks for it. A port keeps the license of its original and names the author in `description`.
+
+To change either one on the Community, change it here, raise `version` and upload the new build.
 
 ## File names
 

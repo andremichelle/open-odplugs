@@ -67,7 +67,8 @@ Plugin...**), save a project with it and open it again.
 
 1. Sign in to the [openDAW Community](https://opendaw.community) and choose **New plugin**.
 2. Pick the `.odplug` file from your plugin's `dist` folder.
-3. Describe it, choose its license and add the address of its source code, for example your fork.
+3. Its description and license come from `plugin.json`, the form asks only for what is missing there. Add the address
+   of its source code, for example your fork.
 4. Confirm that you built it, or ported it as its license allows, and publish.
 
 For a new version, raise `version` in `plugin.json`, build, and choose **Upload new version** on your plugin's page.

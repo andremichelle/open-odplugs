@@ -1,12 +1,13 @@
 {
     "id": "opendaw.coopiano",
     "key": "Coopiano",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "kind": "instrument",
     "name": "Coopiano",
     "icon": "Piano",
     "brief": "Modelled Piano",
-    "description": "Physically modelled piano by Peter Cooper: hammers, strings, soundboard, sympathetic resonance and room",
+    "description": "A piano made from physics instead of samples: hammers, strings, soundboard and room are modelled, so every note responds to how hard it is played. Based on coopiano by Peter Cooper.",
+    "license": "MIT",
     "manual": "",
     "tags": [
         "piano",

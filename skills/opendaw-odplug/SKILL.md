@@ -38,7 +38,8 @@ the manual nor in the declarations does not exist.
    and chooses `plugins/<folder>/dist/<id>-<version>.odplug`. Tell them the full path. Raise `version` in plugin.json for
    every build you hand over after the first.
 9. **Share, only when the user asks.** They upload the file themselves on https://opendaw.community (**New plugin**). A
-   port names the original, its author and its license.
+   port names the original and its author in `description`. The Community takes `description` and `license` from
+   `plugin.json`, so fill both in before the build.
 
 ## Rules
 
