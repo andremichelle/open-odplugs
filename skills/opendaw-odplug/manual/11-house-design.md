@@ -41,7 +41,10 @@ output. The editor fills the controls area only.
 ## The body
 
 1. The body is 192 pixels high, with 8 pixels of padding at the top and bottom. The content has exactly 176 pixels.
-2. Make the device as narrow as possible. The panel scrolls sideways and every pixel counts.
+2. Make the device as narrow as possible, but wide enough for its name in the header. The panel scrolls sideways and
+   every pixel counts. The header's icons and buttons take 66 pixels of the editor's width, the name gets the rest: at 11
+   pixels "Coopiano" is 50 pixels wide, so its editor needs at least 116. The testing site does not draw this header,
+   look at the device in openDAW.
 3. The editor never scrolls and never changes its size while it is used.
 4. The width of the root element is `min-content`. A grid with fixed columns measures right. A grid or flex layout
    with `auto` columns can report less than its controls need, give it `width: max-content` then.
@@ -66,7 +69,7 @@ component
    row when it fits into another one.
 3. Text never sets a width. A longer or shorter label must not move a column. For the same reason a knob's title is cut
    with an ellipsis when its column is narrower than the title: give every knob the 56 pixel column. A device with a single
-   column of knobs may be narrower, 48 pixels, when all its titles still show in full.
+   column of knobs makes that column wider, so that the name fits into the header.
 4. Equal controls have equal sizes: two switches the same size, two drop-downs in one row the same width, wide
    enough for the longest choice.
 5. Every row has a fixed height. Nothing that changes while the device runs (a value, a note name, a highlighted
@@ -260,7 +263,7 @@ component
 ## Before you publish
 
 1. Put the device next to the stock device that does the same job and compare: the layout, the kind of controls,
-   title sizes, colours, spacing.
+   title sizes, colours, spacing. The header shows the whole name.
 2. Check every state: each choice selected, the switch on and off, the display idle and busy. Nothing moves.
 3. Look for empty space. A blank cell between controls means the grid has the wrong number of columns. A gap at the
    bottom means the rows are not spread over the height.

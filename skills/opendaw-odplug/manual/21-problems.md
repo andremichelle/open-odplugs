@@ -30,7 +30,8 @@ Symptoms seen while building odPlugs, what caused them and what helps.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| a knob's title ends in an ellipsis | the column is narrower than the title | 56 pixel columns, or 48 for a single column with short titles |
+| a knob's title ends in an ellipsis | the column is narrower than the title | 56 pixel columns, wider when there is only one |
+| the device's name in the header is cut or missing | the editor is narrower than 66 pixels plus the name | a wider column, see [House Design](./11-house-design.md#the-body) |
 | `grid-row` on a control has no effect | some controls draw no box of their own | wrap the control in a `div` and place the `div` |
 | a drop-down is too large | its default size is that of a dialog | `font-size: 12px` on its `button`, see [House Design](./11-house-design.md#controls) |
 | `instanceof` is false for an object of the project | the editor bundles its own copy of the class | use the context's API, `import type` only |

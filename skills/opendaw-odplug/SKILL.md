@@ -51,7 +51,9 @@ the manual nor in the declarations does not exist.
 5. An instrument ends a voice only on its note-off (matched by `id`), a choke or `reset`, never on `DISCONTINUOUS` or a
    transport change: the host sends the note-offs itself. Otherwise the first note of the song and of every loop is lost.
 6. The device panel is the whole editor: 192 pixels high, a grid of 56 pixel cells, the controls of `DefaultFactory`, the
-   colours and fonts of the theme. A bigger window is only for what the panel cannot hold, and never repeats the panel.
+   colours and fonts of the theme. It is as narrow as possible, but wide enough that openDAW's header shows the whole name:
+   66 pixels plus the name (6 pixels a letter is a good start). Check it in openDAW, the testing site draws no header.
+   A bigger window is only for what the panel cannot hold, and never repeats the panel.
 7. Say what you tested and what you did not. What the plugin sounds like is for the user's ears.
 
 When something fails, look into `manual/21-problems.md` first.
