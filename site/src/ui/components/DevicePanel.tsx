@@ -14,6 +14,7 @@ import {Grooves, NoteStreamReceiver} from "@opendaw/studio-adapters"
 import {Pointers} from "@opendaw/studio-enums"
 import {WasmWorker} from "@opendaw/lib-wasm-worker"
 import {PluginSession} from "@/opendaw/PluginSession"
+import {Menu} from "@/ui/components/Menu"
 import {FrameOverlay} from "@/ui/components/FrameOverlay"
 
 const className = Html.adoptStyleSheet(css, "DevicePanel")
@@ -98,6 +99,8 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
     }
     const isMember = (list: ReadonlySet<Box>, uuid: UUID.Bytes): boolean =>
         Array.from(list).some(({address}) => UUID.equals(address.uuid, uuid))
+    const shortcuts = Object.entries(manifest.shortcuts ?? {})
+        .map(([id, {code, ctrl, shift, alt}]) => ({id, shortcut: Shortcut.of(code, {ctrl, shift, alt})}))
     const channel = new MessageChannel()
     const send = (message: FrameProtocol.HostMessage): void => channel.port1.postMessage(message)
     const at = (x: number, y: number) => {
@@ -178,11 +181,14 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
     }
     const openMenu = (id: number, position: { x: number, y: number }, entries: ReadonlyArray<FrameProtocol.MenuData>): void => {
         state.menu.ifSome(menu => menu.terminate())
-        state.menu = Option.wrap(FrameOverlay.menu(entries, position,
-            action => send({type: "menu-action", id, action}), () => {
+        state.menu = Option.wrap(Menu.open(entries, position.x, position.y, {
+            choose: action => send({type: "menu-action", id, action}),
+            closed: () => {
                 state.menu = Option.None
                 send({type: "menu-closed", id})
-            }))
+            },
+            shortcutOf: shortcut => shortcuts.find(({id}) => id === shortcut)?.shortcut.format()
+        }))
     }
     const openWindow = (message: Message<"window">): void => {
         state.window.ifSome(open => open.terminate())
@@ -278,7 +284,7 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
         send({
             type: "sidechains", sidechains: pointers.map(pointer => ({
                 key: pointer.address.toString(), label: isConnected(pointer) ? label : undefined,
-                sources: [{type: "source", label, address: address.decompose()}]
+                sources: [{type: "header", label: "Tracks", color: "orange"}, {type: "source", label, address: address.decompose()}]
             }))
         })
         session.connectSidechain(pointers.some(isConnected))
@@ -336,11 +342,11 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
                 workers.get(message.worker)?.then(worker => worker.terminate(), () => {})
                 workers.delete(message.worker)
                 return
-            case "menu": return openMenu(message.id, at(message.x, message.y), message.entries)
+            case "menu": return openMenu(message.id, at(message.x, message.y + Menu.Padding), message.entries)
             case "menu-close": return state.menu.ifSome(menu => menu.terminate())
             case "context-menu": {
                 const entries = message.sections.flatMap(section => section.type === "entries" ? section.entries : [])
-                if (entries.length > 0) {openMenu(message.id, at(message.clientX, message.clientY), entries)}
+                if (entries.length > 0) {openMenu(message.id, at(message.clientX + Menu.ContextOffset, message.clientY), entries)}
                 return
             }
             case "text-input":
@@ -374,7 +380,7 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
                 titlebar.title = "Right-click for the device menu"
                 titlebar.oncontextmenu = event => {
                     event.preventDefault()
-                    openMenu(id, {x: event.clientX, y: event.clientY}, [...first, ...last])
+                    openMenu(id, {x: event.clientX + Menu.ContextOffset, y: event.clientY}, [...first, ...last])
                 }
                 return
             }
@@ -435,8 +441,7 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
             sources: parameters.map(parameter => ({key: keyOf(parameter), sources: []})),
             sampleRate: session.env.audioContext.sampleRate, development: true, fontFamily: "Rubik", fonts,
             inherited: "font-family: Rubik, sans-serif; font-size: 16px; font-weight: 300; color: var(--color-bright);",
-            shortcuts: Object.entries(manifest.shortcuts ?? {})
-                .map(([id, {code, ctrl, shift, alt}]) => ({id, shortcut: Shortcut.of(code, {ctrl, shift, alt}).toJSON()})),
+            shortcuts: shortcuts.map(({id, shortcut}) => ({id, shortcut: shortcut.toJSON()})),
             view: isDefined(view) ? {kind: "window", name: view.name, input: null} : undefined
         })
         sendGrooves()

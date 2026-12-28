@@ -1,5 +1,6 @@
 import {Terminator} from "@opendaw/lib-std"
 import {createElement, Frag, Router} from "@opendaw/lib-jsx"
+import {IconLibrary} from "@vendor/icon-library.js"
 import {Header} from "@/ui/Header"
 import {HomePage} from "@/ui/pages/HomePage"
 import {CommunityPage, ImportedPage, LocalPage} from "@/ui/pages/PluginPage"
@@ -10,6 +11,7 @@ export const App = () => {
     const terminator = new Terminator()
     return (
         <Frag>
+            <svg width="0" height="0" style={{position: "absolute"}}><IconLibrary/></svg>
             <Header lifecycle={terminator}/>
             <Router<null>
                 runtime={terminator}
