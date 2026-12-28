@@ -76,7 +76,8 @@ For a new version, raise `version` in `plugin.json`, build, and choose **Upload 
 
 Or let your agent upload it: make an agent key on the Community (Settings → Publishing), run `npm run share -- key` in your
 own terminal and paste it there. Then `npm run share -- <folder>` uploads the build. You publish a new plugin yourself in the
-browser, new versions go up with `--publish`. More in [Sharing](skills/opendaw-odplug/manual/22-sharing.md).
+browser, new versions go up with `--publish`. Any other program can use the same agent API over HTTPS.
+More in [Sharing](skills/opendaw-odplug/manual/22-sharing.md).
 
 ## Plugins in this repository
 

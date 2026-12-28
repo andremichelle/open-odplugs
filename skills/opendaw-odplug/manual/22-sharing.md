@@ -35,6 +35,21 @@ It checks the file and prints the account, name, id, version and license. A WebC
 | `--to <address>` | another Community, like a local one at `https://localhost:8090`. It has a key of its own |
 | `--no-open` | prints the address and opens no browser |
 
+## Without the command
+
+Any program can make the same three calls. Each carries the key as `Authorization: Bearer <key>`:
+
+| Call | What it does |
+|---|---|
+| `GET /api/agent/me` | says whose key it is: `{handle, scope}` |
+| `POST /api/agent/plugins/check?source=<https address>` | takes the file as the body (`Content-Type: application/octet-stream`), checks it and publishes nothing. `action` is `new` or `update`, `upload` names the checked file for 30 minutes, and `problem` says why openDAW could not draw the panel, the page has no picture then |
+| `POST /api/agent/plugins` | publishes a checked new version: `{"upload": "<upload>"}`, answers `{path, url}` |
+
+For a new plugin the check answers `confirm`, the address where you publish it yourself. Errors come as `{"error": "…"}` in
+plain words, with status 401 for a missing or removed key, 409 for a version that is on the site already, 422 for a file that
+cannot be read, 429 for more than 6 checks a minute, and 503 while openDAW's studio, which draws the picture of the panel,
+does not answer. After a 503 nothing was uploaded: try again in a few minutes.
+
 ## Before you share
 
 1. `description` and `license` are in [plugin.json](./04-plugin-json.md#license). What the file does not say, the form asks
@@ -43,5 +58,5 @@ It checks the file and prints the account, name, id, version and license. A WebC
    plugin's folder: `npm run build` packs both. Under the GPL and AGPL the source must be available, so push it first and
    give its address with `--source`.
 3. You tested it in openDAW itself, see [Testing](./19-testing.md). The Community asks openDAW to draw the panel for the
-   picture: when the page shows plain knobs instead of your panel, the panel failed there.
+   picture. When your panel fails there, the page has no picture and the check says why. Fix it before you publish.
 4. The id and a published version stay for good. A version is never replaced, so raise `version` for every upload.
