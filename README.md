@@ -55,12 +55,13 @@ The site lists the plugins of your checkout above the ones from the Community. A
   the title above it opens the plugin's entries of the device menu,
 - a keyboard for instruments and MIDI effects (mouse, computer keys, MIDI keyboard),
 - the input of an audio effect: microphone, audio file, test tone or noise,
+- a test kick, which you do not hear, as the source of a sidechain,
 - every parameter as openDAW sees it, and the messages and errors of the panel.
 
 The page reloads after every build. **Open…** in the header shows any `.odplug` file from your disk.
 
 Some things exist only in openDAW: the sample and soundfont browsers, presets, file pickers, dialogs,
-sidechain sources, modulation and automation. A panel that asks for one of the first gets a refusal, and the page's
+modulation and automation. A panel that asks for one of the first gets a refusal, and the page's
 messages name it. Before you share a plugin, install it in openDAW as well (dashboard, **odPlug**, **Install openDAW
 Plugin...**), save a project with it and open it again.
 

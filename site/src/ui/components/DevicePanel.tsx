@@ -266,6 +266,23 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
         if (!isDefined(pointer)) {return}
         editing.modify(() => index === 0 ? pointer.defer() : pointer.refer(Grooves.globalGroove(project)))
     }
+    // the sidechain pointers of the device and its own boxes, here they can take the session's test signal
+    const sidechains = (vertices: ReadonlyArray<Vertex>): ReadonlyArray<PointerField> => vertices.flatMap(vertex =>
+        vertex instanceof PointerField ? vertex.pointerType === Pointers.SideChain ? [vertex] : [] : sidechains(vertex.fields()))
+    const sendSidechains = (): void => {
+        const pointers = sidechains(Array.from(state.members))
+        // the source is an edit of its own, it waits for the end of a drag
+        if (pointers.length === 0 || state.pending) {return}
+        const {label, address} = session.sidechainSource()
+        const isConnected = (pointer: PointerField): boolean => pointer.targetAddress.mapOr(target => target.equals(address), false)
+        send({
+            type: "sidechains", sidechains: pointers.map(pointer => ({
+                key: pointer.address.toString(), label: isConnected(pointer) ? label : undefined,
+                sources: [{type: "source", label, address: address.decompose()}]
+            }))
+        })
+        session.connectSidechain(pointers.some(isConnected))
+    }
     const receive = (message: FrameProtocol.FrameMessage): void => {
         switch (message.type) {
             case "ready":
@@ -423,6 +440,7 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
             view: isDefined(view) ? {kind: "window", name: view.name, input: null} : undefined
         })
         sendGrooves()
+        sendSidechains()
         const transport = (): void => send({
             type: "transport", isPlaying: engine.isPlaying.getValue(), position: engine.position.getValue(),
             bpm: timelineBox.bpm.getValue(), nextBar: undefined
@@ -449,6 +467,7 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
                 if (!pending.update) {return}
                 pending.update = false
                 sendGrooves()
+                sendSidechains()
                 send({type: "updated"})
             }),
             ...parameters.flatMap(parameter => {

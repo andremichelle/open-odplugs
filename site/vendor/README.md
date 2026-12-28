@@ -1,6 +1,6 @@
 # Vendored from openDAW
 
-From https://github.com/andremichelle/openDAW at cc02e70de0d1d0dcd5b4e10ddcf18060b06f732f, LGPL-3.0-or-later, not on npm. Written by
+From https://github.com/andremichelle/openDAW at c4cee9a2f7500625880aec2bacdb4dfd4f05b1af, LGPL-3.0-or-later, not on npm. Written by
 `npm run vendor` (scripts/vendor-frame.mjs), do not edit.
 
 - `frame-runtime.js`: `packages/studio/plugin-frame`, runs a plugin's editor in its sandboxed frame

@@ -45,6 +45,13 @@ export namespace LocalSamples {
             return sum * 0.2
         })
 
+    // a kick drum and the silence up to the next one, 120 a minute
+    export const kick = (sampleRate: number): AudioData => generate(sampleRate, 0.5, (index: number) => {
+        const seconds = index / sampleRate
+        const sweep = 110.0 * 0.03 * (1.0 - Math.exp(-seconds / 0.03))
+        return Math.sin(2.0 * Math.PI * (50.0 * seconds + sweep)) * Math.exp(-seconds / 0.08) * 0.9
+    })
+
     const generate = (sampleRate: number, seconds: number, sample: (index: number) => number): AudioData => {
         const audioData = AudioData.create(sampleRate, Math.round(sampleRate * seconds), 2)
         const [left, right] = audioData.frames

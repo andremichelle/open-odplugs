@@ -32,8 +32,8 @@ npm run site
 
 `http://localhost:8140/local/my-gain` shows the plugin of your checkout in openDAW's engine, in the same sandboxed frame
 openDAW uses. It reloads after every build. It has a keyboard for instruments and MIDI effects, an input for audio
-effects, the parameters as openDAW sees them, and the messages and errors of the panel. The audio starts with the first
-click.
+effects, a test kick (not audible itself) for sidechains, the parameters as openDAW sees them, and the messages and
+errors of the panel. The audio starts with the first click.
 
 Look at the panel, not only at the code:
 
@@ -45,8 +45,7 @@ Look at the panel, not only at the code:
 An agent does this with a headless browser: open the page, wait for `iframe[data-ready="true"]`, take a screenshot and
 look at it. The panel is in the iframe. Titles are cut when an `h5` has a `scrollWidth` larger than its `clientWidth`.
 
-The site has no sample and soundfont browsers, presets, file pickers, dialogs, sidechain sources,
-modulation or automation. Test those in openDAW.
+The site has no sample and soundfont browsers, presets, file pickers, dialogs, modulation or automation. Test those in openDAW.
 
 ## Dropouts and load
 

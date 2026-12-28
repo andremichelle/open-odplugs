@@ -1,6 +1,6 @@
 import {asInstanceOf, isDefined, Option, panic, Terminable, Terminator, UUID} from "@opendaw/lib-std"
 import {AudioData, ClassicWaveform} from "@opendaw/lib-dsp"
-import {DeviceSchemaBox, InstrumentDeviceSchemaBox} from "@opendaw/lib-box"
+import {Address, DeviceSchemaBox, InstrumentDeviceSchemaBox} from "@opendaw/lib-box"
 import {
     AutomatableParameterFieldAdapter, BpmDetector, InstrumentBox, InstrumentFactories, NoteSignal, PluginAdapters,
     PluginDeviceAdapter, PluginDevices, PluginManifest
@@ -22,6 +22,9 @@ export type PluginParameter = AutomatableParameterFieldAdapter<number> | Automat
 
 // Where a MIDI effect's notes go: a sine, or a MIDI output device
 export type NoteOutput = { readonly kind: "sine" } | { readonly kind: "midi", readonly device: MIDIOutput }
+
+// What a sidechain can listen to
+export type SidechainSource = { readonly label: string, readonly address: Address, readonly sample: string }
 
 type Created = {
     readonly audioUnitBox: AudioUnitBox
@@ -86,6 +89,7 @@ export class PluginSession implements Terminable {
     readonly #input: { region: Option<AudioRegionBox>, file: Option<AudioFileBox>, sample: Option<string> } =
         {region: Option.None, file: Option.None, sample: Option.None}
     readonly #output: { instrument: Option<InstrumentBox> }
+    readonly #sidechain: { source: Option<SidechainSource>, connected: boolean } = {source: Option.None, connected: false}
 
     readonly kind: PluginKind
     readonly audioUnitBox: AudioUnitBox
@@ -167,12 +171,12 @@ export class PluginSession implements Terminable {
     // others are a looped sample on the track.
     async setInput(kind: InputKind, file?: { name: string, buffer: AudioBuffer }): Promise<void> {
         this.#clearInput()
-        if (kind === "microphone") {
-            this.#capture().ifSome(capture => capture.monitoringMode = "effects")
+        if (kind === "microphone") {this.#capture().ifSome(capture => capture.monitoringMode = "effects")}
+        const audioData = this.#signalOf(kind, file)
+        if (audioData.isEmpty()) {
+            if (this.#sidechain.connected) {this.engine.play()}
             return
         }
-        const audioData = this.#signalOf(kind, file)
-        if (audioData.isEmpty()) {return}
         const sample = LocalSamples.add(kind === "file" && isDefined(file) ? file.name : kind, audioData.unwrap())
         const {project} = this
         project.editing.modify(() => {
@@ -196,6 +200,44 @@ export class PluginSession implements Terminable {
         await project.engine.queryLoadingComplete()
         project.engine.setPosition(0)
         project.engine.play()
+    }
+
+    // A looped kick on a muted track of its own, made when first asked for. A sidechain takes it before the mute.
+    sidechainSource(): SidechainSource {
+        return this.#sidechain.source.match({
+            some: source => source,
+            none: () => {
+                const {project} = this
+                const label = "Test kick"
+                const sample = LocalSamples.add(label, LocalSamples.kick(this.env.audioContext.sampleRate))
+                const source = project.editing.modify((): SidechainSource => {
+                    const {audioUnitBox, instrumentBox, trackBox} = project.api.createInstrument(InstrumentFactories.Tape, {name: label})
+                    audioUnitBox.mute.setValue(true)
+                    const audioFileBox = AudioFileBox.create(project.boxGraph, UUID.parse(sample.uuid), box => {
+                        box.fileName.setValue(sample.name)
+                        box.endInSeconds.setValue(sample.duration)
+                    })
+                    const region = project.api.createNotStretchedRegion({
+                        boxGraph: project.boxGraph, targetTrack: trackBox, audioFileBox, sample, position: 0
+                    })
+                    region.duration.setValue(3600.0)
+                    return {label, address: instrumentBox.address, sample: sample.uuid}
+                }, false).unwrap("Could not create the sidechain source")
+                this.#sidechain.source = Option.wrap(source)
+                return source
+            }
+        })
+    }
+
+    // the kick needs the transport, which an effect without a looped input leaves stopped
+    connectSidechain(connected: boolean): void {
+        if (this.#sidechain.connected === connected) {return}
+        this.#sidechain.connected = connected
+        if (connected) {
+            if (!this.engine.isPlaying.getValue()) {this.engine.play()}
+        } else if (this.kind === "audio-effect" && this.#input.region.isEmpty()) {
+            this.engine.stop()
+        }
     }
 
     #signalOf(kind: InputKind, file?: { name: string, buffer: AudioBuffer }): Option<AudioData> {
@@ -231,6 +273,7 @@ export class PluginSession implements Terminable {
 
     terminate(): void {
         this.#clearInput()
+        this.#sidechain.source.ifSome(({sample}) => LocalSamples.remove(sample))
         this.#terminator.terminate()
     }
 }
