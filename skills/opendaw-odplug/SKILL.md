@@ -37,7 +37,10 @@ the manual nor in the declarations does not exist.
 8. **Install.** In https://opendaw.studio the user opens the dashboard's odPlug tab, clicks **Install openDAW Plugin...**
    and chooses `plugins/<folder>/dist/<id>-<version>.odplug`. Tell them the full path. Raise `version` in plugin.json for
    every build you hand over after the first.
-9. **Share, only when the user asks.** They upload the file themselves on https://opendaw.community (**New plugin**). A
+9. **Share, only when the user asks.** `npm run share -- <folder>` uploads the file to
+   https://opendaw.community with the user's agent key; read `manual/22-sharing.md` first. A new plugin opens in the browser
+   and the user publishes it there. `--publish` publishes a new version at once: use it only when the user asked in this
+   conversation to publish this version. Never ask for the key, read its file or let the user paste it into the chat. A
    port names the original and its author in `description`. The Community takes `description` and `license` from
    `plugin.json`, so fill both in before the build.
 

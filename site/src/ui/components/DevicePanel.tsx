@@ -5,12 +5,13 @@ import {IconLibrary} from "@vendor/icon-library.js"
 import {FrameProtocol, FrameTasks} from "@vendor/FrameProtocol"
 import WasmWorkerUrl from "@opendaw/lib-wasm-worker/worker.js?worker&url"
 import {
-    Arrays, ControlSource, isDefined, Lifecycle, Option, Procedure, Terminable, Terminator, tryCatch, UUID
+    Arrays, ControlSource, isDefined, Lifecycle, Notifier, Option, panic, Procedure, Terminable, Terminator, tryCatch, UUID
 } from "@opendaw/lib-std"
 import {createElement} from "@opendaw/lib-jsx"
-import {AnimationFrame, Events, Html} from "@opendaw/lib-dom"
-import {Address, applyUpdateTasks, Box, PointerField, PrimitiveField, PrimitiveType, SchemaRegistry, UpdateTasks} from "@opendaw/lib-box"
-import {NoteStreamReceiver} from "@opendaw/studio-adapters"
+import {AnimationFrame, Dragging, Events, Html, Shortcut} from "@opendaw/lib-dom"
+import {Address, applyUpdateTasks, Box, PointerField, PrimitiveField, PrimitiveType, SchemaRegistry, UpdateTasks, Vertex} from "@opendaw/lib-box"
+import {Grooves, NoteStreamReceiver} from "@opendaw/studio-adapters"
+import {Pointers} from "@opendaw/studio-enums"
 import {WasmWorker} from "@opendaw/lib-wasm-worker"
 import {PluginSession} from "@/opendaw/PluginSession"
 import {FrameOverlay} from "@/ui/components/FrameOverlay"
@@ -21,7 +22,11 @@ const CSP = "default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'un
 
 type Message<T extends FrameProtocol.FrameMessage["type"]> = Extract<FrameProtocol.FrameMessage, { type: T }>
 
-type Construct = { lifecycle: Lifecycle, session: PluginSession, log: Procedure<string> }
+// `window` shows a view the plugin opened with `ui.window` in place of the device panel's editor
+type Construct = { lifecycle: Lifecycle, session: PluginSession, log: Procedure<string>, window?: Message<"window"> }
+
+// what the plugins copied, by type, and the frames that watch it
+const clipboard = {entries: new Map<string, string>(), changed: new Notifier<string>()}
 
 const inline = (source: string, tag: string): string => source.replace(new RegExp(`</(${tag})`, "gi"), "<\\/$1")
 
@@ -42,15 +47,16 @@ const loadFonts = (): Promise<ReadonlyArray<FrameProtocol.Font>> => Promise.all(
 // The plugin's editor as openDAW's device panel shows it: in the studio's sandboxed frame, which edits the device
 // through messages. What needs the studio around it (sample and soundfont browsers, presets, dialogs) is refused
 // and noted in the page's messages.
-export const DevicePanel = ({lifecycle, session, log}: Construct) => {
+export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) => {
     const {project, device, adapter, plugin, engine, audioUnitBox} = session
     const {manifest} = plugin
     const {graph} = device
     const {editing, timelineBox, liveStreamReceiver} = project
     const viewport: HTMLElement = <div className="viewport"/>
+    const titlebar: HTMLElement = <div className="titlebar"><span>{view?.title ?? "Device panel"}</span></div>
     const element: HTMLElement = (
         <div className={className}>
-            <div className="titlebar"><span>Device panel</span></div>
+            {titlebar}
             {viewport}
         </div>
     )
@@ -63,6 +69,10 @@ export const DevicePanel = ({lifecycle, session, log}: Construct) => {
     const parameters = session.parameters()
     const keyOf = ({field: {address: {fieldKeys}}}: typeof parameters[number]): string => FrameProtocol.keyOf(fieldKeys)
     const frame: HTMLIFrameElement = <iframe sandbox="allow-scripts" title={`${manifest.name} editor`}/>
+    if (isDefined(view)) {
+        frame.style.width = `${view.width}px`
+        frame.style.height = `${view.height}px`
+    }
     const terminator = lifecycle.own(new Terminator())
     const streams = new Map<number, Terminable>()
     const workers = new Map<number, Promise<WasmWorker>>()
@@ -72,8 +82,8 @@ export const DevicePanel = ({lifecycle, session, log}: Construct) => {
     const touched = new Map<string, Address>()
     const state: {
         members: ReadonlySet<Box>, applying: boolean, pending: boolean, menu: Option<Terminable>, tooltip: Option<Terminable>,
-        notes: Option<Terminable>
-    } = {members: new Set(), applying: false, pending: false, menu: Option.None, tooltip: Option.None, notes: Option.None}
+        notes: Option<Terminable>, window: Option<Terminable>
+    } = {members: new Set(), applying: false, pending: false, menu: Option.None, tooltip: Option.None, notes: Option.None, window: Option.None}
     // the device box and the plugin's own boxes pointing into it, directly or through another
     const members = (): ReadonlySet<Box> => {
         const found = new Set<Box>([device])
@@ -172,6 +182,33 @@ export const DevicePanel = ({lifecycle, session, log}: Construct) => {
                 send({type: "menu-closed", id})
             }))
     }
+    const openWindow = (message: Message<"window">): void => {
+        state.window.ifSome(open => open.terminate())
+        const owner = new Terminator()
+        const content: HTMLElement = <DevicePanel lifecycle={owner} session={session} log={log} window={message}/>
+        const close = (): void => {
+            owner.terminate()
+            content.remove()
+            state.window = Option.None
+        }
+        const bar = content.querySelector<HTMLElement>(".titlebar") ?? panic("No title bar")
+        bar.append(<button type="button" className="close" onclick={close}>Close</button>)
+        owner.own(Dragging.attach(bar, event => {
+            if (event.target instanceof HTMLButtonElement) {return Option.None}
+            const {left, top} = content.getBoundingClientRect()
+            return Option.wrap({
+                update: ({clientX, clientY}: Dragging.Event) => {
+                    content.style.left = `${left + clientX - event.clientX}px`
+                    content.style.top = `${Math.max(0, top + clientY - event.clientY)}px`
+                }
+            })
+        }))
+        content.classList.add("window")
+        document.body.append(content)
+        content.style.left = `${Math.max(0, (innerWidth - message.width) / 2)}px`
+        content.style.top = `${Math.max(0, (innerHeight - message.height - bar.offsetHeight) / 2)}px`
+        state.window = Option.wrap({terminate: close})
+    }
     const hideTooltip = (): void => {
         state.tooltip.ifSome(tooltip => tooltip.terminate())
         state.tooltip = Option.None
@@ -196,9 +233,34 @@ export const DevicePanel = ({lifecycle, session, log}: Construct) => {
                 return send({type: "service-result", id: message.id, samples: [], error: "Not available here"})
             case "read-soundfont": return send({type: "soundfont", id: message.id, bank: undefined, error: "Not available here"})
             case "save-preset": return send({type: "preset-saved", id: message.id, error: "Not available here"})
-            case "clipboard-read": return send({type: "clipboard-data", id: message.id, json: undefined})
             case "bytes-read": return send({type: "bytes", id: message.id, data: undefined})
         }
+    }
+    const sendClipboard = (entryType: string): void => {
+        const json = clipboard.entries.get(entryType)
+        if (isDefined(json)) {send({type: "clipboard", entryType, json})}
+    }
+    // the device's groove pointers, here they can take the project's shuffle or none
+    const grooves = (vertices: ReadonlyArray<Vertex> = device.fields()): ReadonlyArray<PointerField> => vertices.flatMap(vertex =>
+        vertex instanceof PointerField ? vertex.pointerType === Pointers.Groove ? [vertex] : [] : grooves(vertex.fields()))
+    const sendGrooves = (): void => {
+        const pointers = grooves()
+        if (pointers.length === 0) {return}
+        const shuffle = Grooves.globalGroove(project)
+        send({
+            type: "grooves", grooves: pointers.map(pointer => {
+                const chosen = pointer.nonEmpty()
+                return {
+                    key: pointer.address.toString(), name: chosen ? shuffle.label.getValue() : "None",
+                    entries: [{label: "None", checked: !chosen, action: 0}, {label: shuffle.label.getValue(), checked: chosen, action: 0}]
+                }
+            })
+        })
+    }
+    const chooseGroove = ({key, path: [index]}: Message<"groove-choose">): void => {
+        const pointer = grooves().find(({address}) => address.toString() === key)
+        if (!isDefined(pointer)) {return}
+        editing.modify(() => index === 0 ? pointer.defer() : pointer.refer(Grooves.globalGroove(project)))
     }
     const receive = (message: FrameProtocol.FrameMessage): void => {
         switch (message.type) {
@@ -206,6 +268,7 @@ export const DevicePanel = ({lifecycle, session, log}: Construct) => {
                 frame.dataset.ready = "true"
                 return log("Editor ready")
             case "size":
+                if (isDefined(view)) {return}
                 frame.style.width = `${Math.min(4096, message.width)}px`
                 return
             case "transaction": return transaction(message)
@@ -284,11 +347,26 @@ export const DevicePanel = ({lifecycle, session, log}: Construct) => {
             case "key":
                 window.dispatchEvent(new KeyboardEvent(message.kind, message.init))
                 return
+            case "header": return log(`The editor puts "${message.label}" into the device's header, it belongs into the body`)
+            case "device-menu": {
+                const {id, first, last} = message
+                titlebar.title = "Right-click for the device menu"
+                titlebar.oncontextmenu = event => {
+                    event.preventDefault()
+                    openMenu(id, {x: event.clientX, y: event.clientY}, [...first, ...last])
+                }
+                return
+            }
+            case "window": return openWindow(message)
+            case "groove-choose": return chooseGroove(message)
+            case "clipboard-watch": return sendClipboard(message.entryType)
+            case "clipboard-write":
+                clipboard.entries.set(message.entryType, message.json)
+                return clipboard.changed.notify(message.entryType)
+            case "clipboard-read":
+                return send({type: "clipboard-data", id: message.id, json: clipboard.entries.get(message.entryType)})
             // the studio's own places, nothing to show here
             case "wheel":
-            case "device-menu":
-            case "header":
-            case "clipboard-watch":
             case "clipboard-result":
             case "notifier-progress":
             case "notifier-update":
@@ -336,8 +414,11 @@ export const DevicePanel = ({lifecycle, session, log}: Construct) => {
             sources: parameters.map(parameter => ({key: keyOf(parameter), sources: []})),
             sampleRate: session.env.audioContext.sampleRate, development: true, fontFamily: "Rubik", fonts,
             inherited: "font-family: Rubik, sans-serif; font-size: 16px; font-weight: 300; color: var(--color-bright);",
-            shortcuts: [], view: undefined
+            shortcuts: Object.entries(manifest.shortcuts ?? {})
+                .map(([id, {code, ctrl, shift, alt}]) => ({id, shortcut: Shortcut.of(code, {ctrl, shift, alt}).toJSON()})),
+            view: isDefined(view) ? {kind: "window", name: view.name, input: null} : undefined
         })
+        sendGrooves()
         const transport = (): void => send({
             type: "transport", isPlaying: engine.isPlaying.getValue(), position: engine.position.getValue(),
             bpm: timelineBox.bpm.getValue(), nextBar: undefined
@@ -352,6 +433,7 @@ export const DevicePanel = ({lifecycle, session, log}: Construct) => {
         })
         send({type: "wheel-controls", enabled: false})
         terminator.ownAll(
+            clipboard.changed.subscribe(sendClipboard),
             engine.isPlaying.subscribe(transport),
             engine.position.subscribe(transport),
             timelineBox.bpm.subscribe(() => {
@@ -362,6 +444,7 @@ export const DevicePanel = ({lifecycle, session, log}: Construct) => {
             AnimationFrame.add(() => {
                 if (!pending.update) {return}
                 pending.update = false
+                sendGrooves()
                 send({type: "updated"})
             }),
             ...parameters.flatMap(parameter => {
@@ -389,6 +472,7 @@ export const DevicePanel = ({lifecycle, session, log}: Construct) => {
             channel.port1.close()
             hideTooltip()
             state.menu.ifSome(menu => menu.terminate())
+            state.window.ifSome(open => open.terminate())
             state.notes.ifSome(subscription => subscription.terminate())
             streams.forEach(stream => stream.terminate())
             calls.forEach(controller => controller.abort())

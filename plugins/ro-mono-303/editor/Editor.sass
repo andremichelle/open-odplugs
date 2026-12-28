@@ -1,0 +1,27 @@
+component
+  position: relative
+  width: 436px
+  height: 192px
+  padding: 0
+  outline: none
+  overflow: hidden
+
+  canvas
+    display: block
+    width: 100%
+    height: 100%
+
+  div.control, div.lamp
+    position: absolute
+
+  div.lamp
+    pointer-events: none
+
+  div.control > div.half
+    position: absolute
+    top: 0
+    width: 50%
+    height: 100%
+
+    &:last-child
+      left: 50%

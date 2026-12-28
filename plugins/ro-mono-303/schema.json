@@ -1,0 +1,437 @@
+[
+    {
+        "type": "box",
+        "class": {
+            "name": "opendaw.ro-mono-303:RoMono303DeviceBox",
+            "fields": {
+                "1": {
+                    "type": "pointer",
+                    "name": "host",
+                    "pointerType": "InstrumentHost",
+                    "mandatory": true
+                },
+                "2": {
+                    "type": "string",
+                    "name": "label"
+                },
+                "3": {
+                    "type": "string",
+                    "name": "icon"
+                },
+                "4": {
+                    "type": "boolean",
+                    "name": "enabled",
+                    "value": true
+                },
+                "5": {
+                    "type": "boolean",
+                    "name": "minimized",
+                    "value": false
+                },
+                "10": {
+                    "type": "float32",
+                    "name": "tuning",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": {
+                        "min": -7.0,
+                        "max": 7.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "st",
+                    "parameter": {
+                        "name": "Tuning",
+                        "fractionDigits": 2,
+                        "anchor": 0.5,
+                        "description": "Pitch in semitones (-7 to 7, default 0)"
+                    }
+                },
+                "11": {
+                    "type": "float32",
+                    "name": "cutoff",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 5.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Cut Off Freq",
+                        "fractionDigits": 2,
+                        "description": "Cutoff of the filter (0 to 10, default 5)"
+                    }
+                },
+                "12": {
+                    "type": "float32",
+                    "name": "resonance",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 5.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Resonance",
+                        "fractionDigits": 2,
+                        "description": "Resonance of the filter (0 to 10, default 5)"
+                    }
+                },
+                "13": {
+                    "type": "float32",
+                    "name": "envMod",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 5.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Env Mod",
+                        "fractionDigits": 2,
+                        "description": "How far the envelope opens the filter (0 to 10, default 5)"
+                    }
+                },
+                "14": {
+                    "type": "float32",
+                    "name": "decay",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 5.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Decay",
+                        "fractionDigits": 2,
+                        "description": "Decay of the filter's envelope, accented notes always have the shortest (0 to 10, default 5)"
+                    }
+                },
+                "15": {
+                    "type": "float32",
+                    "name": "accent",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 5.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Accent",
+                        "fractionDigits": 2,
+                        "description": "Strength of the accent, which notes from velocity 100 (79 %) have (0 to 10, default 5)"
+                    }
+                },
+                "16": {
+                    "type": "float32",
+                    "name": "volume",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 7.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Volume",
+                        "fractionDigits": 2,
+                        "description": "Volume (0 is off, to 10, default 7)"
+                    }
+                },
+                "17": {
+                    "type": "int32",
+                    "name": "waveform",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": 0,
+                        "max": 1
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Waveform",
+                        "labels": [
+                            "Saw",
+                            "Square"
+                        ],
+                        "description": "Waveform of the oscillator (0 Saw, 1 Square)"
+                    }
+                },
+                "18": {
+                    "type": "int32",
+                    "name": "unit",
+                    "value": 0,
+                    "constraints": {
+                        "min": 0,
+                        "max": 4
+                    },
+                    "unit": "",
+                    "description": "The TB-303 whose parts it plays with (0 Factory, 1 Adolf, 2 AV-RE303, 3 Din Sync, 4 Kai Tracid)"
+                },
+                "19": {
+                    "type": "int32",
+                    "name": "pattern",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": {
+                        "min": 0,
+                        "max": 8
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Pattern",
+                        "labels": [
+                            "Off",
+                            "1",
+                            "2",
+                            "3",
+                            "4",
+                            "5",
+                            "6",
+                            "7",
+                            "8"
+                        ],
+                        "description": "The pattern that plays with the transport (0 off, only notes play it, 1 to 8). Held notes transpose it from C2"
+                    }
+                },
+                "20": {
+                    "type": "int32",
+                    "name": "rate",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 2,
+                    "constraints": {
+                        "min": 0,
+                        "max": 3
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Step",
+                        "labels": [
+                            "1/8",
+                            "1/8T",
+                            "1/16",
+                            "1/32"
+                        ],
+                        "description": "Length of a step (0 1/8, 1 1/8 triplet, 2 1/16, 3 1/32)"
+                    }
+                },
+                "21": {
+                    "type": "array",
+                    "name": "patterns",
+                    "length": 8,
+                    "element": {
+                        "type": "object",
+                        "name": "pattern",
+                        "class": {
+                            "name": "Pattern",
+                            "fields": {
+                                "1": {
+                                    "type": "int32",
+                                    "name": "length",
+                                    "value": 16,
+                                    "constraints": {
+                                        "min": 1,
+                                        "max": 16
+                                    },
+                                    "unit": "",
+                                    "description": "Steps until it repeats (1 to 16)"
+                                },
+                                "2": {
+                                    "type": "array",
+                                    "name": "notes",
+                                    "length": 16,
+                                    "description": "Semitones above C (0 to 12)",
+                                    "element": {
+                                        "type": "int32",
+                                        "name": "note",
+                                        "value": 0,
+                                        "constraints": {
+                                            "min": 0,
+                                            "max": 12
+                                        },
+                                        "unit": ""
+                                    }
+                                },
+                                "3": {
+                                    "type": "array",
+                                    "name": "octaves",
+                                    "length": 16,
+                                    "description": "Octave down or up (-1 to 1)",
+                                    "element": {
+                                        "type": "int32",
+                                        "name": "octave",
+                                        "value": 0,
+                                        "constraints": {
+                                            "min": -1,
+                                            "max": 1
+                                        },
+                                        "unit": ""
+                                    }
+                                },
+                                "4": {
+                                    "type": "array",
+                                    "name": "gates",
+                                    "length": 16,
+                                    "description": "1 plays the step, 0 is a rest",
+                                    "element": {
+                                        "type": "int32",
+                                        "name": "gate",
+                                        "value": 0,
+                                        "constraints": {
+                                            "min": 0,
+                                            "max": 1
+                                        },
+                                        "unit": ""
+                                    }
+                                },
+                                "5": {
+                                    "type": "array",
+                                    "name": "accents",
+                                    "length": 16,
+                                    "description": "1 accents the step",
+                                    "element": {
+                                        "type": "int32",
+                                        "name": "accent",
+                                        "value": 0,
+                                        "constraints": {
+                                            "min": 0,
+                                            "max": 1
+                                        },
+                                        "unit": ""
+                                    }
+                                },
+                                "6": {
+                                    "type": "array",
+                                    "name": "slides",
+                                    "length": 16,
+                                    "description": "1 slides into the next step",
+                                    "element": {
+                                        "type": "int32",
+                                        "name": "slide",
+                                        "value": 0,
+                                        "constraints": {
+                                            "min": 0,
+                                            "max": 1
+                                        },
+                                        "unit": ""
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "22": {
+                    "type": "pointer",
+                    "name": "groove",
+                    "pointerType": "Groove",
+                    "mandatory": false,
+                    "fallback": false
+                }
+            }
+        },
+        "pointerRules": {
+            "accepts": [
+                "Device",
+                "Selection",
+                "MetaData",
+                "SideChain"
+            ],
+            "mandatory": false
+        },
+        "tags": {
+            "type": "device",
+            "device-type": "instrument",
+            "content": "notes"
+        }
+    }
+]

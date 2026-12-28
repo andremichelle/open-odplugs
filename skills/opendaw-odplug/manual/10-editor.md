@@ -294,8 +294,11 @@ ui.deviceMenu(() => [{
 }], {last: true})
 ```
 
-`ui.header(element)` places an element in the device's header beside its name. It is reserved for the button that
-opens the plugin's bigger editor window: parameters and mode switches like Mono and Poly go into the body. Call `deviceMenu` and `header` on the editor's own context, not on a scope's or a window's.
+Call `deviceMenu` on the editor's own context, not on a scope's or a window's.
+
+`ui.header(element)` places an element in the device's header beside its name. Do not use it: the header belongs to
+openDAW, see [House Design](./11-house-design.md#what-opendaw-draws). The button that opens the plugin's bigger editor
+window goes into the body.
 
 `ui.notify(message, icon, origin)` shows the studio's notification, placed at `origin` when given.
 
@@ -349,8 +352,7 @@ export const ZoneWindow = (context: PluginEditorContext): HTMLElement => <div cl
 
 export default (context: PluginEditorContext): HTMLElement => {
     const open = (): void => context.ui.window({title: "Zones", icon: "Waveform", width: 960, height: 540}, ZoneWindow)
-    context.ui.header(DefaultFactory.of(context).button("Editor", open, {framed: false, color: "green"}))
-    return <div className={className}/>
+    return <div className={className}>{DefaultFactory.of(context).button("Editor", open)}</div>
 }
 ```
 
@@ -546,6 +548,9 @@ lifecycle.own(context.shortcuts.on(list, "delete-lane", () => focused().mapOr(la
 ```
 
 The studio's transport and undo keys keep working while the editor holds the focus.
+
+openDAW up to December 2026 throws in `context.shortcuts.on` for every plugin that is not its own, which stops the panel.
+Catch it, see [Problems](./21-problems.md#the-panel).
 
 ## Lifecycle and scopes
 

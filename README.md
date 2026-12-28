@@ -51,15 +51,16 @@ npx skills add andremichelle/open-odplugs -g
 
 The site lists the plugins of your checkout above the ones from the Community. A plugin's page shows
 
-- its panel, in the same sandboxed frame openDAW uses,
+- its panel, in the same sandboxed frame openDAW uses, with its window. A right-click on
+  the title above it opens the plugin's entries of the device menu,
 - a keyboard for instruments and MIDI effects (mouse, computer keys, MIDI keyboard),
 - the input of an audio effect: microphone, audio file, test tone or noise,
 - every parameter as openDAW sees it, and the messages and errors of the panel.
 
 The page reloads after every build. **Open…** in the header shows any `.odplug` file from your disk.
 
-Some things exist only in openDAW: the sample and soundfont browsers, presets, the clipboard, file pickers, dialogs and
-windows, sidechain sources, modulation and automation. A panel that asks for one of the first gets a refusal, and the page's
+Some things exist only in openDAW: the sample and soundfont browsers, presets, file pickers, dialogs,
+sidechain sources, modulation and automation. A panel that asks for one of the first gets a refusal, and the page's
 messages name it. Before you share a plugin, install it in openDAW as well (dashboard, **odPlug**, **Install openDAW
 Plugin...**), save a project with it and open it again.
 
@@ -73,15 +74,21 @@ Plugin...**), save a project with it and open it again.
 
 For a new version, raise `version` in `plugin.json`, build, and choose **Upload new version** on your plugin's page.
 
+Or let your agent upload it: make an agent key on the Community (Settings → Publishing), run `npm run share -- key` in your
+own terminal and paste it there. Then `npm run share -- <folder>` uploads the build. You publish a new plugin yourself in the
+browser, new versions go up with `--publish`. More in [Sharing](skills/opendaw-odplug/manual/22-sharing.md).
+
 ## Plugins in this repository
 
 | Plugin | Description | License |
 |---|---|---|
 | [Tremolo](plugins/tremolo) | The example: two parameters, a panel with a display, a migration from an older version | MIT |
 | [Coopiano](plugins/coopiano) | A modelled piano, ported from Peter Cooper's C++ original. A worker computes the strings and the soundboard | MIT |
+| [Ro Mono 303](plugins/ro-mono-303) | The voice of a TB-303, computed from its circuit, ported from ro-mono-303 of Lemus. With a pattern sequencer, a window with the whole machine, grooves, a clipboard, shortcuts and a script module | AGPL-3.0 |
 
 ## License
 
-The site, the scripts, Tremolo and Coopiano are MIT ([LICENSE](LICENSE)). The files in [`site/vendor`](site/vendor) and the
+The site, the scripts, Tremolo and Coopiano are MIT ([LICENSE](LICENSE)). Ro Mono 303 is AGPL-3.0
+([LICENSE](plugins/ro-mono-303/LICENSE)). The files in [`site/vendor`](site/vendor) and the
 manual with its skill in [`skills`](skills) come from openDAW and are LGPL-3.0-or-later. The site runs on the [openDAW SDK](https://www.npmjs.com/package/@opendaw/studio-sdk), whose
 studio packages are AGPL-3.0-or-later, so a hosted copy of the site falls under it too. The Rubik font is OFL-1.1. A port keeps the license of its original, named in its folder.

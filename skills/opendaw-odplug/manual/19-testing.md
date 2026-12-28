@@ -45,7 +45,7 @@ Look at the panel, not only at the code:
 An agent does this with a headless browser: open the page, wait for `iframe[data-ready="true"]`, take a screenshot and
 look at it. The panel is in the iframe. Titles are cut when an `h5` has a `scrollWidth` larger than its `clientWidth`.
 
-The site has no sample and soundfont browsers, presets, clipboard, file pickers, dialogs, windows, sidechain sources,
+The site has no sample and soundfont browsers, presets, file pickers, dialogs, sidechain sources,
 modulation or automation. Test those in openDAW.
 
 ## Dropouts and load

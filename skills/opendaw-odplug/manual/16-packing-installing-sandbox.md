@@ -15,7 +15,8 @@
 5. The migration, everything bundled, it runs without any library of openDAW.
 
 Then it packs `plugin.json`, `schema.json` and the built files into `dist/<id>-<version>.odplug`, a `.tar.gz` with
-the files flat, by their names. The archive holds nothing else.
+the files flat, by their names. `npm run build` in this repository's root adds `LICENSE` and `NOTICE.md` when the
+plugin's folder has them, openDAW ignores them. The archive holds nothing else.
 
 ## Installing
 

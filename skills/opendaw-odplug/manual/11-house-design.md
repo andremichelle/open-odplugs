@@ -35,8 +35,12 @@ output. The editor fills the controls area only.
 2. No output meter. openDAW meters every device. Draw a meter only for a value openDAW does not show, like gain
    reduction.
 3. No preset selector. The header has one.
-4. The header is reserved for the button that opens a bigger editor window (`ui.header`). Parameters and mode
-   switches like Mono and Poly stay in the body.
+4. The header belongs to openDAW, a plugin puts nothing into it: no Editor button, no Menu button, no parameters and no
+   mode switches like Mono and Poly. The button that opens a bigger editor window sits in the body, drawn like the
+   plugin's other controls. Do not call `ui.header`.
+5. A plugin draws no button for its menu. Entries added with `ui.deviceMenu` appear in the menu every device has. Put
+   only rare choices there, what is needed while playing gets a control in the body. A right-click on the panel opens the
+   same entries: `ui.contextMenu(panel, entries)`.
 
 ## The body
 

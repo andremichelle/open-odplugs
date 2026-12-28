@@ -6,6 +6,7 @@
   "scripts": {
     "new": "node scripts/new.mjs",
     "build": "node scripts/build.mjs",
+    "share": "node scripts/share.mjs",
     "site": "npm --prefix site run dev"
   }
 }

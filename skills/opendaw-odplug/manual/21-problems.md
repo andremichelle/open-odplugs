@@ -23,6 +23,7 @@ Symptoms seen while building odPlugs, what caused them and what helps.
 | the first notes of an exported file are missing | the results of the worker were not taken over yet | while a note waits, take over all parts that are done |
 | an export takes much longer than before | background jobs that fill a cache, the export waits for each | stop filling when jobs come back within one block |
 | two exports of a project differ | a random seed from outside the project, or sound that depends on when a job was done | seed from the device's uuid or a field, wait for the exact result when it comes at once |
+| `reset` or `init` takes far longer than a block in a port of a circuit model | the original runs the circuit for a while until its capacitors are charged | run it once in a native build, store the settled state as constants and copy it, and test that it plays like a warmed up one |
 | the sound stops and the engine restarts | a panic, for example an index out of bounds, or `float_value` on an `int32` field | clamp and return early, use the resolver of the field's type |
 | pitch or decay drift against an `f64` original | a factor close to 1 in `f32` | store the step minus one, see [Porting](./20-porting.md#from-f64-to-f32) |
 
@@ -30,11 +31,14 @@ Symptoms seen while building odPlugs, what caused them and what helps.
 
 | Symptom | Cause | Fix |
 |---|---|---|
+| the panel shows an error in openDAW and works on the testing site: `The plugin declares no shortcut '…'`, though plugin.json declares it | openDAW up to December 2026 hands a panel the shortcuts of its stock plugins only, `context.shortcuts.on` throws for an installed odPlug | catch it and listen to `keydown` on the element instead, as [Ro Mono 303](https://github.com/andremichelle/open-odplugs/blob/main/plugins/ro-mono-303/editor/keyboard.ts) does |
 | a knob's title ends in an ellipsis | the column is narrower than the title | 56 pixel columns, wider when there is only one |
 | the device's name in the header is cut or missing | the editor is narrower than 66 pixels plus the name | a wider column, see [House Design](./11-house-design.md#the-body) |
 | `grid-row` on a control has no effect | some controls draw no box of their own | wrap the control in a `div` and place the `div` |
 | a drop-down is too large | its default size is that of a dialog | `font-size: 12px` on its `button`, see [House Design](./11-house-design.md#controls) |
 | `instanceof` is false for an object of the project | the editor bundles its own copy of the class | use the context's API, `import type` only |
+| elements with `position: absolute` sit up and left of a canvas that fills the panel, its lower edge is cut | the root has a padding of 8 and 4 pixels, which moves the canvas but not them | `padding: 0` on `component` when the panel draws its own background |
+| a control given to `ui.parameter` does not react, or sits in the wrong place | `ui.parameter` returns a new element around the one it gets | put the returned element into the panel |
 | the panel loads no image or font from an address | the sandbox has no network | bundle it as a `data:` url |
 
 ## Installing
