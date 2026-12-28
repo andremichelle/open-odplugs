@@ -121,9 +121,9 @@ const git = (cwd, ...args) => {
 
 const sourceWarnings = folder => {
     if (options.source === undefined || folder === undefined) {return []}
-    if (git(folder, "status", "--porcelain", "--", ".") !== "") {return ["the plugin's folder has changes that are not committed, so the source address does not show this build"]}
+    if (git(folder, "status", "--porcelain", "--", ".") !== "") {return ["the plugin's folder has changes that are not committed, so nobody can read the source of this build yet"]}
     const ahead = git(folder, "log", "--oneline", "@{upstream}..", "--", ".")
-    return ahead === "" ? [] : ["the plugin's last commits are not pushed, so the source address does not show this build"]
+    return ahead === "" ? [] : ["the plugin's last commits are not pushed, so nobody can read the source of this build yet"]
 }
 
 const openPage = address => {

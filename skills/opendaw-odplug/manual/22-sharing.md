@@ -31,7 +31,7 @@ It checks the file and prints the account, name, id, version and license. A WebC
 | Option | What it does |
 |---|---|
 | `--publish` | publishes a new version of your plugin |
-| `--source <https address>` | the address of the source code, shown on the plugin's page. It warns when the plugin's folder has changes that are not pushed |
+| `--source <https address>` | the source shown on the plugin's page: for a port the original's repository, else your own. It warns when the plugin's folder has changes that are not pushed |
 | `--to <address>` | another Community, like a local one at `https://localhost:8090`. It has a key of its own |
 | `--no-open` | prints the address and opens no browser |
 
@@ -55,8 +55,11 @@ does not answer. After a 503 nothing was uploaded: try again in a few minutes.
 1. `description` and `license` are in [plugin.json](./04-plugin-json.md#license). What the file does not say, the form asks
    for, and a new version keeps what its page says.
 2. A port keeps the license of its original. Put its text into `LICENSE` and the original's authors into `NOTICE.md` in the
-   plugin's folder: `npm run build` packs both. Under the GPL and AGPL the source must be available, so push it first and
-   give its address with `--source`.
-3. You tested it in openDAW itself, see [Testing](./19-testing.md). The Community asks openDAW to draw the panel for the
+   plugin's folder: `npm run build` packs both. Under the GPL and AGPL the port's source must be available too: push
+   it first and name its address in `NOTICE.md`, beside the original's.
+3. The source of a port points to the original's repository, at the version you ported, not to the port:
+   `--source https://github.com/lemus-dev/lemus/tree/ro-mono-303-v0.5.1` for Ro Mono 303. A plugin of your own points to your
+   repository.
+4. You tested it in openDAW itself, see [Testing](./19-testing.md). The Community asks openDAW to draw the panel for the
    picture. When your panel fails there, the page has no picture and the check says why. Fix it before you publish.
-4. The id and a published version stay for good. A version is never replaced, so raise `version` for every upload.
+5. The id and a published version stay for good. A version is never replaced, so raise `version` for every upload.
