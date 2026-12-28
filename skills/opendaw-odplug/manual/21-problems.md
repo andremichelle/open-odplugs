@@ -26,6 +26,7 @@ Symptoms seen while building odPlugs, what caused them and what helps.
 | `reset` or `init` takes far longer than a block in a port of a circuit model | the original runs the circuit for a while until its capacitors are charged | run it once in a native build, store the settled state as constants and copy it, and test that it plays like a warmed up one |
 | the sound stops and the engine restarts | a panic, for example an index out of bounds, or `float_value` on an `int32` field | clamp and return early, use the resolver of the field's type |
 | pitch or decay drift against an `f64` original | a factor close to 1 in `f32` | store the step minus one, see [Porting](./20-porting.md#from-f64-to-f32) |
+| `sqrt` costs far more than it should | `math::sqrt` and `libm::sqrt` compute the root step by step in wasm | `f64x2_extract_lane::<0>(f64x2_sqrt(f64x2_splat(x)))` from `core::arch::wasm32`, two roots for the price of one |
 
 ## The panel
 
@@ -39,6 +40,9 @@ Symptoms seen while building odPlugs, what caused them and what helps.
 | `instanceof` is false for an object of the project | the editor bundles its own copy of the class | use the context's API, `import type` only |
 | elements with `position: absolute` sit up and left of a canvas that fills the panel, its lower edge is cut | the root has a padding of 8 and 4 pixels, which moves the canvas but not them | `padding: 0` on `component` when the panel draws its own background |
 | a control given to `ui.parameter` does not react, or sits in the wrong place | `ui.parameter` returns a new element around the one it gets | put the returned element into the panel |
+| a slider of your own runs ahead of the pointer | `ui.parameter` drags 1.5 times as fast as `trackLength` says | `guide: {trackLength: <travel in px>, ratio: 1.0}` |
+| after a drag that ends in `context.revert()` the device is gone or silent, or something else is undone | `revert` drops every edit of the project that is still open, also those from before the drag | write the old values back inside `edit(..., false)` and call `context.mark()` |
+| the hint of `ui.tooltip` and the value of a knob or slider cover each other | the studio shows both right below the element | leave the hint out where `ui.parameter` shows a value, or pass it `flyout: false` |
 | the panel loads no image or font from an address | the sandbox has no network | bundle it as a `data:` url |
 
 ## Installing

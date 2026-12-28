@@ -1,0 +1,25 @@
+component
+  position: relative
+  width: 881px
+  height: 192px
+  padding: 0
+  overflow: hidden
+
+  canvas
+    display: block
+    width: 100%
+    height: 100%
+
+  div.control, div.lamp
+    position: absolute
+
+  div.control
+    outline: none
+
+    // a shadow reaches beyond the control and catches no pointer
+    > canvas
+      position: absolute
+      pointer-events: none
+
+  div.lamp
+    pointer-events: none

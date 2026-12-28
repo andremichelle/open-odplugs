@@ -86,10 +86,11 @@ More in [Sharing](skills/opendaw-odplug/manual/22-sharing.md).
 | [Tremolo](plugins/tremolo) | The example: two parameters, a panel with a display, a migration from an older version | MIT |
 | [Coopiano](plugins/coopiano) | A modelled piano, ported from Peter Cooper's C++ original. A worker computes the strings and the soundboard | MIT |
 | [Ro Mono 303](plugins/ro-mono-303) | The voice of a TB-303, computed from its circuit, ported from ro-mono-303 of Lemus. With a pattern sequencer, a window with the whole machine, grooves, a clipboard, shortcuts and a script module | AGPL-3.0 |
+| [Ro Mono 101](plugins/ro-mono-101) | The synth board of an SH-101, computed from its circuit, ported from ro-mono-101 of Lemus. The whole synth is in the device panel, with a bender | AGPL-3.0 |
 
 ## License
 
-The site, the scripts, Tremolo and Coopiano are MIT ([LICENSE](LICENSE)). Ro Mono 303 is AGPL-3.0
-([LICENSE](plugins/ro-mono-303/LICENSE)). The files in [`site/vendor`](site/vendor) and the
+The site, the scripts, Tremolo and Coopiano are MIT ([LICENSE](LICENSE)). Ro Mono 303 and Ro Mono 101 are
+AGPL-3.0 ([LICENSE](plugins/ro-mono-303/LICENSE)). The files in [`site/vendor`](site/vendor) and the
 manual with its skill in [`skills`](skills) come from openDAW and are LGPL-3.0-or-later. The site runs on the [openDAW SDK](https://www.npmjs.com/package/@opendaw/studio-sdk), whose
 studio packages are AGPL-3.0-or-later, so a hosted copy of the site falls under it too. The Rubik font is OFL-1.1. A port keeps the license of its original, named in its folder.

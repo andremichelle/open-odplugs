@@ -81,9 +81,9 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
     const refused = new Set<string>()
     const touched = new Map<string, Address>()
     const state: {
-        members: ReadonlySet<Box>, applying: boolean, pending: boolean, menu: Option<Terminable>, tooltip: Option<Terminable>,
+        members: ReadonlySet<Box>, applying: boolean, pending: boolean, menu: Option<Terminable>,
         notes: Option<Terminable>, window: Option<Terminable>
-    } = {members: new Set(), applying: false, pending: false, menu: Option.None, tooltip: Option.None, notes: Option.None, window: Option.None}
+    } = {members: new Set(), applying: false, pending: false, menu: Option.None, notes: Option.None, window: Option.None}
     // the device box and the plugin's own boxes pointing into it, directly or through another
     const members = (): ReadonlySet<Box> => {
         const found = new Set<Box>([device])
@@ -122,6 +122,8 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
             return isMember(state.members, uuid) || added.some(other => UUID.equals(other, uuid))
         })
         if (!allowed) {return log("The editor tried to change something outside its device, refused")}
+        // a drag begins: a later revert drops the editor's own edits and nothing that was open before
+        if (!mark && !state.pending) {editing.mark()}
         state.applying = true
         const result = tryCatch(() => editing.modify(() => applyUpdateTasks(graph, tasks), mark))
         state.applying = false
@@ -209,9 +211,11 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
         content.style.top = `${Math.max(0, (innerHeight - message.height - bar.offsetHeight) / 2)}px`
         state.window = Option.wrap({terminate: close})
     }
-    const hideTooltip = (): void => {
-        state.tooltip.ifSome(tooltip => tooltip.terminate())
-        state.tooltip = Option.None
+    // a parameter shows its value and a hint at the same time
+    const tooltips = new Map<string, Terminable>()
+    const hideTooltip = (kind: string): void => {
+        tooltips.get(kind)?.terminate()
+        tooltips.delete(kind)
     }
     // answered as cancelled, so the editor does not wait for it
     const refuse = (message: FrameProtocol.FrameMessage): void => {
@@ -323,20 +327,20 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
                 return
             }
             case "text-input":
-                FrameOverlay.input(message.value, at(message.x, message.y)).then(typed => {
+                FrameOverlay.input(message.value, message.unit, at(message.x, message.y)).then(typed => {
                     const value = typed.mapOr(text => message.numeric ? text.replace(",", ".") : text, "")
                     send({type: "text-input", id: message.id, accepted: typed.nonEmpty(), value})
                 })
                 return
             case "tooltip": {
                 const {tooltip} = message
-                if (message.phase === "update" && state.tooltip.isEmpty()) {return}
-                hideTooltip()
+                if (message.phase === "update" && !tooltips.has(tooltip.kind)) {return}
+                hideTooltip(tooltip.kind)
                 const text = tooltip.kind === "text" ? tooltip.text : `${tooltip.value} ${tooltip.unit}`.trim()
-                state.tooltip = Option.wrap(FrameOverlay.tooltip(text, at(tooltip.clientX, tooltip.clientY)))
+                tooltips.set(tooltip.kind, FrameOverlay.tooltip(text, at(tooltip.clientX, tooltip.clientY)))
                 return
             }
-            case "tooltip-hide": return hideTooltip()
+            case "tooltip-hide": return hideTooltip(message.kind)
             case "notify": return log(message.message)
             case "notifier-info":
                 log([message.headline, message.message].filter(isDefined).join(": "))
@@ -470,7 +474,8 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
         terminate: () => {
             send({type: "terminate"})
             channel.port1.close()
-            hideTooltip()
+            hideTooltip("text")
+            hideTooltip("value")
             state.menu.ifSome(menu => menu.terminate())
             state.window.ifSome(open => open.terminate())
             state.notes.ifSome(subscription => subscription.terminate())

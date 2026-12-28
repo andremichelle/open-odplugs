@@ -1,0 +1,875 @@
+[
+    {
+        "type": "box",
+        "pointerRules": {
+            "accepts": [
+                "Device",
+                "Selection",
+                "MetaData",
+                "SideChain"
+            ],
+            "mandatory": false
+        },
+        "tags": {
+            "type": "device",
+            "device-type": "instrument",
+            "content": "notes"
+        },
+        "class": {
+            "name": "opendaw.ro-mono-101:RoMono101DeviceBox",
+            "fields": {
+                "1": {
+                    "type": "pointer",
+                    "name": "host",
+                    "pointerType": "InstrumentHost",
+                    "mandatory": true
+                },
+                "2": {
+                    "type": "string",
+                    "name": "label"
+                },
+                "3": {
+                    "type": "string",
+                    "name": "icon"
+                },
+                "4": {
+                    "type": "boolean",
+                    "name": "enabled",
+                    "value": true
+                },
+                "5": {
+                    "type": "boolean",
+                    "name": "minimized",
+                    "value": false
+                },
+                "10": {
+                    "type": "float32",
+                    "name": "tune",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": {
+                        "min": -64.0,
+                        "max": 64.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "ct",
+                    "parameter": {
+                        "name": "Tune",
+                        "fractionDigits": 1,
+                        "anchor": 0.5,
+                        "description": "Fine tuning in cents, the whole travel of the TUNE knob (-64 to 64, default 0)"
+                    }
+                },
+                "11": {
+                    "type": "float32",
+                    "name": "lfoRate",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 5.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "LFO Rate",
+                        "fractionDigits": 2,
+                        "description": "Speed of the modulator, 0.08 to 36 Hz, 5 Hz in the middle (0 to 10, default 5)"
+                    }
+                },
+                "12": {
+                    "type": "int32",
+                    "name": "lfoWave",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": 0,
+                        "max": 3
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "LFO Waveform",
+                        "labels": [
+                            "Triangle",
+                            "Square",
+                            "Random",
+                            "Noise"
+                        ],
+                        "description": "Waveform of the modulator (0 Triangle, 1 Square, 2 Random, 3 Noise)"
+                    }
+                },
+                "13": {
+                    "type": "float32",
+                    "name": "vcoMod",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "VCO Mod",
+                        "fractionDigits": 2,
+                        "description": "How far the modulator moves the pitch, up to about 2 octaves each way (0 to 10, default 0)"
+                    }
+                },
+                "14": {
+                    "type": "int32",
+                    "name": "range",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": {
+                        "min": 0,
+                        "max": 3
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "VCO Range",
+                        "labels": [
+                            "16'",
+                            "8'",
+                            "4'",
+                            "2'"
+                        ],
+                        "description": "Octave of the oscillator (0 16', 1 8', 2 4', 3 2')"
+                    }
+                },
+                "15": {
+                    "type": "float32",
+                    "name": "pulseWidth",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Pulse Width",
+                        "fractionDigits": 2,
+                        "description": "Width of the pulse, 50 to 3 %, or how far its source moves it (0 to 10, default 0)"
+                    }
+                },
+                "16": {
+                    "type": "int32",
+                    "name": "pwmSource",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": {
+                        "min": 0,
+                        "max": 2
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "PWM Source",
+                        "labels": [
+                            "LFO",
+                            "Manual",
+                            "Env"
+                        ],
+                        "description": "What moves the pulse width (0 LFO, 1 Manual, 2 Env)"
+                    }
+                },
+                "17": {
+                    "type": "float32",
+                    "name": "pulseLevel",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Pulse Level",
+                        "fractionDigits": 2,
+                        "description": "Level of the pulse (0 to 10, default 0)"
+                    }
+                },
+                "18": {
+                    "type": "float32",
+                    "name": "sawLevel",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 10.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Saw Level",
+                        "fractionDigits": 2,
+                        "description": "Level of the saw (0 to 10, default 10)"
+                    }
+                },
+                "19": {
+                    "type": "float32",
+                    "name": "subLevel",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 4.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Sub Osc Level",
+                        "fractionDigits": 2,
+                        "description": "Level of the sub-oscillator (0 to 10, default 4)"
+                    }
+                },
+                "20": {
+                    "type": "int32",
+                    "name": "subMode",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": {
+                        "min": 0,
+                        "max": 2
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Sub Osc",
+                        "labels": [
+                            "1 Oct Down",
+                            "2 Oct Down",
+                            "2 Oct Down Pulse"
+                        ],
+                        "description": "Waveform of the sub-oscillator (0 1 Oct Down, 1 2 Oct Down, 2 2 Oct Down Pulse)"
+                    }
+                },
+                "21": {
+                    "type": "float32",
+                    "name": "noiseLevel",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Noise Level",
+                        "fractionDigits": 2,
+                        "description": "Level of the noise (0 to 10, default 0)"
+                    }
+                },
+                "22": {
+                    "type": "float32",
+                    "name": "vcfFreq",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 3.5,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "VCF Freq",
+                        "fractionDigits": 2,
+                        "description": "Cutoff of the filter, 4 Hz to 14 kHz while the other sliders of the filter are at 0 (0 to 10, default 3.5)"
+                    }
+                },
+                "23": {
+                    "type": "float32",
+                    "name": "vcfRes",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 3.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "VCF Res",
+                        "fractionDigits": 2,
+                        "description": "Resonance of the filter (0 to 10, default 3)"
+                    }
+                },
+                "24": {
+                    "type": "float32",
+                    "name": "vcfEnv",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 5.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "VCF Env",
+                        "fractionDigits": 2,
+                        "description": "How far the envelope opens the filter, up to about 7 octaves (0 to 10, default 5)"
+                    }
+                },
+                "25": {
+                    "type": "float32",
+                    "name": "vcfMod",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "VCF Mod",
+                        "fractionDigits": 2,
+                        "description": "How far the modulator moves the filter, up to about 5 octaves each way (0 to 10, default 0)"
+                    }
+                },
+                "26": {
+                    "type": "float32",
+                    "name": "vcfKybd",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 5.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "VCF Kybd",
+                        "fractionDigits": 2,
+                        "description": "How far the filter follows the keys, 0 to 100 % (0 to 10, default 5)"
+                    }
+                },
+                "27": {
+                    "type": "int32",
+                    "name": "vcaMode",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": 0,
+                        "max": 1
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "VCA Mode",
+                        "labels": [
+                            "Env",
+                            "Gate"
+                        ],
+                        "description": "What opens the amplifier (0 Env, 1 Gate)"
+                    }
+                },
+                "28": {
+                    "type": "int32",
+                    "name": "trigger",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": 0,
+                        "max": 2
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Env Trigger",
+                        "labels": [
+                            "Gate+Trig",
+                            "Gate",
+                            "LFO"
+                        ],
+                        "description": "What starts the envelope (0 Gate+Trig, 1 Gate, 2 LFO)"
+                    }
+                },
+                "29": {
+                    "type": "float32",
+                    "name": "attack",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Attack",
+                        "fractionDigits": 2,
+                        "description": "Attack of the envelope, 2 ms to 3.3 s (0 to 10, default 0)"
+                    }
+                },
+                "30": {
+                    "type": "float32",
+                    "name": "decay",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 4.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Decay",
+                        "fractionDigits": 2,
+                        "description": "Decay of the envelope, 4 ms to 10 s down to a tenth (0 to 10, default 4)"
+                    }
+                },
+                "31": {
+                    "type": "float32",
+                    "name": "sustain",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 3.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Sustain",
+                        "fractionDigits": 2,
+                        "description": "Sustain of the envelope (0 to 10, default 3)"
+                    }
+                },
+                "32": {
+                    "type": "float32",
+                    "name": "release",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 2.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Release",
+                        "fractionDigits": 2,
+                        "description": "Release of the envelope, 5 ms to 10 s down to a tenth (0 to 10, default 2)"
+                    }
+                },
+                "33": {
+                    "type": "float32",
+                    "name": "volume",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 7.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Volume",
+                        "fractionDigits": 2,
+                        "description": "Volume (0 to 10, default 7)"
+                    }
+                },
+                "34": {
+                    "type": "float32",
+                    "name": "portamento",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Portamento",
+                        "fractionDigits": 2,
+                        "description": "Time of the glide between notes, 9 ms to 1.8 s for nine tenths of the way (0 to 10, default 0)"
+                    }
+                },
+                "35": {
+                    "type": "int32",
+                    "name": "portaMode",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": {
+                        "min": 0,
+                        "max": 2
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Portamento Mode",
+                        "labels": [
+                            "Auto",
+                            "Off",
+                            "On"
+                        ],
+                        "description": "When notes glide: Auto only between overlapping notes (0 Auto, 1 Off, 2 On)"
+                    }
+                },
+                "36": {
+                    "type": "int32",
+                    "name": "transpose",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": {
+                        "min": 0,
+                        "max": 2
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Transpose",
+                        "labels": [
+                            "L",
+                            "M",
+                            "H"
+                        ],
+                        "description": "An octave down, none, an octave up (0 L, 1 M, 2 H)"
+                    }
+                },
+                "37": {
+                    "type": "float32",
+                    "name": "bendVco",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 2.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Bend VCO",
+                        "fractionDigits": 2,
+                        "description": "How far the bender moves the pitch, up to 18 semitones each way (0 to 10, default 2)"
+                    }
+                },
+                "38": {
+                    "type": "float32",
+                    "name": "bendVcf",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Bend VCF",
+                        "fractionDigits": 2,
+                        "description": "How far the bender moves the filter, up to 28 semitones each way (0 to 10, default 0)"
+                    }
+                },
+                "39": {
+                    "type": "float32",
+                    "name": "lfoModDepth",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 5.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 10.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Bend LFO Mod",
+                        "fractionDigits": 2,
+                        "description": "Vibrato while the bender is pushed, up to 9 semitones each way (0 to 10, default 5)"
+                    }
+                },
+                "40": {
+                    "type": "float32",
+                    "name": "bend",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": {
+                        "min": -1.0,
+                        "max": 1.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Bender",
+                        "fractionDigits": 2,
+                        "anchor": 0.5,
+                        "description": "The bender to the left or right (-1 to 1, default 0)"
+                    }
+                },
+                "41": {
+                    "type": "float32",
+                    "name": "push",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 1.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Bender Push",
+                        "fractionDigits": 2,
+                        "description": "The bender pushed forward (0 to 1, default 0)"
+                    }
+                }
+            }
+        }
+    }
+]

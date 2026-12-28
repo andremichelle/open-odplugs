@@ -75,7 +75,7 @@ export namespace FrameOverlay {
     }
 
     // resolves with the typed text, or none when the field is left without Enter
-    export const input = (value: string, position: Position): Promise<Option<string>> => {
+    export const input = (value: string, unit: string, {x, y}: Position): Promise<Option<string>> => {
         const {promise, resolve} = Promise.withResolvers<Option<string>>()
         const finish = (result: Option<string>): void => {
             field.onblur = null
@@ -90,7 +90,9 @@ export namespace FrameOverlay {
             }}/>
         )
         const element: HTMLElement = <div className={Html.buildClassList(className, "input")}>{field}</div>
-        place(element, position)
+        if (unit !== "") {element.setAttribute("unit", unit)}
+        // the studio's offset: the field sits centred on the position
+        place(element, {x: x - 4, y: y - 16})
         field.select()
         return promise
     }

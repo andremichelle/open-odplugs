@@ -1,0 +1,22 @@
+{
+    "id": "opendaw.ro-mono-101",
+    "key": "RoMono101",
+    "version": "1.0.0",
+    "kind": "instrument",
+    "name": "Ro Mono 101",
+    "icon": "Sawtooth",
+    "brief": "Mono Synth",
+    "description": "The SH-101's synth board as a circuit model: oscillator, sub-oscillator, noise, filter, envelope, modulator and bender. A port of ro-mono-101 0.1.11 of Lemus by lemus-dev. Not affiliated with Roland.",
+    "license": "AGPL-3.0",
+    "manual": "",
+    "tags": [
+        "synth",
+        "bass",
+        "lead",
+        "101"
+    ],
+    "boxType": "opendaw.ro-mono-101:RoMono101DeviceBox",
+    "module": "opendaw_ro_mono_101.wasm",
+    "editor": "editor.js",
+    "script": "script.js"
+}
