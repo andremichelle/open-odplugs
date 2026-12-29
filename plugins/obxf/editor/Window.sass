@@ -1,0 +1,22 @@
+@use "./Parts" as *
+
+component
+  @include parts
+  position: relative
+  width: 1150px
+  height: 485px
+  overflow: hidden
+  background-size: 100% 100%
+
+  .at
+    position: absolute
+
+  .slider
+    cursor: pointer
+
+    > .thumb
+      background-size: 100% 100%
+      pointer-events: none
+
+  .digits.dark
+    opacity: 0.45

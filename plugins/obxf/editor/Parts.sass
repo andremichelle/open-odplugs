@@ -1,0 +1,55 @@
+@use "sass:list"
+// the pictures of OB-Xf's panel, for the panel and the window
+
+@mixin parts
+  .hidden
+    display: none !important
+
+  // the frames of a picture lie below each other, that of a pressed button is the next
+  .part
+    --frame: 0
+    --down: 0
+    box-sizing: border-box
+    background-repeat: no-repeat
+    background-size: 100% auto
+
+    &.press, &.menu
+      cursor: pointer
+
+    &.press:active
+      --down: 1
+
+    &.drawing
+      pointer-events: none
+
+  $sizes: ("button": 23px 35px, "dual1": 23px 35px, "dual2": 23px 35px, "slim1": 18px 13px, "slim2": 18px 13px, "noise": 18px 13px, "vibrato": 18px 13px, "keytrack": 11px 11px, "reassign": 11px 11px, "poly": 31px 31px, "bend": 31px 31px, "legato": 90px 31px, "priority": 64px 31px, "xpander": 62px 31px, "triangle": 16px 10px, "pulse": 14px 8px, "wave2": 54px 8px, "filtermode": 70px 56px, "filteroptions": 54px 54px)
+
+  @each $name, $size in $sizes
+    .part.i-#{$name}
+      width: list.nth($size, 1)
+      height: list.nth($size, 2)
+      background-position-y: calc((var(--frame) + var(--down)) * #{list.nth($size, 2) * -1})
+
+  .knob
+    width: var(--size, 40px)
+    height: var(--size, 40px)
+    background-size: 1400% 1000%
+
+  // the light that is on lies over the one that is off
+  .led
+    width: 9px
+    height: 9px
+    background-size: 9px 18px
+
+    > i
+      display: block
+      width: 9px
+      height: 9px
+      background-size: 9px 18px
+      background-position-y: -9px
+      opacity: var(--level, 0)
+
+  .word
+    background-size: 100% 100%
+    background-repeat: no-repeat
+    pointer-events: none

@@ -1,0 +1,21 @@
+{
+    "id": "opendaw.obxf",
+    "key": "OBXf",
+    "version": "1.0.0",
+    "kind": "instrument",
+    "name": "OB-Xf",
+    "icon": "Piano",
+    "brief": "Virtual Analog Synthesizer",
+    "description": "The sound of the big analog polyphonic synthesizers of the early eighties: two oscillators with sync, cross and ring modulation, noise, a filter with two or four poles and the fifteen filters of the Xpander, two LFOs, two envelopes, unison, and up to 32 voices that are all a little different. A port of OB-Xf by the Surge Synth Team, after OB-Xd by Vadim Filatov.",
+    "manual": "",
+    "tags": [
+        "synth",
+        "polyphonic",
+        "analog",
+        "subtractive"
+    ],
+    "boxType": "opendaw.obxf:OBXfDeviceBox",
+    "module": "opendaw_obxf.wasm",
+    "editor": "editor.js",
+    "license": "GPL-3.0-or-later"
+}
