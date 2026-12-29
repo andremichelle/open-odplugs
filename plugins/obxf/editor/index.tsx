@@ -3,7 +3,7 @@ import {createElement} from "@opendaw/lib-jsx"
 import {Html} from "@opendaw/lib-dom"
 import type {int} from "@opendaw/lib-std"
 import type {PluginEditorContext} from "@opendaw/studio-adapters"
-import {Pans, Parts} from "./parts"
+import {Parts} from "./parts"
 import {className as skin} from "./skin"
 import {OBXfWindow, WindowSize} from "./window"
 
@@ -15,7 +15,7 @@ const Letters = 0.82
 
 // What is played with, made of the parts and the words of OB-Xf's panel. The button opens the whole panel
 export default (context: PluginEditorContext): HTMLElement => {
-    const {knob, button, voices, word} = Parts(context)
+    const {knob, button, word} = Parts(context)
     context.ui.presetSteps()
     const open = (): void => context.ui.window({title: "OB-Xf", icon: "Piano", ...WindowSize}, OBXfWindow)
     const cell = (label: string, control: HTMLElement): HTMLElement => <div className="cell">{control}{word(label, Letters)}</div>
@@ -35,7 +35,7 @@ export default (context: PluginEditorContext): HTMLElement => {
             {section("OSCILLATOR 2", waves(2), dial("PITCH", "osc2Pitch"), dial("VOLUME", "osc2Volume"), dial("DETUNE", "osc2Detune"), dial("RING MOD", "ringModVolume"))}
             {section("FILTER", <div className="middle pair">{cell("4-POLE", button("filter4Pole", "slim1"))}{cell("PUSH", button("filterPush", "slim1"))}</div>,
                 dial("CUTOFF", "cutoff"), dial("RESONANCE", "resonance"), dial("MODE", "filterMode"), dial("ENV AMT", "filterEnvAmount"))}
-            {section("AMPLIFIER", <div className="middle lights">{Array.from({length: Pans}, (_, pan) => <div className="voices">{voices(pan)}</div>)}</div>,
+            {section("AMPLIFIER", <div className="middle"/>,
                 dial("ATTACK", "ampAttack"), dial("DECAY", "ampDecay"), dial("SUSTAIN", "ampSustain"), dial("RELEASE", "ampRelease"))}
             <section className="i-plate side">
                 <div className="open" onclick={open}>{word("EDITOR", Letters)}</div>
