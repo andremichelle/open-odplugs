@@ -230,3 +230,22 @@ fn nothing_runs_away() {
         for id in 0..6 {engine.note_off(id)}
     }
 }
+
+#[test]
+fn an_lfo_stands_still_at_its_lowest_rate() {
+    let crossings = |change: &dyn Fn(&mut Engine)| {
+        let mut engine = engine(|engine| {
+            engine.set(LFO1_WAVE2, -1.0);
+            engine.set(LFO1_OSC1_PITCH, 1.0);
+            change(engine);
+        });
+        engine.note_on(1, 60, 0.0, 0.8);
+        let (mut left, mut right) = (vec![0.0; 48000], vec![0.0; 48000]);
+        for (left, right) in left.chunks_mut(128).zip(right.chunks_mut(128)) {engine.render(left, right)}
+        left[4800..].windows(2).filter(|pair| pair[0] < 0.0 && pair[1] >= 0.0).count()
+    };
+    let plain = crossings(&|_| {});
+    let stands = crossings(&|engine| {engine.set(LFO1_AMOUNT1, 0.7); engine.set(LFO1_RATE, 0.01)});
+    let goes_on = crossings(&|engine| {engine.set(LFO1_AMOUNT1, 0.7); engine.set(LFO1_RATE, 0.02)});
+    assert!(stands > plain && goes_on < plain, "{stands} {plain} {goes_on}");
+}

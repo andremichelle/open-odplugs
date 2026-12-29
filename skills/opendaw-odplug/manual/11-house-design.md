@@ -34,7 +34,8 @@ output. The editor fills the controls area only.
 1. No title, logo or version in the editor. The header shows the name.
 2. No output meter. openDAW meters every device. Draw a meter only for a value openDAW does not show, like gain
    reduction.
-3. No preset selector. The header has one.
+3. No preset selector of your own. The header has one, it also lists the [presets a plugin brings along](./23-presets.md).
+   Buttons to the previous and the next one are fine, use `ui.presetSteps()`.
 4. The header belongs to openDAW, a plugin puts nothing into it: no Editor button, no Menu button, no parameters and no
    mode switches like Mono and Poly. The button that opens a bigger editor window sits in the body, drawn like the
    plugin's other controls. Do not call `ui.header`.

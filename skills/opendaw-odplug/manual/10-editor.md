@@ -237,6 +237,11 @@ factory.radioGroup(page, [0, 1, 2, 3].map(value => ({value, label: String(value 
   [Sidechain](./12-samples-soundfonts-in-the-editor.md#sidechain).
 - `factory.canvas(paint)` is a canvas the factory draws with `paint` (see [Canvases](#canvases-and-the-theme)).
 
+### Preset buttons
+
+`ui.presetSteps()` returns arrows to the previous and the next of the presets the plugin brings along, with the name of the current
+one. `context.presets` does the same for buttons you draw yourself: [Presets](./23-presets.md#buttons-for-the-previous-and-the-next-preset).
+
 ## Behaviours for your own elements
 
 The factory covers the common controls. For an element of your own, `context.ui` gives it the studio's behaviour.

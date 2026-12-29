@@ -11,6 +11,8 @@ Symptoms seen while building odPlugs, what caused them and what helps.
 | tests in `tests/` do not find the crate | the crate is only a `cdylib` | `crate-type = ["cdylib", "lib"]` |
 | `npm run new` refuses a name | names have letters, digits and spaces only | make it with a plain name, then write the real one, such as "OB-Xf", into plugin.json |
 | a new instrument gets audio and plays no notes | `npm run new` makes an audio effect | `"kind": "instrument"` in plugin.json, `abi::export_instrument!` in `lib.rs` |
+| `presets: 'Pads/Warm' names 'cutof', which is no value of ...` | a path in the preset file that schema.json does not have | the names of schema.json, joined with `.` ([Presets](./23-presets.md)) |
+| the preset menu lists nothing of the plugin | `presets` is missing in plugin.json, or the installed kit is 0.0.10 or older and left the file out | name the file, `npm update` in the plugin's folder |
 | tests with workers pass alone and fail together | all test threads share 256 native job slots | run them one after the other behind a `static Mutex` |
 | two fresh instances differ in a test | statics of the worker crate keep a cache from the first run, or `init` leaves a field unset | run each render in a thread of its own when the cache is thread local, set every field in `init` |
 
@@ -20,6 +22,7 @@ Symptoms seen while building odPlugs, what caused them and what helps.
 |---|---|---|
 | a dropout when the device is added | heavy work in `init`, or a state so large that zeroing it takes a whole block | move the work to a [worker](./09-workers.md), keep the state below about 30 MB |
 | a dropout some time after adding | a large worker result copied in one block | fetch it in parts of about 128 KB, one per block |
+| presets of a port sound right one by one in the tests of the parameters, and a few are far off | a setting only presets use: a rate of 0, a value older versions stored in another way | render every preset with the original too ([Presets](./23-presets.md)) |
 | the first note of bar 1 or after a loop is missing | voices are ended on `DISCONTINUOUS` or on a transport change | end a voice only on its note-off, a choke or `reset` |
 | a note-off ends the wrong note | matched by pitch | match by `id` |
 | the first notes of an exported file are missing | the results of the worker were not taken over yet | while a note waits, take over all parts that are done |

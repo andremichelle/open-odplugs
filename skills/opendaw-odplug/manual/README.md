@@ -26,6 +26,7 @@ Everything needed to build a plugin for openDAW, for people and for AI agents.
 | [20 Porting a Plugin](./20-porting.md) | when an original exists |
 | [21 Problems and Their Causes](./21-problems.md) | when something does not work |
 | [22 Sharing](./22-sharing.md) | before you upload it to the openDAW Community |
+| [23 Presets](./23-presets.md) | when the plugin brings its own presets, or its original has some |
 
 ## The API
 

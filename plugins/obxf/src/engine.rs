@@ -46,6 +46,9 @@ impl Player for Groups {
     fn silence(&mut self, voice: usize) {self.0[voice / LANES].silence(voice % LANES)}
 }
 
+// at its lowest rate an LFO stands still, as the original's does at 0
+fn rate(hertz: f32) -> f32 {if hertz <= 0.010001 {0.0} else {hertz}}
+
 pub struct Engine {
     sample_rate: f32,
     pub values: Values,
@@ -91,7 +94,7 @@ impl Engine {
 
     fn lfo(&self, first: usize) -> (f32, Shape, Routes) {
         let value = |index: usize| self.values[first + index - LFO1_SYNC];
-        let hertz = if value(LFO1_SYNC) != 0.0 {DIVISIONS[(value(LFO1_DIVISION) as usize).min(20)] * self.bpm / 60.0} else {value(LFO1_RATE)};
+        let hertz = if value(LFO1_SYNC) != 0.0 {DIVISIONS[(value(LFO1_DIVISION) as usize).min(20)] * self.bpm / 60.0} else {rate(value(LFO1_RATE))};
         let amount = log_scale(log_scale(value(LFO1_AMOUNT1), 0.0, 1.0, 60.0), 0.0, 60.0, 10.0);
         let second = value(LFO1_AMOUNT2);
         let sign = |index: usize| [0.0, 1.0, -1.0][(value(index) as usize).min(2)];

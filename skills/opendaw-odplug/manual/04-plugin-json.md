@@ -45,6 +45,7 @@ The manifest. openDAW reads it when the plugin is installed and lists the device
 | `script` | no | the script module, see [Scripts](./14-scripts.md) |
 | `accepts` | no | what the studio hands the import module, only `["soundfont"]` today |
 | `import` | no | the import module, see [The Import Module](./13-import.md) |
+| `presets` | no | the file with the presets the plugin brings along, see [Presets](./23-presets.md) |
 | `shortcuts` | no | the editor's keyboard shortcuts by id |
 | `create` | no | the values a new device starts with |
 | `createBoxes` | no | the plugin's own boxes a new device starts with |
@@ -72,6 +73,9 @@ from its folder:
 | `script` | `script/index.ts` |
 | `migrate` | `migrate/index.ts` |
 | a worker `my_worker.wasm` | the crate `workers/my-worker/` |
+
+`presets` names a plain file too, ending in `.json` (`presets.json`). It lies next to plugin.json. The kit checks it and packs
+it without the white space.
 
 ## shortcuts
 

@@ -17,5 +17,6 @@
     "boxType": "opendaw.obxf:OBXfDeviceBox",
     "module": "opendaw_obxf.wasm",
     "editor": "editor.js",
+    "presets": "presets.json",
     "license": "GPL-3.0-or-later"
 }

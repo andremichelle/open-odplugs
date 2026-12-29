@@ -28,7 +28,9 @@ the manual nor in the declarations does not exist.
    like `com.example.tape-drive`, lower case. The template is an audio effect, `manual/03-getting-started.md` lists what to
    change for the other kinds.
 5. **Write the plugin.** `plugin.json`, `schema.json` (one field per control, keys from 10 up), `src/lib.rs` (the sound),
-   `editor/index.tsx` and `editor/Editor.sass` (the panel), `tests/` (what the sound must do).
+   `editor/index.tsx` and `editor/Editor.sass` (the panel), `tests/` (what the sound must do). Presets that come with the
+   plugin go into one `presets.json`, see `manual/23-presets.md`: offer some for an instrument, and take over those of an
+   original when their license allows it. The same page has the buttons to the previous and the next preset.
 6. **Build and test.** `cargo test` in the plugin's folder, then `npm run build -- <folder>`, which type-checks too. Fix
    every error and warning.
 7. **Look and listen.** `npm run site` as a background process, then http://localhost:8140/local/<folder>. **Measure

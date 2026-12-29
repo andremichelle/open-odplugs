@@ -21,7 +21,7 @@ port of [Coopiano](https://github.com/andremichelle/open-odplugs/tree/main/plugi
    - The device panel has 176 pixels of height. Take the sections that are played with from the same page, unchanged, and a
      button that opens the window. A page that fits into the panel needs no window.
    - If the original draws with pictures and a font whose license allows it, ship them and put them where its layout has them,
-     instead of building something similar. Put the frames of a knob into one picture ([assets.py](../../../plugins/odin2/assets.py)),
+     instead of building something similar. Put the frames of a knob into one picture ([assets.py](https://github.com/andremichelle/open-odplugs/blob/main/plugins/odin2/assets.py)),
      as WebP the whole of Odin 2 takes 1 MB.
    - Put a picture of the original next to one of the port before you show it. Who knows the original must recognise it at
      once.
@@ -32,6 +32,9 @@ port of [Coopiano](https://github.com/andremichelle/open-odplugs/tree/main/plugi
 
    [Helm](https://github.com/andremichelle/open-odplugs/tree/main/plugins/helm/editor) builds its panel and its window from
    the same sections.
+
+5. **The presets.** The original's factory presets come along when their license allows it, converted once by a script into one
+   file: [Presets](./23-presets.md).
 
 ## A reference first
 

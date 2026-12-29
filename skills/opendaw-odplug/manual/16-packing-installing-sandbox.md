@@ -13,6 +13,7 @@
    Everything else the code imports is bundled. Sass files imported with `?inline` are compiled into the bundle.
 4. The script module, `@opendaw/lib-std` left out, everything else bundled.
 5. The migration, everything bundled, it runs without any library of openDAW.
+6. The [presets](./23-presets.md), checked against schema.json.
 
 Then it packs `plugin.json`, `schema.json` and the built files into `dist/<id>-<version>.odplug`, a `.tar.gz` with
 the files flat, by their names. `npm run build` in this repository's root adds `LICENSE` and `NOTICE.md` when the
