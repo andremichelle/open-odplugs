@@ -1,0 +1,21 @@
+{
+    "id": "opendaw.six-sines",
+    "key": "SixSines",
+    "version": "1.0.0",
+    "kind": "instrument",
+    "name": "Six Sines",
+    "icon": "Piano",
+    "brief": "FM Synthesizer",
+    "description": "A synthesizer with audio rate modulation: six operators, each of which can move the phase, the frequency or the level of every one after it and of itself. 21 waveforms, phase maps, resonant sweeps and noises for each operator, an envelope, an LFO and three modulation routes for each of the 42 knots of the matrix, six macros, unison, and up to 64 voices. A port of Six Sines by Paul Walker (baconpaul).",
+    "manual": "",
+    "tags": [
+        "synth",
+        "polyphonic",
+        "fm",
+        "digital"
+    ],
+    "boxType": "opendaw.six-sines:SixSinesDeviceBox",
+    "module": "opendaw_six_sines.wasm",
+    "editor": "editor.js",
+    "license": "GPL-3.0-or-later"
+}
