@@ -25,7 +25,7 @@ It checks the file and prints the account, name, id, version and license. A WebC
 
 | The plugin is | What happens |
 |---|---|
-| new | your browser opens its filled-in page. Look at it, confirm that you built it or ported it as its license allows, and choose **Publish plugin** within 30 minutes. An agent cannot do this step. |
+| new | your browser opens its filled-in page. Look at it, confirm that you built it or ported it as its license allows, and choose **Publish plugin** within 30 minutes. An agent cannot do this step. Only one upload waits for each account: the next one replaces it, so publish one plugin before you upload another. |
 | yours already, with a higher version | nothing yet. With `--publish` the version is published at once. |
 
 | Option | What it does |
