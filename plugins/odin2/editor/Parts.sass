@@ -1,0 +1,88 @@
+// the parts of Odin, for the panel and the window. Everything stands where `place` puts it, the pictures are the classes i- of skin.ts
+
+@mixin parts
+  --blue: #86cbf6
+  --deep: #0084d7
+  font-family: Aldrich, sans-serif
+  color: rgba(255, 255, 255, 0.7)
+  user-select: none
+
+  .area, .group
+    display: contents
+
+  .hidden
+    display: none
+
+  h5, .knob, .frames, .wheel, .fader, .fader > i, .button, .dropdown, .stepper, .value, .note, .number, .pad, .pad > i, .pad > b, .plot, .wave, .states, section, .line, .step, .slot, .slots
+    position: absolute
+    box-sizing: border-box
+
+  i, .wheel, .button, .dropdown, .stepper, .number, section
+    background-repeat: no-repeat
+    background-size: 100% 100%
+
+  h5
+    margin: 0
+    display: grid
+    place-items: center
+    font-weight: 400
+    line-height: 1
+    letter-spacing: normal
+    text-transform: none
+    white-space: nowrap
+    color: inherit
+    pointer-events: none
+
+    &.left
+      justify-items: start
+
+  .knob, .wheel, .fader
+    cursor: pointer
+
+  .knob svg
+    position: absolute
+    inset: 0
+    width: 100%
+    height: 100%
+    overflow: visible
+    stroke: rgba(255, 255, 255, 0.4)
+
+  // 13 pictures in each of 10 rows
+  .frames
+    background-size: 1300% 1000%
+
+  .wheel
+    background-size: 1300% 500%
+
+  // what is seen depends on `on` and on the pointer
+  .button, .states
+    background-size: 100% 600%
+    background-position-y: 0%
+
+  .button
+    display: grid
+    place-items: center
+    padding-top: 0.144em
+    line-height: 1
+    white-space: nowrap
+    color: var(--blue)
+    cursor: pointer
+
+    &:hover
+      background-position-y: 20%
+
+    &:active
+      background-position-y: 40%
+
+    &.on
+      color: var(--deep)
+      background-position-y: 60%
+
+      &:hover
+        background-position-y: 80%
+
+      &:active
+        background-position-y: 100%
+
+  .states.on
+    background-position-y: 60%

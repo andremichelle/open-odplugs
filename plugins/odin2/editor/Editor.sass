@@ -1,0 +1,14 @@
+@use "./Parts" as *
+
+component
+  @include parts
+  display: grid
+  grid-template: repeat(3, 53px) / repeat(7, 57px)
+  gap: 8px 4px
+  align-content: start
+  width: max-content
+  height: 176px
+  box-sizing: border-box
+
+  .cell
+    position: relative

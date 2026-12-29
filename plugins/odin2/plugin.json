@@ -1,0 +1,22 @@
+{
+    "id": "opendaw.odin2",
+    "key": "Odin2",
+    "version": "1.0.0",
+    "kind": "instrument",
+    "name": "Odin 2",
+    "icon": "Piano",
+    "brief": "Hybrid Synthesizer",
+    "description": "A synthesizer with 24 voices and three oscillators: analog, wavetable, multi, vector, chiptune, FM, phase modulation, noise and three that you draw yourself. Two filters for each voice and one after them, among them ladders, a diode ladder, KRG-35, SEM, comb, formant and ring modulator. Distortion, four envelopes, four LFOs, an XY pad, a matrix of nine rows, an arpeggiator with a step sequencer, and delay, phaser, flanger, chorus and reverb in any order. A port of Odin 2 by TheWaveWarden.",
+    "manual": "",
+    "tags": [
+        "synth",
+        "polyphonic",
+        "wavetable",
+        "fm",
+        "analog"
+    ],
+    "boxType": "opendaw.odin2:Odin2DeviceBox",
+    "module": "opendaw_odin2.wasm",
+    "editor": "editor.js",
+    "license": "GPL-3.0-or-later"
+}
