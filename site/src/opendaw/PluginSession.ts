@@ -9,10 +9,11 @@ import {
     AudioFileBox, AudioRegionBox, AudioUnitBox, MIDIOutputBox, MIDIOutputDeviceBox, TrackBox
 } from "@opendaw/studio-boxes"
 import {
-    AudioContentFactory, CaptureAudio, EngineWorklet, PluginFactories, PluginPackage, PluginPackages, Project, SampleService,
-    SoundfontService
+    AudioContentFactory, CaptureAudio, EngineWorklet, PluginFactories, PluginLoader, PluginPackage, PluginPackages, Project,
+    SampleService, SoundfontService
 } from "@opendaw/studio-core"
 import {Env} from "@/opendaw/Boot"
+import {DevicePresets} from "@/opendaw/DevicePresets"
 import {LocalSamples} from "@/opendaw/LocalSamples"
 import {Catalogue, PluginKind} from "@/opendaw/Catalogue"
 
@@ -40,6 +41,7 @@ export class PluginSession implements Terminable {
     static async create(env: Env, archive: ArrayBuffer): Promise<PluginSession> {
         const plugin = await PluginPackages.install(archive)
         const {manifest} = plugin
+        await PluginLoader.load(manifest.id) // its presets are in memory then
         const {audioContext, audioWorklets, sampleManager, soundfontManager} = env
         const project = Project.new({
             audioContext, audioWorklets, sampleManager, soundfontManager,
@@ -95,6 +97,7 @@ export class PluginSession implements Terminable {
     readonly audioUnitBox: AudioUnitBox
     readonly device: DeviceSchemaBox
     readonly adapter: PluginDeviceAdapter
+    readonly presets: DevicePresets
     readonly #trackBox: TrackBox
 
     private constructor(readonly env: Env,
@@ -106,6 +109,7 @@ export class PluginSession implements Terminable {
         this.kind = Catalogue.isKind(kind) ? kind : panic(`'${String(kind)}' is no plugin kind`)
         this.audioUnitBox = audioUnitBox
         this.device = device
+        this.presets = new DevicePresets(project, device)
         this.adapter = project.boxAdapters.adapterFor(device, PluginAdapters.isPluginDevice)
         this.#trackBox = trackBox
         this.#output = {instrument}

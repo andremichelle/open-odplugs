@@ -239,8 +239,8 @@ factory.radioGroup(page, [0, 1, 2, 3].map(value => ({value, label: String(value 
 
 ### Preset buttons
 
-`ui.presetSteps()` returns arrows to the previous and the next of the presets the plugin brings along, with the name of the current
-one. `context.presets` does the same for buttons you draw yourself: [Presets](./23-presets.md#buttons-for-the-previous-and-the-next-preset).
+`ui.presetSteps()` shows arrows to the previous and the next of the presets the plugin brings along in the device's header:
+[Presets](./23-presets.md#buttons-for-the-previous-and-the-next-preset).
 
 ## Behaviours for your own elements
 

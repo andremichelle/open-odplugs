@@ -16,6 +16,7 @@ const Letters = 0.82
 // What is played with, made of the parts and the words of OB-Xf's panel. The button opens the whole panel
 export default (context: PluginEditorContext): HTMLElement => {
     const {knob, button, voices, word} = Parts(context)
+    context.ui.presetSteps()
     const open = (): void => context.ui.window({title: "OB-Xf", icon: "Piano", ...WindowSize}, OBXfWindow)
     const cell = (label: string, control: HTMLElement): HTMLElement => <div className="cell">{control}{word(label, Letters)}</div>
     const dial = (label: string, name: string): HTMLElement => cell(label, knob(name))

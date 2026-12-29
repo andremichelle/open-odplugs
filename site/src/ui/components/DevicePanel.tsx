@@ -16,6 +16,7 @@ import {Pointers} from "@opendaw/studio-enums"
 import {WasmWorker} from "@opendaw/lib-wasm-worker"
 import {PluginSession} from "@/opendaw/PluginSession"
 import {Menu} from "@/ui/components/Menu"
+import {PresetControls} from "@/ui/components/PresetControls"
 import {FrameOverlay} from "@/ui/components/FrameOverlay"
 
 const className = Html.adoptStyleSheet(css, "DevicePanel")
@@ -47,7 +48,7 @@ const loadFonts = (): Promise<ReadonlyArray<FrameProtocol.Font>> => Promise.all(
     fetch(`/fonts/rubik-${weight}.woff2`).then(response => response.arrayBuffer()).then(bytes => ({weight, bytes}))))
 
 // The plugin's editor as openDAW's device panel shows it: in the studio's sandboxed frame, which edits the device
-// through messages. Samples come from files. What needs the studio around it (its browsers, presets, dialogs) is refused
+// through messages. Samples come from files. What needs the studio around it (its browsers, the user's presets, dialogs) is refused
 // and noted in the page's messages.
 export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) => {
     const {project, device, adapter, plugin, engine, audioUnitBox} = session
@@ -62,6 +63,10 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
             {viewport}
         </div>
     )
+    // in openDAW they are in the device's header, a window has none
+    const presetControls = isDefined(view) || session.presets.file.isEmpty()
+        ? Option.None : Option.wrap(PresetControls({lifecycle, presets: session.presets}))
+    presetControls.ifSome(controls => titlebar.append(controls.element))
     if (!isDefined(manifest.editor)) {
         viewport.append(<p>This plugin has no editor of its own. In openDAW it gets a knob per parameter.</p>)
         return element
@@ -455,6 +460,7 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
                 window.dispatchEvent(new KeyboardEvent(message.kind, message.init))
                 return
             case "header": return log(`The editor puts "${message.label}" into the device's header, it belongs into the body`)
+            case "preset-steps": return presetControls.ifSome(controls => controls.showSteps())
             case "device-menu": {
                 const {id, first, last} = message
                 titlebar.title = "Right-click for the device menu"

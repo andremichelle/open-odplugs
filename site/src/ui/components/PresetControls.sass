@@ -1,0 +1,38 @@
+component
+  display: flex
+  align-items: center
+  column-gap: 0.25em
+  margin-left: auto
+  color: var(--color-bright)
+
+  > .name
+    margin-right: 0.5em
+    white-space: nowrap
+
+  > button
+    display: flex
+    align-items: center
+    justify-content: center
+    width: 1.5em
+    height: 1.5em
+    padding: 0
+    border: none
+    background: none
+    color: inherit
+    cursor: pointer
+
+    &.hidden
+      display: none
+
+    &:disabled
+      cursor: default
+      opacity: 0.3
+
+    > svg
+      width: 0.6em
+      height: 0.7em
+      fill: currentColor
+
+      &.folder
+        width: 1.2em
+        height: 1.2em

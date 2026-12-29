@@ -71,37 +71,22 @@ A submenu with more than about 30 entries has to be scrolled on a small screen. 
 
 ## Buttons for the previous and the next preset
 
-An editor or a window can show buttons that walk through the plugin's presets. `ui.presetSteps()` returns the finished control:
-an arrow to each side and the name of the current preset between them. It is hidden when the plugin has no presets.
+One call in the editor shows two arrows in the device's header, beside the preset menu:
 
 ```tsx
-<header>{context.ui.presetSteps()}</header>
+context.ui.presetSteps()
 ```
 
-For buttons in the plugin's own look, `context.presets` has the same as functions:
+1. The studio draws them. Their tooltip names the current preset, with a star once a value was changed.
+2. The order is that of the menu: group after group, then the presets without one. At an end of the list the
+   arrow that leads nowhere is disabled. A device without a current preset starts with the first. Each step is one undo step.
+3. Only the plugin's own presets take part, not those the user saved.
+4. A plugin without presets shows nothing, a call in a window or a dialog does nothing.
+5. Presets have their place in the header. Leave the preset or patch bar of an original out, in the panel and in the window.
+6. It needs `@opendaw/studio-adapters` 0.7.9 or newer, and a studio that knows it.
 
-```tsx
-const {lifecycle, presets} = context
-const name: HTMLElement = <span/>
-lifecycle.own(presets.catchupAndSubscribe(current =>
-    name.textContent = current.mapOr(preset => preset.changed ? `${preset.name} *` : preset.name, "Init")))
-return <div><button onclick={() => presets.step(-1)}>PREV</button>{name}<button onclick={() => presets.step(1)}>NEXT</button></div>
-```
-
-| Member | Meaning |
-|---|---|
-| `count()` | how many presets there are, 0 without a file |
-| `current()` | the preset the device has: `name`, `group`, `author`, and `changed` once a value differs from it. None before one is chosen |
-| `step(1)`, `step(-1)` | takes the next or the previous one as one undo step |
-| `catchupAndSubscribe(observer)` | tells the current preset now and whenever it changes, also when it was chosen in the header's menu |
-
-1. The order is that of the menu: group after group, then the presets without one. After the last comes the first. A device
-   without a current preset starts with the first, or with the last when it steps back.
-2. Only the plugin's own presets take part, not those the user saved.
-3. The current preset is found by its values, so it is known again after a project was opened. A changed one is only known until
-   the studio closes.
-4. It needs `@opendaw/studio-adapters` newer than 0.7.7, and a studio and a testing site that know it. In older ones `context.presets`
-   is missing and the editor fails, so do not use it before the packages are updated.
+The testing site (`npm run site`) shows the preset menu, the name of the current preset and these arrows above the device panel, so
+the presets inside an `.odplug` can be heard there before it is published.
 
 ## Taking over the presets of an original
 
