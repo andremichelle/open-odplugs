@@ -11,7 +11,9 @@ The WebCLAP ProTracker by André Michelle, rewritten in Rust as an odPlug.
   Studios, 1992, public domain. `src/routine.rs` keeps its quirks. After every tick the registers of the sound chip
   equal those of the original 68000 code, checked with 24 generated modules and the four examples (`tests/reference.rs`).
 - The model of the Paula chip, of the A500's filters and of the mixer, and the rules of the editors come from the WebCLAP.
-- The example modules in `assets` are CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/.
+- The example modules in `assets` come with the WebCLAP and are CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/,
+  as its README says. Their authors, as the modules name them: 8-bit Castle (2022), Heatwave Cruise (2024) and Highway Encounter
+  (2025, "aka h3xafli3ht") by Jam, DancinOnAmiga by KC.
 
 ## What is different
 
