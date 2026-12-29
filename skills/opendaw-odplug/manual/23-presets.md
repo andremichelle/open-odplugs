@@ -78,10 +78,11 @@ context.ui.presetSteps()
 ```
 
 1. The studio draws them. Their tooltip names the current preset, with a star once a value was changed.
-2. The order is that of the menu: group after group, then the presets without one. At an end of the list the
+2. The order is that of the menu: the user's presets, group after group, then the presets without one. At an end of the list the
    arrow that leads nowhere is disabled. A device without a current preset starts with the first. Each step is one undo step.
-3. Only the plugin's own presets take part, not those the user saved.
-4. A plugin without presets shows nothing, a call in a window or a dialog does nothing.
+3. The presets the user saved for the device come first, as in the menu, then the plugin's own. openDAW up to December 2026
+   steps through the plugin's own only.
+4. Without any preset they are not shown, and a call in a window or a dialog does nothing.
 5. Presets have their place in the header. Leave the preset or patch bar of an original out, in the panel and in the window.
 6. It needs `@opendaw/studio-adapters` 0.7.9 or newer, and a studio that knows it.
 
