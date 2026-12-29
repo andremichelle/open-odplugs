@@ -37,6 +37,9 @@ export default (context: PluginEditorContext): HTMLElement => {
         return [element, label(text, at(column, row, 0, 41, Column, 16))]
     }
     const open = (): void => ui.window({title: "Six Sines", icon: "Piano", ...WindowSize}, SixSinesWindow)
+    // openDAW opens a window after a click, a pointer that is still down is too early
+    const editor = button("Editor", at(7, 0, 4, 0, 52, 40), () => {})
+    editor.onclick = open
     root.append(...Ops.flatMap((op, index): ReadonlyArray<HTMLElement> => [
         hosted(ratio(`op${op}Source.ratio`, at(index, 0, 0, 0, Column - 4, 40), () => {}), `op${op}Source.ratio`),
         hosted(light(`op${op}Source.active`, "power", at(index, 0, 6, 42, 14, 14)), `op${op}Source.active`), label(`Op ${op}`, at(index, 0, 20, 41, 32, 16)),
@@ -44,7 +47,7 @@ export default (context: PluginEditorContext): HTMLElement => {
         ...knob(index, 2, `macro${op}.level`, () => model.macroTitle(op))
     ]),
     ...knob(6, 0, "main.level", "Level"), ...knob(6, 1, "main.pan", "Pan"), ...knob(6, 2, "main.fine", "Tune"),
-    button("Editor", at(7, 0, 4, 0, 52, 40), open),
+    editor,
     ...knob(7, 1, "main.env.attack", "Attack"), ...knob(7, 2, "main.env.release", "Release"))
     lifecycle.own(AnimationFrame.add(() => {if (model.takeChange() || project.isPlaying.getValue()) {widgets.refresh()}}))
     return root

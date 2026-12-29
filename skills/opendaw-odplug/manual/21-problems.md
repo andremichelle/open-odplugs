@@ -60,6 +60,7 @@ Symptoms seen while building odPlugs, what caused them and what helps.
 | the hint of `ui.tooltip` and the value of a knob or slider cover each other | the studio shows both right below the element | leave the hint out where `ui.parameter` shows a value, or pass it `flyout: false` |
 | `align-self`, a class or a `style` on what `ui.parameter` returns does nothing | that element is `display: contents`, it has no box | style the element inside, `.cell .knob` instead of `.cell > :first-child` |
 | a button that removes the sample does nothing, the page reports `Target _AudioFileBox … requires an edge` | the pointer was deferred and the project's audio file stayed without a user | inside the same edit read `boxes.targetOf(pointer)` first, defer the pointer, then call `boxes.releaseSample(uuid)` |
+| a button opens a window on the testing site, in openDAW nothing happens | it calls `ui.window` on `pointerdown`. openDAW opens windows, menus, dialogs and file pickers only once the browser counts the press as the user's, a moment later | call them on `click` |
 | a window opens and stays empty | an exception while it was built, often a field name that the schema does not have | the testing site lists it under Messages |
 | the panel loads no image or font from an address | the sandbox has no network | bundle it as a `data:` url |
 
