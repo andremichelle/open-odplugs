@@ -1,0 +1,21 @@
+{
+    "id": "opendaw.helm",
+    "key": "Helm",
+    "version": "1.0.0",
+    "kind": "instrument",
+    "name": "Helm",
+    "icon": "Piano",
+    "brief": "Polyphonic Synthesizer",
+    "description": "Two oscillators with up to 15 voices of unison that modulate each other, a sub oscillator, noise and feedback run into a filter, a stutter and a formant filter, then through distortion, delay and reverb. Three envelopes, three LFOs, a step sequencer and an arpeggiator, and every source can be routed to nearly every knob. A port of Helm by Matt Tytel.",
+    "manual": "",
+    "tags": [
+        "synth",
+        "polyphonic",
+        "subtractive",
+        "modulation"
+    ],
+    "boxType": "opendaw.helm:HelmDeviceBox",
+    "module": "opendaw_helm.wasm",
+    "editor": "editor.js",
+    "license": "GPL-3.0-or-later"
+}

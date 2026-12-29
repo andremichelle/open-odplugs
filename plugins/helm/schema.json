@@ -1,0 +1,3430 @@
+[
+    {
+        "type": "box",
+        "class": {
+            "name": "opendaw.helm:HelmDeviceBox",
+            "fields": {
+                "1": {
+                    "type": "pointer",
+                    "name": "host",
+                    "pointerType": "InstrumentHost",
+                    "mandatory": true
+                },
+                "2": {
+                    "type": "string",
+                    "name": "label"
+                },
+                "3": {
+                    "type": "string",
+                    "name": "icon"
+                },
+                "4": {
+                    "type": "boolean",
+                    "name": "enabled",
+                    "value": true
+                },
+                "5": {
+                    "type": "boolean",
+                    "name": "minimized",
+                    "value": false
+                },
+                "10": {
+                    "type": "float32",
+                    "name": "ampAttack",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 12.0001,
+                    "constraints": {
+                        "min": 0.1,
+                        "max": 16000.0,
+                        "scaling": "exponential"
+                    },
+                    "unit": "ms",
+                    "parameter": {
+                        "name": "Amp Attack",
+                        "fractionDigits": 1,
+                        "description": "Attack of the amplitude envelope"
+                    }
+                },
+                "11": {
+                    "type": "float32",
+                    "name": "ampDecay",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 2250.0,
+                    "constraints": {
+                        "min": 0.1,
+                        "max": 16000.0,
+                        "scaling": "exponential"
+                    },
+                    "unit": "ms",
+                    "parameter": {
+                        "name": "Amp Decay",
+                        "fractionDigits": 1,
+                        "description": "Decay of the amplitude envelope"
+                    }
+                },
+                "12": {
+                    "type": "float32",
+                    "name": "ampRelease",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 90.0,
+                    "constraints": {
+                        "min": 0.1,
+                        "max": 16000.0,
+                        "scaling": "exponential"
+                    },
+                    "unit": "ms",
+                    "parameter": {
+                        "name": "Amp Release",
+                        "fractionDigits": 1,
+                        "description": "Release of the amplitude envelope"
+                    }
+                },
+                "13": {
+                    "type": "float32",
+                    "name": "ampSustain",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1.0,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Amp Sustain",
+                        "description": "Sustain of the amplitude envelope"
+                    }
+                },
+                "14": {
+                    "type": "float32",
+                    "name": "arpFrequency",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 4.0,
+                    "constraints": {
+                        "min": 0.5,
+                        "max": 16.0,
+                        "scaling": "exponential"
+                    },
+                    "unit": "Hz",
+                    "parameter": {
+                        "name": "Arp Rate",
+                        "fractionDigits": 2,
+                        "description": "Rate of the arpeggiator"
+                    }
+                },
+                "15": {
+                    "type": "float32",
+                    "name": "arpGate",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.5,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Arp Gate",
+                        "description": "Gate of the arpeggiator"
+                    }
+                },
+                "16": {
+                    "type": "int32",
+                    "name": "arpOctaves",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": {
+                        "min": 1,
+                        "max": 4
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Arp Octaves",
+                        "description": "Octaves of the arpeggiator"
+                    }
+                },
+                "17": {
+                    "type": "boolean",
+                    "name": "arpOn",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": false,
+                    "parameter": {
+                        "name": "Arpeggiator",
+                        "description": "Arpeggiator of the arpeggiator"
+                    }
+                },
+                "18": {
+                    "type": "int32",
+                    "name": "arpPattern",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": 0,
+                        "max": 4
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Arp Pattern",
+                        "labels": [
+                            "Up",
+                            "Down",
+                            "Up & Down",
+                            "As Played",
+                            "Random"
+                        ],
+                        "description": "Pattern of the arpeggiator"
+                    }
+                },
+                "19": {
+                    "type": "int32",
+                    "name": "arpSync",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": {
+                        "min": 0,
+                        "max": 3
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Arp Sync",
+                        "labels": [
+                            "Free",
+                            "Tempo",
+                            "Dotted",
+                            "Triplet"
+                        ],
+                        "description": "Sync of the arpeggiator"
+                    }
+                },
+                "20": {
+                    "type": "int32",
+                    "name": "arpTempo",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 9,
+                    "constraints": {
+                        "min": 0,
+                        "max": 11
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Arp Tempo",
+                        "labels": [
+                            "32/1",
+                            "16/1",
+                            "8/1",
+                            "4/1",
+                            "2/1",
+                            "1/1",
+                            "1/2",
+                            "1/4",
+                            "1/8",
+                            "1/16",
+                            "1/32",
+                            "1/64"
+                        ],
+                        "description": "Tempo of the arpeggiator"
+                    }
+                },
+                "22": {
+                    "type": "float32",
+                    "name": "crossModulation",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Cross Mod",
+                        "description": "The oscillators modulate each other's phase"
+                    }
+                },
+                "23": {
+                    "type": "float32",
+                    "name": "cutoff",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 830.609,
+                    "constraints": {
+                        "min": 41.2034,
+                        "max": 12543.9,
+                        "scaling": "exponential"
+                    },
+                    "unit": "Hz",
+                    "parameter": {
+                        "name": "Cutoff",
+                        "format": "frequency",
+                        "description": "Frequency of the filter"
+                    }
+                },
+                "24": {
+                    "type": "float32",
+                    "name": "delayDryWet",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.5,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Delay Mix",
+                        "description": "Mix of the delay"
+                    }
+                },
+                "25": {
+                    "type": "float32",
+                    "name": "delayFeedback",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.4,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Delay Feedback",
+                        "anchor": 0.5,
+                        "description": "Feedback of the delay"
+                    }
+                },
+                "26": {
+                    "type": "float32",
+                    "name": "delayFrequency",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 4.0,
+                    "constraints": {
+                        "min": 0.25,
+                        "max": 32.0,
+                        "scaling": "exponential"
+                    },
+                    "unit": "Hz",
+                    "parameter": {
+                        "name": "Delay Rate",
+                        "fractionDigits": 2,
+                        "description": "Rate of the delay"
+                    }
+                },
+                "27": {
+                    "type": "boolean",
+                    "name": "delayOn",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": false,
+                    "parameter": {
+                        "name": "Delay",
+                        "description": "Delay of the delay"
+                    }
+                },
+                "28": {
+                    "type": "int32",
+                    "name": "delaySync",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": {
+                        "min": 0,
+                        "max": 3
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Delay Sync",
+                        "labels": [
+                            "Free",
+                            "Tempo",
+                            "Dotted",
+                            "Triplet"
+                        ],
+                        "description": "Sync of the delay"
+                    }
+                },
+                "29": {
+                    "type": "int32",
+                    "name": "delayTempo",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 9,
+                    "constraints": {
+                        "min": 0,
+                        "max": 11
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Delay Tempo",
+                        "labels": [
+                            "32/1",
+                            "16/1",
+                            "8/1",
+                            "4/1",
+                            "2/1",
+                            "1/1",
+                            "1/2",
+                            "1/4",
+                            "1/8",
+                            "1/16",
+                            "1/32",
+                            "1/64"
+                        ],
+                        "description": "Tempo of the delay"
+                    }
+                },
+                "30": {
+                    "type": "float32",
+                    "name": "distortionDrive",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": {
+                        "min": -30.0,
+                        "max": 30.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "dB",
+                    "parameter": {
+                        "name": "Distortion Drive",
+                        "unit": "db",
+                        "fractionDigits": 1,
+                        "anchor": 0.5,
+                        "description": "Drive of the distortion"
+                    }
+                },
+                "31": {
+                    "type": "float32",
+                    "name": "distortionMix",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1.0,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Distortion Mix",
+                        "description": "Mix of the distortion"
+                    }
+                },
+                "32": {
+                    "type": "boolean",
+                    "name": "distortionOn",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": false,
+                    "parameter": {
+                        "name": "Distortion",
+                        "description": "Distortion of the distortion"
+                    }
+                },
+                "33": {
+                    "type": "int32",
+                    "name": "distortionType",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": 0,
+                        "max": 3
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Distortion Type",
+                        "labels": [
+                            "Soft Clip",
+                            "Hard Clip",
+                            "Linear Fold",
+                            "Sine Fold"
+                        ],
+                        "description": "Type of the distortion"
+                    }
+                },
+                "34": {
+                    "type": "float32",
+                    "name": "filAttack",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.1,
+                    "constraints": {
+                        "min": 0.1,
+                        "max": 16000.0,
+                        "scaling": "exponential"
+                    },
+                    "unit": "ms",
+                    "parameter": {
+                        "name": "Filter Env Attack",
+                        "fractionDigits": 1,
+                        "description": "Attack of the filter envelope"
+                    }
+                },
+                "35": {
+                    "type": "float32",
+                    "name": "filDecay",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 2250.0,
+                    "constraints": {
+                        "min": 0.1,
+                        "max": 16000.0,
+                        "scaling": "exponential"
+                    },
+                    "unit": "ms",
+                    "parameter": {
+                        "name": "Filter Env Decay",
+                        "fractionDigits": 1,
+                        "description": "Decay of the filter envelope"
+                    }
+                },
+                "36": {
+                    "type": "float32",
+                    "name": "filEnvDepth",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": {
+                        "min": -128.0,
+                        "max": 128.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "st",
+                    "parameter": {
+                        "name": "Filter Env Depth",
+                        "fractionDigits": 1,
+                        "anchor": 0.5,
+                        "description": "How far the filter envelope moves the cutoff"
+                    }
+                },
+                "37": {
+                    "type": "float32",
+                    "name": "filRelease",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 2250.0,
+                    "constraints": {
+                        "min": 0.1,
+                        "max": 16000.0,
+                        "scaling": "exponential"
+                    },
+                    "unit": "ms",
+                    "parameter": {
+                        "name": "Filter Env Release",
+                        "fractionDigits": 1,
+                        "description": "Release of the filter envelope"
+                    }
+                },
+                "38": {
+                    "type": "float32",
+                    "name": "filSustain",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.5,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Filter Env Sustain",
+                        "description": "Sustain of the filter envelope"
+                    }
+                },
+                "39": {
+                    "type": "float32",
+                    "name": "filterBlend",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 2.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Filter Blend",
+                        "fractionDigits": 2,
+                        "description": "Blend of the filter"
+                    }
+                },
+                "40": {
+                    "type": "float32",
+                    "name": "filterDrive",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": {
+                        "min": -12.0,
+                        "max": 20.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "dB",
+                    "parameter": {
+                        "name": "Filter Drive",
+                        "unit": "db",
+                        "fractionDigits": 1,
+                        "anchor": 0.375,
+                        "description": "Drive of the filter"
+                    }
+                },
+                "41": {
+                    "type": "boolean",
+                    "name": "filterOn",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": false,
+                    "parameter": {
+                        "name": "Filter",
+                        "description": "Filter of the filter"
+                    }
+                },
+                "42": {
+                    "type": "int32",
+                    "name": "filterShelf",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": 0,
+                        "max": 2
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Filter Shelf",
+                        "labels": [
+                            "Low",
+                            "Band",
+                            "High"
+                        ],
+                        "description": "Shelf of the filter"
+                    }
+                },
+                "43": {
+                    "type": "int32",
+                    "name": "filterStyle",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": 0,
+                        "max": 2
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Filter Style",
+                        "labels": [
+                            "12 dB",
+                            "24 dB",
+                            "Shelf"
+                        ],
+                        "description": "Style of the filter"
+                    }
+                },
+                "44": {
+                    "type": "boolean",
+                    "name": "formantOn",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": false,
+                    "parameter": {
+                        "name": "Formant",
+                        "description": "Formant of the formant filter"
+                    }
+                },
+                "45": {
+                    "type": "float32",
+                    "name": "formantX",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.5,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Formant X",
+                        "description": "X of the formant filter"
+                    }
+                },
+                "46": {
+                    "type": "float32",
+                    "name": "formantY",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.5,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Formant Y",
+                        "description": "Y of the formant filter"
+                    }
+                },
+                "47": {
+                    "type": "float32",
+                    "name": "keytrack",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Key Track",
+                        "anchor": 0.5,
+                        "description": "How far the cutoff follows the key"
+                    }
+                },
+                "48": {
+                    "type": "boolean",
+                    "name": "legato",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": false,
+                    "parameter": {
+                        "name": "Legato",
+                        "description": "A note played while another is held keeps the envelopes running"
+                    }
+                },
+                "49": {
+                    "type": "float32",
+                    "name": "modAttack",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.1,
+                    "constraints": {
+                        "min": 0.1,
+                        "max": 16000.0,
+                        "scaling": "exponential"
+                    },
+                    "unit": "ms",
+                    "parameter": {
+                        "name": "Mod Env Attack",
+                        "fractionDigits": 1,
+                        "description": "Attack of the modulation envelope"
+                    }
+                },
+                "50": {
+                    "type": "float32",
+                    "name": "modDecay",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 2250.0,
+                    "constraints": {
+                        "min": 0.1,
+                        "max": 16000.0,
+                        "scaling": "exponential"
+                    },
+                    "unit": "ms",
+                    "parameter": {
+                        "name": "Mod Env Decay",
+                        "fractionDigits": 1,
+                        "description": "Decay of the modulation envelope"
+                    }
+                },
+                "51": {
+                    "type": "float32",
+                    "name": "modRelease",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 2250.0,
+                    "constraints": {
+                        "min": 0.1,
+                        "max": 16000.0,
+                        "scaling": "exponential"
+                    },
+                    "unit": "ms",
+                    "parameter": {
+                        "name": "Mod Env Release",
+                        "fractionDigits": 1,
+                        "description": "Release of the modulation envelope"
+                    }
+                },
+                "52": {
+                    "type": "float32",
+                    "name": "modSustain",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.5,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Mod Env Sustain",
+                        "description": "Sustain of the modulation envelope"
+                    }
+                },
+                "53": {
+                    "type": "float32",
+                    "name": "monoLfo1Amplitude",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "LFO 1 Amount",
+                        "anchor": 0.5,
+                        "description": "Amount of the mono LFO 1"
+                    }
+                },
+                "54": {
+                    "type": "float32",
+                    "name": "monoLfo1Frequency",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 2.0,
+                    "constraints": {
+                        "min": 0.0078125,
+                        "max": 64.0,
+                        "scaling": "exponential"
+                    },
+                    "unit": "Hz",
+                    "parameter": {
+                        "name": "LFO 1 Rate",
+                        "fractionDigits": 2,
+                        "description": "Rate of the mono LFO 1"
+                    }
+                },
+                "55": {
+                    "type": "int32",
+                    "name": "monoLfo1Retrigger",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 2,
+                    "constraints": {
+                        "min": 0,
+                        "max": 2
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "LFO 1 Start",
+                        "labels": [
+                            "Free",
+                            "Retrigger",
+                            "Playhead"
+                        ],
+                        "description": "Start of the mono LFO 1"
+                    }
+                },
+                "56": {
+                    "type": "int32",
+                    "name": "monoLfo1Sync",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": {
+                        "min": 0,
+                        "max": 3
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "LFO 1 Sync",
+                        "labels": [
+                            "Free",
+                            "Tempo",
+                            "Dotted",
+                            "Triplet"
+                        ],
+                        "description": "Sync of the mono LFO 1"
+                    }
+                },
+                "57": {
+                    "type": "int32",
+                    "name": "monoLfo1Tempo",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 6,
+                    "constraints": {
+                        "min": 0,
+                        "max": 11
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "LFO 1 Tempo",
+                        "labels": [
+                            "32/1",
+                            "16/1",
+                            "8/1",
+                            "4/1",
+                            "2/1",
+                            "1/1",
+                            "1/2",
+                            "1/4",
+                            "1/8",
+                            "1/16",
+                            "1/32",
+                            "1/64"
+                        ],
+                        "description": "Tempo of the mono LFO 1"
+                    }
+                },
+                "58": {
+                    "type": "int32",
+                    "name": "monoLfo1Waveform",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": 0,
+                        "max": 12
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "LFO 1 Wave",
+                        "labels": [
+                            "Sine",
+                            "Triangle",
+                            "Square",
+                            "Saw Down",
+                            "Saw Up",
+                            "3 Steps",
+                            "4 Steps",
+                            "8 Steps",
+                            "3 Pyramid",
+                            "5 Pyramid",
+                            "9 Pyramid",
+                            "S & Hold",
+                            "S & Glide"
+                        ],
+                        "description": "Wave of the mono LFO 1"
+                    }
+                },
+                "59": {
+                    "type": "float32",
+                    "name": "monoLfo2Amplitude",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "LFO 2 Amount",
+                        "anchor": 0.5,
+                        "description": "Amount of the mono LFO 2"
+                    }
+                },
+                "60": {
+                    "type": "float32",
+                    "name": "monoLfo2Frequency",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 2.0,
+                    "constraints": {
+                        "min": 0.0078125,
+                        "max": 64.0,
+                        "scaling": "exponential"
+                    },
+                    "unit": "Hz",
+                    "parameter": {
+                        "name": "LFO 2 Rate",
+                        "fractionDigits": 2,
+                        "description": "Rate of the mono LFO 2"
+                    }
+                },
+                "61": {
+                    "type": "int32",
+                    "name": "monoLfo2Retrigger",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 2,
+                    "constraints": {
+                        "min": 0,
+                        "max": 2
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "LFO 2 Start",
+                        "labels": [
+                            "Free",
+                            "Retrigger",
+                            "Playhead"
+                        ],
+                        "description": "Start of the mono LFO 2"
+                    }
+                },
+                "62": {
+                    "type": "int32",
+                    "name": "monoLfo2Sync",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": {
+                        "min": 0,
+                        "max": 3
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "LFO 2 Sync",
+                        "labels": [
+                            "Free",
+                            "Tempo",
+                            "Dotted",
+                            "Triplet"
+                        ],
+                        "description": "Sync of the mono LFO 2"
+                    }
+                },
+                "63": {
+                    "type": "int32",
+                    "name": "monoLfo2Tempo",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 7,
+                    "constraints": {
+                        "min": 0,
+                        "max": 11
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "LFO 2 Tempo",
+                        "labels": [
+                            "32/1",
+                            "16/1",
+                            "8/1",
+                            "4/1",
+                            "2/1",
+                            "1/1",
+                            "1/2",
+                            "1/4",
+                            "1/8",
+                            "1/16",
+                            "1/32",
+                            "1/64"
+                        ],
+                        "description": "Tempo of the mono LFO 2"
+                    }
+                },
+                "64": {
+                    "type": "int32",
+                    "name": "monoLfo2Waveform",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": 0,
+                        "max": 12
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "LFO 2 Wave",
+                        "labels": [
+                            "Sine",
+                            "Triangle",
+                            "Square",
+                            "Saw Down",
+                            "Saw Up",
+                            "3 Steps",
+                            "4 Steps",
+                            "8 Steps",
+                            "3 Pyramid",
+                            "5 Pyramid",
+                            "9 Pyramid",
+                            "S & Hold",
+                            "S & Glide"
+                        ],
+                        "description": "Wave of the mono LFO 2"
+                    }
+                },
+                "65": {
+                    "type": "float32",
+                    "name": "noiseVolume",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": "-Infinity",
+                    "constraints": {
+                        "min": -72,
+                        "mid": -12,
+                        "max": 0,
+                        "scaling": "decibel"
+                    },
+                    "unit": "dB",
+                    "parameter": {
+                        "name": "Noise Volume",
+                        "unit": "db",
+                        "fractionDigits": 1,
+                        "description": "Level of the noise"
+                    }
+                },
+                "66": {
+                    "type": "int32",
+                    "name": "numSteps",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 8,
+                    "constraints": {
+                        "min": 1,
+                        "max": 32
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Steps",
+                        "description": "Steps of the step sequencer"
+                    }
+                },
+                "67": {
+                    "type": "int32",
+                    "name": "osc1Transpose",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": -48,
+                        "max": 48
+                    },
+                    "unit": "st",
+                    "parameter": {
+                        "name": "Osc 1 Transpose",
+                        "anchor": 0.5,
+                        "description": "Transpose of the oscillator 1"
+                    }
+                },
+                "68": {
+                    "type": "float32",
+                    "name": "osc1Tune",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": {
+                        "min": -100.0,
+                        "max": 100.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "ct",
+                    "parameter": {
+                        "name": "Osc 1 Tune",
+                        "anchor": 0.5,
+                        "fractionDigits": 1,
+                        "description": "Tune of the oscillator 1"
+                    }
+                },
+                "69": {
+                    "type": "float32",
+                    "name": "osc1UnisonDetune",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 10.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 100.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "ct",
+                    "parameter": {
+                        "name": "Osc 1 Detune",
+                        "fractionDigits": 1,
+                        "description": "Detune of the oscillator 1"
+                    }
+                },
+                "70": {
+                    "type": "int32",
+                    "name": "osc1UnisonVoices",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": {
+                        "min": 1,
+                        "max": 15
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Osc 1 Unison",
+                        "description": "Unison of the oscillator 1"
+                    }
+                },
+                "71": {
+                    "type": "float32",
+                    "name": "osc1Volume",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": -10.46,
+                    "constraints": {
+                        "min": -72,
+                        "mid": -12,
+                        "max": 0,
+                        "scaling": "decibel"
+                    },
+                    "unit": "dB",
+                    "parameter": {
+                        "name": "Osc 1 Volume",
+                        "unit": "db",
+                        "fractionDigits": 1,
+                        "description": "Volume of the oscillator 1"
+                    }
+                },
+                "72": {
+                    "type": "int32",
+                    "name": "osc1Waveform",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 4,
+                    "constraints": {
+                        "min": 0,
+                        "max": 10
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Osc 1 Wave",
+                        "labels": [
+                            "Sine",
+                            "Triangle",
+                            "Square",
+                            "Saw Down",
+                            "Saw Up",
+                            "3 Steps",
+                            "4 Steps",
+                            "8 Steps",
+                            "3 Pyramid",
+                            "5 Pyramid",
+                            "9 Pyramid"
+                        ],
+                        "description": "Wave of the oscillator 1"
+                    }
+                },
+                "73": {
+                    "type": "int32",
+                    "name": "osc2Transpose",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": -48,
+                        "max": 48
+                    },
+                    "unit": "st",
+                    "parameter": {
+                        "name": "Osc 2 Transpose",
+                        "anchor": 0.5,
+                        "description": "Transpose of the oscillator 2"
+                    }
+                },
+                "74": {
+                    "type": "float32",
+                    "name": "osc2Tune",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": {
+                        "min": -100.0,
+                        "max": 100.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "ct",
+                    "parameter": {
+                        "name": "Osc 2 Tune",
+                        "anchor": 0.5,
+                        "fractionDigits": 1,
+                        "description": "Tune of the oscillator 2"
+                    }
+                },
+                "75": {
+                    "type": "float32",
+                    "name": "osc2UnisonDetune",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 10.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 100.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "ct",
+                    "parameter": {
+                        "name": "Osc 2 Detune",
+                        "fractionDigits": 1,
+                        "description": "Detune of the oscillator 2"
+                    }
+                },
+                "76": {
+                    "type": "int32",
+                    "name": "osc2UnisonVoices",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": {
+                        "min": 1,
+                        "max": 15
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Osc 2 Unison",
+                        "description": "Unison of the oscillator 2"
+                    }
+                },
+                "77": {
+                    "type": "float32",
+                    "name": "osc2Volume",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": -10.46,
+                    "constraints": {
+                        "min": -72,
+                        "mid": -12,
+                        "max": 0,
+                        "scaling": "decibel"
+                    },
+                    "unit": "dB",
+                    "parameter": {
+                        "name": "Osc 2 Volume",
+                        "unit": "db",
+                        "fractionDigits": 1,
+                        "description": "Volume of the oscillator 2"
+                    }
+                },
+                "78": {
+                    "type": "int32",
+                    "name": "osc2Waveform",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 4,
+                    "constraints": {
+                        "min": 0,
+                        "max": 10
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Osc 2 Wave",
+                        "labels": [
+                            "Sine",
+                            "Triangle",
+                            "Square",
+                            "Saw Down",
+                            "Saw Up",
+                            "3 Steps",
+                            "4 Steps",
+                            "8 Steps",
+                            "3 Pyramid",
+                            "5 Pyramid",
+                            "9 Pyramid"
+                        ],
+                        "description": "Wave of the oscillator 2"
+                    }
+                },
+                "79": {
+                    "type": "float32",
+                    "name": "oscFeedbackAmount",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Feedback Amount",
+                        "anchor": 0.5,
+                        "description": "Amount of the oscillator feedback"
+                    }
+                },
+                "80": {
+                    "type": "int32",
+                    "name": "oscFeedbackTranspose",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": -24,
+                        "max": 24
+                    },
+                    "unit": "st",
+                    "parameter": {
+                        "name": "Feedback Transpose",
+                        "anchor": 0.5,
+                        "description": "Transpose of the oscillator feedback"
+                    }
+                },
+                "81": {
+                    "type": "float32",
+                    "name": "oscFeedbackTune",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": {
+                        "min": -100.0,
+                        "max": 100.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "ct",
+                    "parameter": {
+                        "name": "Feedback Tune",
+                        "anchor": 0.5,
+                        "fractionDigits": 1,
+                        "description": "Tune of the oscillator feedback"
+                    }
+                },
+                "82": {
+                    "type": "int32",
+                    "name": "pitchBendRange",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 2,
+                    "constraints": {
+                        "min": 0,
+                        "max": 48
+                    },
+                    "unit": "st",
+                    "parameter": {
+                        "name": "Bend Range",
+                        "description": "How far the bend reaches"
+                    }
+                },
+                "83": {
+                    "type": "float32",
+                    "name": "polyLfoAmplitude",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Poly LFO Amount",
+                        "anchor": 0.5,
+                        "description": "Amount of the LFO each voice has"
+                    }
+                },
+                "84": {
+                    "type": "float32",
+                    "name": "polyLfoFrequency",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 2.0,
+                    "constraints": {
+                        "min": 0.0078125,
+                        "max": 64.0,
+                        "scaling": "exponential"
+                    },
+                    "unit": "Hz",
+                    "parameter": {
+                        "name": "Poly LFO Rate",
+                        "fractionDigits": 2,
+                        "description": "Rate of the LFO each voice has"
+                    }
+                },
+                "85": {
+                    "type": "int32",
+                    "name": "polyLfoSync",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": {
+                        "min": 0,
+                        "max": 3
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Poly LFO Sync",
+                        "labels": [
+                            "Free",
+                            "Tempo",
+                            "Dotted",
+                            "Triplet"
+                        ],
+                        "description": "Sync of the LFO each voice has"
+                    }
+                },
+                "86": {
+                    "type": "int32",
+                    "name": "polyLfoTempo",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 7,
+                    "constraints": {
+                        "min": 0,
+                        "max": 11
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Poly LFO Tempo",
+                        "labels": [
+                            "32/1",
+                            "16/1",
+                            "8/1",
+                            "4/1",
+                            "2/1",
+                            "1/1",
+                            "1/2",
+                            "1/4",
+                            "1/8",
+                            "1/16",
+                            "1/32",
+                            "1/64"
+                        ],
+                        "description": "Tempo of the LFO each voice has"
+                    }
+                },
+                "87": {
+                    "type": "int32",
+                    "name": "polyLfoWaveform",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": 0,
+                        "max": 12
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Poly LFO Wave",
+                        "labels": [
+                            "Sine",
+                            "Triangle",
+                            "Square",
+                            "Saw Down",
+                            "Saw Up",
+                            "3 Steps",
+                            "4 Steps",
+                            "8 Steps",
+                            "3 Pyramid",
+                            "5 Pyramid",
+                            "9 Pyramid",
+                            "S & Hold",
+                            "S & Glide"
+                        ],
+                        "description": "Wave of the LFO each voice has"
+                    }
+                },
+                "88": {
+                    "type": "int32",
+                    "name": "polyphony",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 4,
+                    "constraints": {
+                        "min": 1,
+                        "max": 32
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Voices",
+                        "description": "The most notes sounding at once"
+                    }
+                },
+                "89": {
+                    "type": "float32",
+                    "name": "portamento",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.09375,
+                    "constraints": {
+                        "min": 0.0234375,
+                        "max": 6.0,
+                        "scaling": "exponential"
+                    },
+                    "unit": "s",
+                    "parameter": {
+                        "name": "Portamento",
+                        "fractionDigits": 2,
+                        "description": "Time to glide an octave"
+                    }
+                },
+                "90": {
+                    "type": "int32",
+                    "name": "portamentoType",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": 0,
+                        "max": 2
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Portamento Mode",
+                        "labels": [
+                            "Off",
+                            "Auto",
+                            "On"
+                        ],
+                        "description": "Glide never, between held notes, or always"
+                    }
+                },
+                "91": {
+                    "type": "float32",
+                    "name": "resonance",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.5,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Resonance",
+                        "description": "Resonance of the filter, the gain of a shelf"
+                    }
+                },
+                "92": {
+                    "type": "float32",
+                    "name": "reverbDamping",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.5,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Reverb Damping",
+                        "description": "Damping of the reverb"
+                    }
+                },
+                "93": {
+                    "type": "float32",
+                    "name": "reverbDryWet",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.5,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Reverb Mix",
+                        "description": "Mix of the reverb"
+                    }
+                },
+                "94": {
+                    "type": "float32",
+                    "name": "reverbFeedback",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.9,
+                    "constraints": {
+                        "min": 0.8,
+                        "max": 1.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Reverb Feedback",
+                        "fractionDigits": 1,
+                        "description": "Feedback of the reverb"
+                    }
+                },
+                "95": {
+                    "type": "boolean",
+                    "name": "reverbOn",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": false,
+                    "parameter": {
+                        "name": "Reverb",
+                        "description": "Reverb of the reverb"
+                    }
+                },
+                "96": {
+                    "type": "float32",
+                    "name": "stepFrequency",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 4.0,
+                    "constraints": {
+                        "min": 0.03125,
+                        "max": 64.0,
+                        "scaling": "exponential"
+                    },
+                    "unit": "Hz",
+                    "parameter": {
+                        "name": "Steps Rate",
+                        "fractionDigits": 2,
+                        "description": "Rate of the step sequencer"
+                    }
+                },
+                "97": {
+                    "type": "float32",
+                    "name": "stepSeq00",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 1",
+                        "anchor": 0.5,
+                        "description": "Step 1 of the step sequencer"
+                    }
+                },
+                "98": {
+                    "type": "float32",
+                    "name": "stepSeq01",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 2",
+                        "anchor": 0.5,
+                        "description": "Step 2 of the step sequencer"
+                    }
+                },
+                "99": {
+                    "type": "float32",
+                    "name": "stepSeq02",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 3",
+                        "anchor": 0.5,
+                        "description": "Step 3 of the step sequencer"
+                    }
+                },
+                "100": {
+                    "type": "float32",
+                    "name": "stepSeq03",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 4",
+                        "anchor": 0.5,
+                        "description": "Step 4 of the step sequencer"
+                    }
+                },
+                "101": {
+                    "type": "float32",
+                    "name": "stepSeq04",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 5",
+                        "anchor": 0.5,
+                        "description": "Step 5 of the step sequencer"
+                    }
+                },
+                "102": {
+                    "type": "float32",
+                    "name": "stepSeq05",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 6",
+                        "anchor": 0.5,
+                        "description": "Step 6 of the step sequencer"
+                    }
+                },
+                "103": {
+                    "type": "float32",
+                    "name": "stepSeq06",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 7",
+                        "anchor": 0.5,
+                        "description": "Step 7 of the step sequencer"
+                    }
+                },
+                "104": {
+                    "type": "float32",
+                    "name": "stepSeq07",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 8",
+                        "anchor": 0.5,
+                        "description": "Step 8 of the step sequencer"
+                    }
+                },
+                "105": {
+                    "type": "float32",
+                    "name": "stepSeq08",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 9",
+                        "anchor": 0.5,
+                        "description": "Step 9 of the step sequencer"
+                    }
+                },
+                "106": {
+                    "type": "float32",
+                    "name": "stepSeq09",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 10",
+                        "anchor": 0.5,
+                        "description": "Step 10 of the step sequencer"
+                    }
+                },
+                "107": {
+                    "type": "float32",
+                    "name": "stepSeq10",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 11",
+                        "anchor": 0.5,
+                        "description": "Step 11 of the step sequencer"
+                    }
+                },
+                "108": {
+                    "type": "float32",
+                    "name": "stepSeq11",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 12",
+                        "anchor": 0.5,
+                        "description": "Step 12 of the step sequencer"
+                    }
+                },
+                "109": {
+                    "type": "float32",
+                    "name": "stepSeq12",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 13",
+                        "anchor": 0.5,
+                        "description": "Step 13 of the step sequencer"
+                    }
+                },
+                "110": {
+                    "type": "float32",
+                    "name": "stepSeq13",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 14",
+                        "anchor": 0.5,
+                        "description": "Step 14 of the step sequencer"
+                    }
+                },
+                "111": {
+                    "type": "float32",
+                    "name": "stepSeq14",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 15",
+                        "anchor": 0.5,
+                        "description": "Step 15 of the step sequencer"
+                    }
+                },
+                "112": {
+                    "type": "float32",
+                    "name": "stepSeq15",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 16",
+                        "anchor": 0.5,
+                        "description": "Step 16 of the step sequencer"
+                    }
+                },
+                "113": {
+                    "type": "float32",
+                    "name": "stepSeq16",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 17",
+                        "anchor": 0.5,
+                        "description": "Step 17 of the step sequencer"
+                    }
+                },
+                "114": {
+                    "type": "float32",
+                    "name": "stepSeq17",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 18",
+                        "anchor": 0.5,
+                        "description": "Step 18 of the step sequencer"
+                    }
+                },
+                "115": {
+                    "type": "float32",
+                    "name": "stepSeq18",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 19",
+                        "anchor": 0.5,
+                        "description": "Step 19 of the step sequencer"
+                    }
+                },
+                "116": {
+                    "type": "float32",
+                    "name": "stepSeq19",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 20",
+                        "anchor": 0.5,
+                        "description": "Step 20 of the step sequencer"
+                    }
+                },
+                "117": {
+                    "type": "float32",
+                    "name": "stepSeq20",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 21",
+                        "anchor": 0.5,
+                        "description": "Step 21 of the step sequencer"
+                    }
+                },
+                "118": {
+                    "type": "float32",
+                    "name": "stepSeq21",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 22",
+                        "anchor": 0.5,
+                        "description": "Step 22 of the step sequencer"
+                    }
+                },
+                "119": {
+                    "type": "float32",
+                    "name": "stepSeq22",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 23",
+                        "anchor": 0.5,
+                        "description": "Step 23 of the step sequencer"
+                    }
+                },
+                "120": {
+                    "type": "float32",
+                    "name": "stepSeq23",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 24",
+                        "anchor": 0.5,
+                        "description": "Step 24 of the step sequencer"
+                    }
+                },
+                "121": {
+                    "type": "float32",
+                    "name": "stepSeq24",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 25",
+                        "anchor": 0.5,
+                        "description": "Step 25 of the step sequencer"
+                    }
+                },
+                "122": {
+                    "type": "float32",
+                    "name": "stepSeq25",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 26",
+                        "anchor": 0.5,
+                        "description": "Step 26 of the step sequencer"
+                    }
+                },
+                "123": {
+                    "type": "float32",
+                    "name": "stepSeq26",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 27",
+                        "anchor": 0.5,
+                        "description": "Step 27 of the step sequencer"
+                    }
+                },
+                "124": {
+                    "type": "float32",
+                    "name": "stepSeq27",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 28",
+                        "anchor": 0.5,
+                        "description": "Step 28 of the step sequencer"
+                    }
+                },
+                "125": {
+                    "type": "float32",
+                    "name": "stepSeq28",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 29",
+                        "anchor": 0.5,
+                        "description": "Step 29 of the step sequencer"
+                    }
+                },
+                "126": {
+                    "type": "float32",
+                    "name": "stepSeq29",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 30",
+                        "anchor": 0.5,
+                        "description": "Step 30 of the step sequencer"
+                    }
+                },
+                "127": {
+                    "type": "float32",
+                    "name": "stepSeq30",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 31",
+                        "anchor": 0.5,
+                        "description": "Step 31 of the step sequencer"
+                    }
+                },
+                "128": {
+                    "type": "float32",
+                    "name": "stepSeq31",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Step 32",
+                        "anchor": 0.5,
+                        "description": "Step 32 of the step sequencer"
+                    }
+                },
+                "129": {
+                    "type": "int32",
+                    "name": "stepSequencerRetrigger",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 2,
+                    "constraints": {
+                        "min": 0,
+                        "max": 2
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Steps Start",
+                        "labels": [
+                            "Free",
+                            "Retrigger",
+                            "Playhead"
+                        ],
+                        "description": "Start of the step sequencer"
+                    }
+                },
+                "130": {
+                    "type": "int32",
+                    "name": "stepSequencerSync",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": {
+                        "min": 0,
+                        "max": 3
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Steps Sync",
+                        "labels": [
+                            "Free",
+                            "Tempo",
+                            "Dotted",
+                            "Triplet"
+                        ],
+                        "description": "Sync of the step sequencer"
+                    }
+                },
+                "131": {
+                    "type": "int32",
+                    "name": "stepSequencerTempo",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 7,
+                    "constraints": {
+                        "min": 0,
+                        "max": 11
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Steps Tempo",
+                        "labels": [
+                            "32/1",
+                            "16/1",
+                            "8/1",
+                            "4/1",
+                            "2/1",
+                            "1/1",
+                            "1/2",
+                            "1/4",
+                            "1/8",
+                            "1/16",
+                            "1/32",
+                            "1/64"
+                        ],
+                        "description": "Tempo of the step sequencer"
+                    }
+                },
+                "132": {
+                    "type": "float32",
+                    "name": "stepSmoothing",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": {
+                        "min": 0.0,
+                        "max": 500.0,
+                        "scaling": "linear"
+                    },
+                    "unit": "ms",
+                    "parameter": {
+                        "name": "Steps Slide",
+                        "fractionDigits": 0,
+                        "description": "Slide of the step sequencer"
+                    }
+                },
+                "133": {
+                    "type": "float32",
+                    "name": "stutterFrequency",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 8.0,
+                    "constraints": {
+                        "min": 1.0,
+                        "max": 128.0,
+                        "scaling": "exponential"
+                    },
+                    "unit": "Hz",
+                    "parameter": {
+                        "name": "Stutter Rate",
+                        "fractionDigits": 2,
+                        "description": "Rate of the stutter"
+                    }
+                },
+                "134": {
+                    "type": "boolean",
+                    "name": "stutterOn",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": false,
+                    "parameter": {
+                        "name": "Stutter",
+                        "description": "Stutter of the stutter"
+                    }
+                },
+                "135": {
+                    "type": "float32",
+                    "name": "stutterResampleFrequency",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 2.0,
+                    "constraints": {
+                        "min": 0.0078125,
+                        "max": 16.0,
+                        "scaling": "exponential"
+                    },
+                    "unit": "Hz",
+                    "parameter": {
+                        "name": "Resample Rate",
+                        "fractionDigits": 2,
+                        "description": "Resample of the stutter's new sample"
+                    }
+                },
+                "136": {
+                    "type": "int32",
+                    "name": "stutterResampleSync",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": {
+                        "min": 0,
+                        "max": 3
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Resample Sync",
+                        "labels": [
+                            "Free",
+                            "Tempo",
+                            "Dotted",
+                            "Triplet"
+                        ],
+                        "description": "Sync of the stutter's new sample"
+                    }
+                },
+                "137": {
+                    "type": "int32",
+                    "name": "stutterResampleTempo",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 6,
+                    "constraints": {
+                        "min": 0,
+                        "max": 11
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Resample Tempo",
+                        "labels": [
+                            "32/1",
+                            "16/1",
+                            "8/1",
+                            "4/1",
+                            "2/1",
+                            "1/1",
+                            "1/2",
+                            "1/4",
+                            "1/8",
+                            "1/16",
+                            "1/32",
+                            "1/64"
+                        ],
+                        "description": "Tempo of the stutter's new sample"
+                    }
+                },
+                "138": {
+                    "type": "float32",
+                    "name": "stutterSoftness",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.2,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Stutter Softness",
+                        "description": "Softness of the stutter"
+                    }
+                },
+                "139": {
+                    "type": "int32",
+                    "name": "stutterSync",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": {
+                        "min": 0,
+                        "max": 3
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Stutter Sync",
+                        "labels": [
+                            "Free",
+                            "Tempo",
+                            "Dotted",
+                            "Triplet"
+                        ],
+                        "description": "Sync of the stutter"
+                    }
+                },
+                "140": {
+                    "type": "int32",
+                    "name": "stutterTempo",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 2,
+                    "constraints": {
+                        "min": 0,
+                        "max": 5
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Stutter Tempo",
+                        "labels": [
+                            "1/2",
+                            "1/4",
+                            "1/8",
+                            "1/16",
+                            "1/32",
+                            "1/64"
+                        ],
+                        "description": "Tempo of the stutter"
+                    }
+                },
+                "141": {
+                    "type": "boolean",
+                    "name": "subOctave",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": false,
+                    "parameter": {
+                        "name": "Sub Octave",
+                        "description": "Octave of the sub oscillator"
+                    }
+                },
+                "142": {
+                    "type": "float32",
+                    "name": "subShuffle",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Sub Shuffle",
+                        "description": "Shuffle of the sub oscillator"
+                    }
+                },
+                "143": {
+                    "type": "float32",
+                    "name": "subVolume",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": "-Infinity",
+                    "constraints": {
+                        "min": -72,
+                        "mid": -12,
+                        "max": 0,
+                        "scaling": "decibel"
+                    },
+                    "unit": "dB",
+                    "parameter": {
+                        "name": "Sub Volume",
+                        "unit": "db",
+                        "fractionDigits": 1,
+                        "description": "Sub of the sub oscillator"
+                    }
+                },
+                "144": {
+                    "type": "int32",
+                    "name": "subWaveform",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 2,
+                    "constraints": {
+                        "min": 0,
+                        "max": 10
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Sub Wave",
+                        "labels": [
+                            "Sine",
+                            "Triangle",
+                            "Square",
+                            "Saw Down",
+                            "Saw Up",
+                            "3 Steps",
+                            "4 Steps",
+                            "8 Steps",
+                            "3 Pyramid",
+                            "5 Pyramid",
+                            "9 Pyramid"
+                        ],
+                        "description": "Wave of the sub oscillator"
+                    }
+                },
+                "145": {
+                    "type": "boolean",
+                    "name": "unison1Harmonize",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": false,
+                    "parameter": {
+                        "name": "Osc 1 Harmonize",
+                        "description": "Harmonize of the oscillator 1"
+                    }
+                },
+                "146": {
+                    "type": "boolean",
+                    "name": "unison2Harmonize",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": false,
+                    "parameter": {
+                        "name": "Osc 2 Harmonize",
+                        "description": "Harmonize of the oscillator 2"
+                    }
+                },
+                "147": {
+                    "type": "float32",
+                    "name": "velocityTrack",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.0,
+                    "constraints": "bipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Velocity",
+                        "anchor": 0.5,
+                        "description": "How much the velocity sets the level"
+                    }
+                },
+                "148": {
+                    "type": "float32",
+                    "name": "volume",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": -6.02,
+                    "constraints": {
+                        "min": -72,
+                        "mid": -12,
+                        "max": 6,
+                        "scaling": "decibel"
+                    },
+                    "unit": "dB",
+                    "parameter": {
+                        "name": "Volume",
+                        "unit": "db",
+                        "fractionDigits": 1,
+                        "description": "Level of the output"
+                    }
+                },
+                "160": {
+                    "type": "string",
+                    "name": "routes"
+                },
+                "161": {
+                    "type": "string",
+                    "name": "patch"
+                },
+                "162": {
+                    "type": "string",
+                    "name": "author"
+                }
+            }
+        },
+        "pointerRules": {
+            "accepts": [
+                "Device",
+                "Selection",
+                "MetaData",
+                "SideChain"
+            ],
+            "mandatory": false
+        },
+        "tags": {
+            "type": "device",
+            "device-type": "instrument"
+        }
+    }
+]
