@@ -35,17 +35,29 @@ openDAW uses. It reloads after every build. It has a keyboard for instruments an
 effects, a test kick (not audible itself) for sidechains, the parameters as openDAW sees them, and the messages and
 errors of the panel. The audio starts with the first click.
 
-Look at the panel, not only at the code:
+Look at the panel, not only at the code. First measure it, after every change of the layout and before you show the panel
+to anyone:
+
+```
+npm run look -- my-gain
+```
+
+It opens the plugin on the running testing site in Google Chrome without a window, saves the picture as
+`plugins/my-gain/dist/panel.png` and measures the pixels of the text in it. It fails when a text is cut, when the text on
+a background (a button, a field) is not in the middle of its height, and when a value or a knob is not centred below its
+title (`h3` and `h5`). It cannot measure what you draw in a canvas, radio groups and groups with a common title, and it
+says so when it found nothing to measure. Then look at the picture, enlarged:
 
 1. No title ends in an ellipsis, nothing is cut, nothing scrolls.
 2. The list in [House Design](./11-house-design.md#before-you-publish) is done, next to the stock device that does the
    same job.
 3. The list of messages is empty.
 
-An agent does this with a headless browser: open the page, wait for `iframe[data-ready="true"]`, take a screenshot and
-look at it. The panel is in the iframe. Titles are cut when an `h5` has a `scrollWidth` larger than its `clientWidth`.
+For other states of the panel an agent uses a headless browser of its own: open the page, wait for
+`iframe[data-ready="true"]`, take a screenshot and look at it. The panel is in the iframe. Start Chrome with
+`--force-device-scale-factor` for an enlarged picture, scaling the page alone paints the frame only partly.
 
-The site has no sample and soundfont browsers, presets, file pickers, dialogs, modulation or automation. Test those in openDAW.
+A sample field takes an audio file: drop one on it or click it to choose one. The site has no recorder, soundfont browser, presets, file pickers, dialogs, modulation or automation. Test those in openDAW.
 
 ## Dropouts and load
 

@@ -1,6 +1,6 @@
 import {asInstanceOf, isDefined, Option, panic, Terminable, Terminator, UUID} from "@opendaw/lib-std"
 import {AudioData, ClassicWaveform} from "@opendaw/lib-dsp"
-import {Address, DeviceSchemaBox, InstrumentDeviceSchemaBox} from "@opendaw/lib-box"
+import {Address, DeviceSchemaBox, InstrumentDeviceSchemaBox, PointerField} from "@opendaw/lib-box"
 import {
     AutomatableParameterFieldAdapter, BpmDetector, InstrumentBox, InstrumentFactories, NoteSignal, PluginAdapters,
     PluginDeviceAdapter, PluginDevices, PluginManifest
@@ -200,6 +200,27 @@ export class PluginSession implements Terminable {
         await project.engine.queryLoadingComplete()
         project.engine.setPosition(0)
         project.engine.play()
+    }
+
+    // A sample for one of the plugin's own pointers
+    loadSample(pointer: PointerField, {name, buffer}: { readonly name: string, readonly buffer: AudioBuffer }): void {
+        const sample = LocalSamples.add(name, LocalSamples.fromAudioBuffer(buffer))
+        const {boxGraph, editing} = this.project
+        editing.modify(() => {
+            this.#dropSample(pointer)
+            pointer.refer(AudioFileBox.create(boxGraph, UUID.parse(sample.uuid), box => {
+                box.fileName.setValue(sample.name)
+                box.endInSeconds.setValue(sample.duration)
+            }))
+        })
+    }
+
+    removeSample(pointer: PointerField): void {this.project.editing.modify(() => this.#dropSample(pointer))}
+
+    #dropSample(pointer: PointerField): void {
+        const file = pointer.targetVertex.map(({box}) => box)
+        pointer.defer()
+        file.ifSome(box => {if (box.isAttached() && box.incomingEdges().length === 0) {box.delete()}})
     }
 
     // A looped kick on a muted track of its own, made when first asked for. A sidechain takes it before the mute.

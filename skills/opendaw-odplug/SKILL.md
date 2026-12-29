@@ -31,8 +31,10 @@ the manual nor in the declarations does not exist.
    `editor/index.tsx` and `editor/Editor.sass` (the panel), `tests/` (what the sound must do).
 6. **Build and test.** `cargo test` in the plugin's folder, then `npm run build -- <folder>`, which type-checks too. Fix
    every error and warning.
-7. **Look and listen.** `npm run site` as a background process, then http://localhost:8140/local/<folder>. Look at the
-   panel yourself with a screenshot when you have a browser and go through `manual/19-testing.md`. Give the user the
+7. **Look and listen.** `npm run site` as a background process, then http://localhost:8140/local/<folder>. **Measure
+   the panel with `npm run look -- <folder>` after every change of its layout** (it needs Google Chrome): it saves a picture
+   and fails when a label, value or button text is cut or not in the middle of its field. Fix what it finds before the user
+   sees the panel. Then look at the picture yourself, enlarged, and go through `manual/19-testing.md`. Give the user the
    address and ask what they hear. The page reloads after every build.
 8. **Install.** In https://opendaw.studio the user opens the dashboard's odPlug tab, clicks **Install openDAW Plugin...**
    and chooses `plugins/<folder>/dist/<id>-<version>.odplug`. Tell them the full path. Raise `version` in plugin.json for

@@ -6,7 +6,11 @@
   "scripts": {
     "new": "node scripts/new.mjs",
     "build": "node scripts/build.mjs",
+    "look": "node scripts/look.mjs",
     "share": "node scripts/share.mjs",
     "site": "npm --prefix site run dev"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.56.0"
   }
 }

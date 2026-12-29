@@ -13,8 +13,25 @@ port of [Coopiano](https://github.com/andremichelle/open-odplugs/tree/main/plugi
    [worker](./09-workers.md). An odPlug has no heap, every other buffer is part of the state.
 3. **The parameters.** Every parameter becomes a field in schema.json, with keys from 10 and units as the user reads
    them. State the original keeps in a chunk becomes fields too.
-4. **The panel.** The 176 pixels of the device panel are the plugin's editor. Lay it out anew by
-   [House Design](./11-house-design.md), do not shrink the original window.
+4. **The interface.** A port keeps the interface its users know: the sections, their order and names, the drawings and the
+   way a value is changed. If the original already has a page, like a WebCLAP, bring that page over whole, with its
+   title, patches and meter. Do not design a new one.
+   - The window (`ui.window`) is the original's page. Sections, names and places stay, bad proportions do not: knobs up to
+     about 64 pixels, headlines about 20 pixels high, text of about 11 pixels, space between a value and the next title.
+   - The device panel has 176 pixels of height. Take the sections that are played with from the same page, unchanged, and a
+     button that opens the window. A page that fits into the panel needs no window.
+   - If the original draws with pictures and a font whose license allows it, ship them and put them where its layout has them,
+     instead of building something similar. Put the frames of a knob into one picture ([assets.py](../../../plugins/odin2/assets.py)),
+     as WebP the whole of Odin 2 takes 1 MB.
+   - Put a picture of the original next to one of the port before you show it. Who knows the original must recognise it at
+     once.
+   - Pictures at rest are not enough. Run both pages, do the same clicks and drags in both and compare text, place and colour
+     of every element: a picked modulation source, a menu, a dragged knob, Escape, a loaded patch, a held note. A control that
+     is disabled in the original stays disabled, one that it does not have is not added, and a value is written the same way
+     ("54.8 %" does not become "-10.5 dB"). What differs in the end stands in NOTICE.md.
+
+   [Helm](https://github.com/andremichelle/open-odplugs/tree/main/plugins/helm/editor) builds its panel and its window from
+   the same sections.
 
 ## A reference first
 

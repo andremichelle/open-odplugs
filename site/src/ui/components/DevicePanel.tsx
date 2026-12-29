@@ -5,12 +5,13 @@ import {IconLibrary} from "@vendor/icon-library.js"
 import {FrameProtocol, FrameTasks} from "@vendor/FrameProtocol"
 import WasmWorkerUrl from "@opendaw/lib-wasm-worker/worker.js?worker&url"
 import {
-    Arrays, ControlSource, isDefined, Lifecycle, Notifier, Option, panic, Procedure, Terminable, Terminator, tryCatch, UUID
+    Arrays, ControlSource, isDefined, Lifecycle, Notifier, Option, Optional, panic, Procedure, Terminable, Terminator, tryCatch, UUID
 } from "@opendaw/lib-std"
 import {createElement} from "@opendaw/lib-jsx"
 import {AnimationFrame, Dragging, Events, Html, Shortcut} from "@opendaw/lib-dom"
 import {Address, applyUpdateTasks, Box, PointerField, PrimitiveField, PrimitiveType, SchemaRegistry, UpdateTasks, Vertex} from "@opendaw/lib-box"
-import {Grooves, NoteStreamReceiver} from "@opendaw/studio-adapters"
+import {AudioFileBoxAdapter, Grooves, NoteStreamReceiver, PluginDevices} from "@opendaw/studio-adapters"
+import {AudioFileBox} from "@opendaw/studio-boxes"
 import {Pointers} from "@opendaw/studio-enums"
 import {WasmWorker} from "@opendaw/lib-wasm-worker"
 import {PluginSession} from "@/opendaw/PluginSession"
@@ -46,7 +47,7 @@ const loadFonts = (): Promise<ReadonlyArray<FrameProtocol.Font>> => Promise.all(
     fetch(`/fonts/rubik-${weight}.woff2`).then(response => response.arrayBuffer()).then(bytes => ({weight, bytes}))))
 
 // The plugin's editor as openDAW's device panel shows it: in the studio's sandboxed frame, which edits the device
-// through messages. What needs the studio around it (sample and soundfont browsers, presets, dialogs) is refused
+// through messages. Samples come from files. What needs the studio around it (its browsers, presets, dialogs) is refused
 // and noted in the page's messages.
 export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) => {
     const {project, device, adapter, plugin, engine, audioUnitBox} = session
@@ -79,6 +80,8 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
     const workers = new Map<number, Promise<WasmWorker>>()
     const calls = new Map<number, AbortController>()
     const auditions = new Map<number, number>()
+    const audioSent = new Map<string, string>()
+    const audioWatches = new Map<string, Terminable>()
     const refused = new Set<string>()
     const touched = new Map<string, Address>()
     const state: {
@@ -118,7 +121,7 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
         touched.clear()
         if (tasks.length > 0) {send({type: "updates", tasks})}
     }
-    const transaction = ({tasks, mark}: Message<"transaction">): void => {
+    const transaction = ({tasks, mark, releases}: Message<"transaction">): void => {
         const added = tasks.flatMap(task => task.type === "new" && ownTypes.includes(task.name) ? [task.uuid] : [])
         const allowed = tasks.every(task => {
             const uuid = task.type === "new" || task.type === "delete" ? task.uuid : task.address[0]
@@ -128,7 +131,13 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
         // a drag begins: a later revert drops the editor's own edits and nothing that was open before
         if (!mark && !state.pending) {editing.mark()}
         state.applying = true
-        const result = tryCatch(() => editing.modify(() => applyUpdateTasks(graph, tasks), mark))
+        const result = tryCatch(() => editing.modify(() => {
+            applyUpdateTasks(graph, tasks)
+            // the samples the editor let go, away when nothing else uses them
+            releases.forEach(uuid => graph.findBox(UUID.parse(uuid)).ifSome(box => {
+                if (box instanceof AudioFileBox && box.isAttached() && box.pointerHub.isEmpty()) {box.delete()}
+            }))
+        }, mark))
         state.applying = false
         if (result.status === "failure") {return log(`An edit failed: ${String(result.error)}`)}
         tasks.forEach(task => {
@@ -289,6 +298,77 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
         })
         session.connectSidechain(pointers.some(isConnected))
     }
+    // the sample pointers of the device and its own boxes, a sample is a file from the disk
+    const audioPointers = (vertices: ReadonlyArray<Vertex> = Array.from(state.members)): ReadonlyArray<PointerField> => vertices.flatMap(vertex =>
+        vertex instanceof PointerField ? PluginDevices.isAudioFile(vertex) ? [vertex] : [] : audioPointers(vertex.fields()))
+    const audioPointer = (key: string): Option<PointerField> =>
+        Option.wrap(audioPointers().find(({address}) => address.toString() === key))
+    const audioFileOf = (pointer: PointerField): Option<AudioFileBoxAdapter> => pointer.targetVertex.flatMap(({box}) =>
+        box instanceof AudioFileBox ? Option.wrap(project.boxAdapters.adapterFor(box, AudioFileBoxAdapter)) : Option.None)
+    const sendAudioFiles = (): void => audioPointers().forEach(pointer => {
+        const key = pointer.address.toString()
+        const file = audioFileOf(pointer)
+        const signature = file.mapOr(({address, info, peaks}) => `${address.toString()}:${info.nonEmpty()}:${peaks.nonEmpty()}`, "")
+        if (audioSent.get(key) === signature) {return}
+        audioSent.set(key, signature)
+        const info = file.flatMap(({info}) => info).map(({numberOfFrames, sampleRate}) => ({numFrames: numberOfFrames, sampleRate}))
+        send({
+            type: "audio-file", key, name: file.mapOr(({fileName}) => fileName, undefined), info: info.unwrapOrUndefined(),
+            seconds: info.mapOr(({numFrames, sampleRate}) => numFrames / sampleRate, undefined),
+            peaks: file.flatMap(({peaks}) => peaks).map(({stages, data, numFrames, numChannels}) => ({
+                stages: stages.map(({shift, numPeaks, dataOffset}) => ({shift, numPeaks, dataOffset})),
+                data: data.map(array => array.slice()), numFrames, numChannels
+            })).unwrapOrUndefined()
+        })
+    })
+    const watchAudioFile = ({key, watch}: Message<"audio-file-watch">): void => {
+        audioWatches.get(key)?.terminate()
+        audioWatches.delete(key)
+        if (!watch) {return}
+        audioPointer(key).ifSome(pointer => {
+            const loading = new Terminator()
+            const report = (state: Extract<FrameProtocol.HostMessage, { type: "audio-file-state" }>["state"]): void =>
+                send({type: "audio-file-state", key, state})
+            audioWatches.set(key, Terminable.many(loading, pointer.catchupAndSubscribe(() => {
+                loading.terminate()
+                audioFileOf(pointer).match({
+                    none: () => report({type: "none"}),
+                    some: file => {
+                        const name = file.fileName
+                        report({type: "file", name})
+                        loading.own(file.getOrCreateLoader().subscribe(state => {
+                            if (state.type === "loaded") {
+                                sendAudioFiles()
+                                report({type: "loaded", name})
+                            } else if (state.type === "progress") {
+                                report({type: "progress", progress: state.progress})
+                            } else if (state.type === "error") {
+                                report({type: "error", reason: state.reason})
+                            }
+                        }))
+                    }
+                })
+            })))
+        })
+    }
+    const loadSample = (key: string, file: Optional<File>): void => {
+        if (!isDefined(file)) {return}
+        file.arrayBuffer().then(bytes => session.env.audioContext.decodeAudioData(bytes)).then(
+            buffer => audioPointer(key).ifSome(pointer => session.loadSample(pointer, {name: file.name, buffer})),
+            () => log(`${file.name} is no audio file this browser can read`))
+    }
+    const sampleTarget = ({key, action, files}: Message<"sample-target">): void => {
+        switch (action) {
+            case "drop": return loadSample(key, files.at(0))
+            case "browse": {
+                const input: HTMLInputElement = <input type="file" accept="audio/*"/>
+                input.onchange = () => loadSample(key, input.files?.item(0) ?? undefined)
+                return input.click()
+            }
+            case "remove": return audioPointer(key).ifSome(pointer => session.removeSample(pointer))
+            case "record": return log("Only openDAW records samples")
+        }
+    }
     const receive = (message: FrameProtocol.FrameMessage): void => {
         switch (message.type) {
             case "ready":
@@ -386,6 +466,8 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
             }
             case "window": return openWindow(message)
             case "groove-choose": return chooseGroove(message)
+            case "audio-file-watch": return watchAudioFile(message)
+            case "sample-target": return sampleTarget(message)
             case "clipboard-watch": return sendClipboard(message.entryType)
             case "clipboard-write":
                 clipboard.entries.set(message.entryType, message.json)
@@ -426,6 +508,8 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
                         return isMember(state.members, uuid) || isMember(before, uuid)
                     })
                     Arrays.clear(updates)
+                    // a pointer that changes finds its file in the frame
+                    sendAudioFiles()
                     if (tasks.length > 0) {send({type: "updates", tasks})}
                 }
             }))
@@ -446,6 +530,7 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
         })
         sendGrooves()
         sendSidechains()
+        sendAudioFiles()
         const transport = (): void => send({
             type: "transport", isPlaying: engine.isPlaying.getValue(), position: engine.position.getValue(),
             bpm: timelineBox.bpm.getValue(), nextBar: undefined
@@ -504,6 +589,7 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
             state.window.ifSome(open => open.terminate())
             state.notes.ifSome(subscription => subscription.terminate())
             streams.forEach(stream => stream.terminate())
+            audioWatches.forEach(watch => watch.terminate())
             calls.forEach(controller => controller.abort())
             workers.forEach(started => started.then(worker => worker.terminate(), () => {}))
         }

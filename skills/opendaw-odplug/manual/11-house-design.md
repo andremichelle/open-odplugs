@@ -130,6 +130,37 @@ component
    A row of switches below the knobs keeps `rows: [0.625]`, like Stereo Tool and Ping Pong.
 8. Controls that make no sense in the current state are disabled, not hidden.
 9. Every control keeps the default cursor. No custom cursors, hover effects or transitions.
+10. In a parameter heavy device a title and its value are one block in the middle of their field: the same space above the
+    title as below the value, and both on the same vertical axis. Give both rows the height of a text line and centre the
+    block, never stretch the rows over the field. The label of a menu is 0.75 of its button's size, so the button gets
+    `calc(8px / 0.75)` to match the 8 pixels of the other values:
+    ```sass
+    > div.control
+      display: grid
+      grid-template-rows: 10px 10px
+      row-gap: 1px
+      align-content: center
+      justify-items: center
+      align-items: center
+      line-height: 10px
+
+      button
+        font-size: calc(8px / 0.75)
+
+      > h3
+        margin: 0
+        font-size: 9px
+        font-weight: normal
+        line-height: 10px
+        white-space: nowrap
+    ```
+11. Text sits in the middle of whatever has a background: a button, a toggle, a coloured field. `npm run look` measures
+    it, see [Testing](./19-testing.md#the-testing-site). Your eye on a small screenshot does not.
+
+12. A panel never shows everything a big synthesizer has. A hundred small values side by side tell nobody where to begin. Take
+    the sections that are played with, knobs beside a drawn wave, filter curve or envelope, and put all sections into a
+    window (`ui.window`). [Helm](https://github.com/andremichelle/open-odplugs/tree/main/plugins/helm/editor) does it. A port
+    keeps the original's interface, see [Porting a Plugin](./20-porting.md#before-you-start).
 
 ## Displays
 
@@ -266,8 +297,10 @@ component
 
 ## Before you publish
 
-1. Put the device next to the stock device that does the same job and compare: the layout, the kind of controls,
+1. `npm run look -- <folder>` passes: every title, value and button text it can measure sits in the middle, and knobs
+   beside each other stand on one line, also those of a last column with other content above them. Buttons on one line have one height.
+2. Put the device next to the stock device that does the same job and compare: the layout, the kind of controls,
    title sizes, colours, spacing. The header shows the whole name.
-2. Check every state: each choice selected, the switch on and off, the display idle and busy. Nothing moves.
-3. Look for empty space. A blank cell between controls means the grid has the wrong number of columns. A gap at the
+3. Check every state: each choice selected, the switch on and off, the display idle and busy. Nothing moves.
+4. Look for empty space. A blank cell between controls means the grid has the wrong number of columns. A gap at the
    bottom means the rows are not spread over the height.
