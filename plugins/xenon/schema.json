@@ -1,0 +1,2690 @@
+[
+    {
+        "type": "box",
+        "class": {
+            "name": "opendaw.xenon:XenonDeviceBox",
+            "fields": {
+                "1": {
+                    "type": "pointer",
+                    "name": "host",
+                    "pointerType": "InstrumentHost",
+                    "mandatory": true
+                },
+                "2": {
+                    "type": "string",
+                    "name": "label"
+                },
+                "3": {
+                    "type": "string",
+                    "name": "icon"
+                },
+                "4": {
+                    "type": "boolean",
+                    "name": "enabled",
+                    "value": true
+                },
+                "5": {
+                    "type": "boolean",
+                    "name": "minimized",
+                    "value": false
+                },
+                "10": {
+                    "type": "float32",
+                    "name": "position",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Position",
+                        "description": "Where in the sample the grains start"
+                    }
+                },
+                "11": {
+                    "type": "float32",
+                    "name": "spray",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.05,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Spray",
+                        "description": "How far a grain's start strays from the position by chance"
+                    }
+                },
+                "12": {
+                    "type": "float32",
+                    "name": "scan",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": -2,
+                        "max": 2,
+                        "scaling": "linear"
+                    },
+                    "unit": "x",
+                    "parameter": {
+                        "name": "Scan",
+                        "anchor": 0.5,
+                        "fractionDigits": 2,
+                        "description": "Moves the position while a note is held, 1 is the speed of the sample"
+                    }
+                },
+                "13": {
+                    "type": "float32",
+                    "name": "size",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 80,
+                    "constraints": {
+                        "min": 1,
+                        "max": 2000,
+                        "scaling": "exponential"
+                    },
+                    "unit": "ms",
+                    "parameter": {
+                        "name": "Size",
+                        "fractionDigits": 1,
+                        "description": "Length of a grain"
+                    }
+                },
+                "14": {
+                    "type": "float32",
+                    "name": "density",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 20,
+                    "constraints": {
+                        "min": 0.5,
+                        "max": 200,
+                        "scaling": "exponential"
+                    },
+                    "unit": "/s",
+                    "parameter": {
+                        "name": "Density",
+                        "fractionDigits": 1,
+                        "description": "Grains per second of each voice"
+                    }
+                },
+                "15": {
+                    "type": "int32",
+                    "name": "sync",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": 0,
+                        "max": 4
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Sync",
+                        "labels": [
+                            "Off",
+                            "1/4",
+                            "1/8",
+                            "1/16",
+                            "1/32"
+                        ],
+                        "description": "Starts the grains in a note length instead of by the density"
+                    }
+                },
+                "16": {
+                    "type": "float32",
+                    "name": "reverse",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Reverse",
+                        "description": "The chance of a grain to play backwards"
+                    }
+                },
+                "17": {
+                    "type": "float32",
+                    "name": "shape",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.25,
+                    "constraints": "unipolar",
+                    "unit": "",
+                    "parameter": {
+                        "name": "Shape",
+                        "fractionDigits": 0,
+                        "description": "The envelope of a grain: from Gauss over Hann, triangle and percussive to swelling"
+                    }
+                },
+                "18": {
+                    "type": "float32",
+                    "name": "pitch",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": -48,
+                        "max": 48,
+                        "scaling": "linear"
+                    },
+                    "unit": "st",
+                    "parameter": {
+                        "name": "Pitch",
+                        "anchor": 0.5,
+                        "fractionDigits": 1,
+                        "description": "Transposes the grains"
+                    }
+                },
+                "19": {
+                    "type": "float32",
+                    "name": "fine",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": -100,
+                        "max": 100,
+                        "scaling": "linear"
+                    },
+                    "unit": "ct",
+                    "parameter": {
+                        "name": "Fine",
+                        "anchor": 0.5,
+                        "fractionDigits": 0,
+                        "description": "Fine tuning of the grains"
+                    }
+                },
+                "20": {
+                    "type": "float32",
+                    "name": "pitchRandom",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": 0,
+                        "max": 24,
+                        "scaling": "linear"
+                    },
+                    "unit": "st",
+                    "parameter": {
+                        "name": "Random",
+                        "fractionDigits": 1,
+                        "description": "How far the pitch of a grain strays by chance"
+                    }
+                },
+                "21": {
+                    "type": "int32",
+                    "name": "scale",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": 0,
+                        "max": 4
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Scale",
+                        "labels": [
+                            "Off",
+                            "Octaves",
+                            "Fifths",
+                            "Major",
+                            "Minor"
+                        ],
+                        "description": "The steps the random pitch keeps to"
+                    }
+                },
+                "22": {
+                    "type": "boolean",
+                    "name": "keyTrack",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": true,
+                    "parameter": {
+                        "name": "Key Track",
+                        "description": "The key sets the pitch"
+                    }
+                },
+                "23": {
+                    "type": "float32",
+                    "name": "glide",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": 0,
+                        "max": 1000,
+                        "scaling": "linear"
+                    },
+                    "unit": "ms",
+                    "parameter": {
+                        "name": "Glide",
+                        "fractionDigits": 0,
+                        "description": "Time a legato note takes to reach its pitch in Mono"
+                    }
+                },
+                "24": {
+                    "type": "int32",
+                    "name": "filterType",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": 0,
+                        "max": 2
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Filter",
+                        "labels": [
+                            "Low",
+                            "Band",
+                            "High"
+                        ],
+                        "description": "Type of the filter in every grain: low, band or high pass"
+                    }
+                },
+                "25": {
+                    "type": "float32",
+                    "name": "cutoff",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 20000,
+                    "constraints": {
+                        "min": 20,
+                        "max": 20000,
+                        "scaling": "exponential"
+                    },
+                    "unit": "Hz",
+                    "parameter": {
+                        "name": "Cutoff",
+                        "format": "frequency",
+                        "description": "Frequency of the filter"
+                    }
+                },
+                "26": {
+                    "type": "float32",
+                    "name": "resonance",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.1,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Resonance",
+                        "description": "Resonance of the filter"
+                    }
+                },
+                "27": {
+                    "type": "float32",
+                    "name": "cutoffRandom",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Random",
+                        "description": "How far the cutoff of a grain strays by chance, up to four octaves"
+                    }
+                },
+                "28": {
+                    "type": "float32",
+                    "name": "azimuth",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": -180,
+                        "max": 180,
+                        "scaling": "linear"
+                    },
+                    "unit": "°",
+                    "parameter": {
+                        "name": "Azimuth",
+                        "anchor": 0.5,
+                        "fractionDigits": 0,
+                        "description": "Direction of the grains around the head"
+                    }
+                },
+                "29": {
+                    "type": "float32",
+                    "name": "spread",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 30,
+                    "constraints": {
+                        "min": 0,
+                        "max": 180,
+                        "scaling": "linear"
+                    },
+                    "unit": "°",
+                    "parameter": {
+                        "name": "Spread",
+                        "fractionDigits": 0,
+                        "description": "The angle the grains spread over"
+                    }
+                },
+                "30": {
+                    "type": "float32",
+                    "name": "elevation",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": -90,
+                        "max": 90,
+                        "scaling": "linear"
+                    },
+                    "unit": "°",
+                    "parameter": {
+                        "name": "Elevation",
+                        "anchor": 0.5,
+                        "fractionDigits": 0,
+                        "description": "Height of the grains"
+                    }
+                },
+                "31": {
+                    "type": "float32",
+                    "name": "distance",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": {
+                        "min": 0.5,
+                        "max": 30,
+                        "scaling": "exponential"
+                    },
+                    "unit": "m",
+                    "parameter": {
+                        "name": "Distance",
+                        "fractionDigits": 1,
+                        "description": "Distance of the grains"
+                    }
+                },
+                "32": {
+                    "type": "float32",
+                    "name": "distanceRandom",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Random",
+                        "description": "How far the distance of a grain strays by chance"
+                    }
+                },
+                "33": {
+                    "type": "float32",
+                    "name": "motion",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Motion",
+                        "description": "Speed of the grains around the head"
+                    }
+                },
+                "34": {
+                    "type": "float32",
+                    "name": "room",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.15,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Room",
+                        "description": "What the grains send into the room"
+                    }
+                },
+                "35": {
+                    "type": "float32",
+                    "name": "width",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Width",
+                        "description": "Stereo width of the output"
+                    }
+                },
+                "36": {
+                    "type": "float32",
+                    "name": "attack",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 10,
+                    "constraints": {
+                        "min": 1,
+                        "max": 5000,
+                        "scaling": "exponential"
+                    },
+                    "unit": "ms",
+                    "parameter": {
+                        "name": "Attack",
+                        "fractionDigits": 1,
+                        "description": "Attack of the voice"
+                    }
+                },
+                "37": {
+                    "type": "float32",
+                    "name": "decay",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 300,
+                    "constraints": {
+                        "min": 1,
+                        "max": 5000,
+                        "scaling": "exponential"
+                    },
+                    "unit": "ms",
+                    "parameter": {
+                        "name": "Decay",
+                        "fractionDigits": 1,
+                        "description": "Decay of the voice"
+                    }
+                },
+                "38": {
+                    "type": "float32",
+                    "name": "sustain",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Sustain",
+                        "description": "Sustain of the voice"
+                    }
+                },
+                "39": {
+                    "type": "float32",
+                    "name": "release",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 600,
+                    "constraints": {
+                        "min": 1,
+                        "max": 8000,
+                        "scaling": "exponential"
+                    },
+                    "unit": "ms",
+                    "parameter": {
+                        "name": "Release",
+                        "fractionDigits": 1,
+                        "description": "Release of the voice"
+                    }
+                },
+                "40": {
+                    "type": "float32",
+                    "name": "velocity",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.5,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Velocity",
+                        "description": "How much the velocity sets the level"
+                    }
+                },
+                "41": {
+                    "type": "float32",
+                    "name": "gain",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": -36,
+                        "max": 12,
+                        "scaling": "linear"
+                    },
+                    "unit": "dB",
+                    "parameter": {
+                        "name": "Gain",
+                        "unit": "dB",
+                        "fractionDigits": 1,
+                        "description": "Level of the grains"
+                    }
+                },
+                "42": {
+                    "type": "int32",
+                    "name": "voices",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 8,
+                    "constraints": {
+                        "min": 1,
+                        "max": 16
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Voices",
+                        "description": "The most notes sounding at once"
+                    }
+                },
+                "43": {
+                    "type": "int32",
+                    "name": "mode",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": {
+                        "min": 0,
+                        "max": 1
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Mode",
+                        "labels": [
+                            "Mono",
+                            "Poly"
+                        ],
+                        "description": "One voice with legato, or a voice per note"
+                    }
+                },
+                "44": {
+                    "type": "float32",
+                    "name": "lfo1Rate",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0.5,
+                    "constraints": {
+                        "min": 0.02,
+                        "max": 20,
+                        "scaling": "exponential"
+                    },
+                    "unit": "Hz",
+                    "parameter": {
+                        "name": "LFO 1",
+                        "fractionDigits": 2,
+                        "description": "Speed of LFO 1"
+                    }
+                },
+                "45": {
+                    "type": "int32",
+                    "name": "lfo1Shape",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": 0,
+                        "max": 4
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Wave 1",
+                        "labels": [
+                            "Sine",
+                            "Triangle",
+                            "Saw",
+                            "Square",
+                            "Random"
+                        ],
+                        "description": "Wave of LFO 1"
+                    }
+                },
+                "46": {
+                    "type": "float32",
+                    "name": "lfo2Rate",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 3,
+                    "constraints": {
+                        "min": 0.02,
+                        "max": 20,
+                        "scaling": "exponential"
+                    },
+                    "unit": "Hz",
+                    "parameter": {
+                        "name": "LFO 2",
+                        "fractionDigits": 2,
+                        "description": "Speed of LFO 2"
+                    }
+                },
+                "47": {
+                    "type": "int32",
+                    "name": "lfo2Shape",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": {
+                        "min": 0,
+                        "max": 4
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Wave 2",
+                        "labels": [
+                            "Sine",
+                            "Triangle",
+                            "Saw",
+                            "Square",
+                            "Random"
+                        ],
+                        "description": "Wave of LFO 2"
+                    }
+                },
+                "48": {
+                    "type": "float32",
+                    "name": "env2Attack",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 200,
+                    "constraints": {
+                        "min": 1,
+                        "max": 5000,
+                        "scaling": "exponential"
+                    },
+                    "unit": "ms",
+                    "parameter": {
+                        "name": "Attack 2",
+                        "fractionDigits": 1,
+                        "description": "Attack of envelope 2"
+                    }
+                },
+                "49": {
+                    "type": "float32",
+                    "name": "env2Decay",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 800,
+                    "constraints": {
+                        "min": 1,
+                        "max": 5000,
+                        "scaling": "exponential"
+                    },
+                    "unit": "ms",
+                    "parameter": {
+                        "name": "Decay 2",
+                        "fractionDigits": 1,
+                        "description": "Decay of envelope 2"
+                    }
+                },
+                "50": {
+                    "type": "float32",
+                    "name": "env2Sustain",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Sustain 2",
+                        "description": "Sustain of envelope 2"
+                    }
+                },
+                "51": {
+                    "type": "float32",
+                    "name": "env2Release",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 600,
+                    "constraints": {
+                        "min": 1,
+                        "max": 8000,
+                        "scaling": "exponential"
+                    },
+                    "unit": "ms",
+                    "parameter": {
+                        "name": "Release 2",
+                        "fractionDigits": 1,
+                        "description": "Release of envelope 2"
+                    }
+                },
+                "52": {
+                    "type": "float32",
+                    "name": "wheel",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Wheel",
+                        "description": "A source of modulation to automate or to map to a controller, such as the modulation wheel"
+                    }
+                },
+                "53": {
+                    "type": "float32",
+                    "name": "pressure",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Pressure",
+                        "description": "A source of modulation to automate or to map to a controller, such as the pressure of the keys"
+                    }
+                },
+                "60": {
+                    "type": "pointer",
+                    "name": "sample",
+                    "pointerType": "AudioFile",
+                    "mandatory": false
+                },
+                "61": {
+                    "type": "object",
+                    "name": "modulation",
+                    "class": {
+                        "name": "Modulation",
+                        "fields": {
+                            "1": {
+                                "type": "object",
+                                "name": "position",
+                                "class": {
+                                    "name": "ModulationDepths",
+                                    "fields": {
+                                        "1": {
+                                            "type": "float32",
+                                            "name": "lfo1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "2": {
+                                            "type": "float32",
+                                            "name": "lfo2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "3": {
+                                            "type": "float32",
+                                            "name": "env1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "4": {
+                                            "type": "float32",
+                                            "name": "env2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "5": {
+                                            "type": "float32",
+                                            "name": "random",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "6": {
+                                            "type": "float32",
+                                            "name": "velocity",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "7": {
+                                            "type": "float32",
+                                            "name": "key",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "8": {
+                                            "type": "float32",
+                                            "name": "wheel",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "9": {
+                                            "type": "float32",
+                                            "name": "pressure",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "10": {
+                                            "type": "float32",
+                                            "name": "age",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        }
+                                    }
+                                }
+                            },
+                            "2": {
+                                "type": "object",
+                                "name": "spray",
+                                "class": {
+                                    "name": "ModulationDepths",
+                                    "fields": {
+                                        "1": {
+                                            "type": "float32",
+                                            "name": "lfo1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "2": {
+                                            "type": "float32",
+                                            "name": "lfo2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "3": {
+                                            "type": "float32",
+                                            "name": "env1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "4": {
+                                            "type": "float32",
+                                            "name": "env2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "5": {
+                                            "type": "float32",
+                                            "name": "random",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "6": {
+                                            "type": "float32",
+                                            "name": "velocity",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "7": {
+                                            "type": "float32",
+                                            "name": "key",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "8": {
+                                            "type": "float32",
+                                            "name": "wheel",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "9": {
+                                            "type": "float32",
+                                            "name": "pressure",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "10": {
+                                            "type": "float32",
+                                            "name": "age",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        }
+                                    }
+                                }
+                            },
+                            "4": {
+                                "type": "object",
+                                "name": "size",
+                                "class": {
+                                    "name": "ModulationDepths",
+                                    "fields": {
+                                        "1": {
+                                            "type": "float32",
+                                            "name": "lfo1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "2": {
+                                            "type": "float32",
+                                            "name": "lfo2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "3": {
+                                            "type": "float32",
+                                            "name": "env1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "4": {
+                                            "type": "float32",
+                                            "name": "env2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "5": {
+                                            "type": "float32",
+                                            "name": "random",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "6": {
+                                            "type": "float32",
+                                            "name": "velocity",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "7": {
+                                            "type": "float32",
+                                            "name": "key",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "8": {
+                                            "type": "float32",
+                                            "name": "wheel",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "9": {
+                                            "type": "float32",
+                                            "name": "pressure",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "10": {
+                                            "type": "float32",
+                                            "name": "age",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        }
+                                    }
+                                }
+                            },
+                            "5": {
+                                "type": "object",
+                                "name": "density",
+                                "class": {
+                                    "name": "ModulationDepths",
+                                    "fields": {
+                                        "1": {
+                                            "type": "float32",
+                                            "name": "lfo1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "2": {
+                                            "type": "float32",
+                                            "name": "lfo2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "3": {
+                                            "type": "float32",
+                                            "name": "env1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "4": {
+                                            "type": "float32",
+                                            "name": "env2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "5": {
+                                            "type": "float32",
+                                            "name": "random",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "6": {
+                                            "type": "float32",
+                                            "name": "velocity",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "7": {
+                                            "type": "float32",
+                                            "name": "key",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "8": {
+                                            "type": "float32",
+                                            "name": "wheel",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "9": {
+                                            "type": "float32",
+                                            "name": "pressure",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "10": {
+                                            "type": "float32",
+                                            "name": "age",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        }
+                                    }
+                                }
+                            },
+                            "7": {
+                                "type": "object",
+                                "name": "reverse",
+                                "class": {
+                                    "name": "ModulationDepths",
+                                    "fields": {
+                                        "1": {
+                                            "type": "float32",
+                                            "name": "lfo1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "2": {
+                                            "type": "float32",
+                                            "name": "lfo2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "3": {
+                                            "type": "float32",
+                                            "name": "env1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "4": {
+                                            "type": "float32",
+                                            "name": "env2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "5": {
+                                            "type": "float32",
+                                            "name": "random",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "6": {
+                                            "type": "float32",
+                                            "name": "velocity",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "7": {
+                                            "type": "float32",
+                                            "name": "key",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "8": {
+                                            "type": "float32",
+                                            "name": "wheel",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "9": {
+                                            "type": "float32",
+                                            "name": "pressure",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "10": {
+                                            "type": "float32",
+                                            "name": "age",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        }
+                                    }
+                                }
+                            },
+                            "8": {
+                                "type": "object",
+                                "name": "shape",
+                                "class": {
+                                    "name": "ModulationDepths",
+                                    "fields": {
+                                        "1": {
+                                            "type": "float32",
+                                            "name": "lfo1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "2": {
+                                            "type": "float32",
+                                            "name": "lfo2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "3": {
+                                            "type": "float32",
+                                            "name": "env1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "4": {
+                                            "type": "float32",
+                                            "name": "env2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "5": {
+                                            "type": "float32",
+                                            "name": "random",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "6": {
+                                            "type": "float32",
+                                            "name": "velocity",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "7": {
+                                            "type": "float32",
+                                            "name": "key",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "8": {
+                                            "type": "float32",
+                                            "name": "wheel",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "9": {
+                                            "type": "float32",
+                                            "name": "pressure",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "10": {
+                                            "type": "float32",
+                                            "name": "age",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        }
+                                    }
+                                }
+                            },
+                            "9": {
+                                "type": "object",
+                                "name": "pitch",
+                                "class": {
+                                    "name": "ModulationDepths",
+                                    "fields": {
+                                        "1": {
+                                            "type": "float32",
+                                            "name": "lfo1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "2": {
+                                            "type": "float32",
+                                            "name": "lfo2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "3": {
+                                            "type": "float32",
+                                            "name": "env1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "4": {
+                                            "type": "float32",
+                                            "name": "env2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "5": {
+                                            "type": "float32",
+                                            "name": "random",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "6": {
+                                            "type": "float32",
+                                            "name": "velocity",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "7": {
+                                            "type": "float32",
+                                            "name": "key",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "8": {
+                                            "type": "float32",
+                                            "name": "wheel",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "9": {
+                                            "type": "float32",
+                                            "name": "pressure",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "10": {
+                                            "type": "float32",
+                                            "name": "age",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        }
+                                    }
+                                }
+                            },
+                            "10": {
+                                "type": "object",
+                                "name": "fine",
+                                "class": {
+                                    "name": "ModulationDepths",
+                                    "fields": {
+                                        "1": {
+                                            "type": "float32",
+                                            "name": "lfo1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "2": {
+                                            "type": "float32",
+                                            "name": "lfo2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "3": {
+                                            "type": "float32",
+                                            "name": "env1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "4": {
+                                            "type": "float32",
+                                            "name": "env2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "5": {
+                                            "type": "float32",
+                                            "name": "random",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "6": {
+                                            "type": "float32",
+                                            "name": "velocity",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "7": {
+                                            "type": "float32",
+                                            "name": "key",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "8": {
+                                            "type": "float32",
+                                            "name": "wheel",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "9": {
+                                            "type": "float32",
+                                            "name": "pressure",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "10": {
+                                            "type": "float32",
+                                            "name": "age",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        }
+                                    }
+                                }
+                            },
+                            "11": {
+                                "type": "object",
+                                "name": "pitchRandom",
+                                "class": {
+                                    "name": "ModulationDepths",
+                                    "fields": {
+                                        "1": {
+                                            "type": "float32",
+                                            "name": "lfo1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "2": {
+                                            "type": "float32",
+                                            "name": "lfo2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "3": {
+                                            "type": "float32",
+                                            "name": "env1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "4": {
+                                            "type": "float32",
+                                            "name": "env2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "5": {
+                                            "type": "float32",
+                                            "name": "random",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "6": {
+                                            "type": "float32",
+                                            "name": "velocity",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "7": {
+                                            "type": "float32",
+                                            "name": "key",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "8": {
+                                            "type": "float32",
+                                            "name": "wheel",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "9": {
+                                            "type": "float32",
+                                            "name": "pressure",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "10": {
+                                            "type": "float32",
+                                            "name": "age",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        }
+                                    }
+                                }
+                            },
+                            "16": {
+                                "type": "object",
+                                "name": "cutoff",
+                                "class": {
+                                    "name": "ModulationDepths",
+                                    "fields": {
+                                        "1": {
+                                            "type": "float32",
+                                            "name": "lfo1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "2": {
+                                            "type": "float32",
+                                            "name": "lfo2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "3": {
+                                            "type": "float32",
+                                            "name": "env1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "4": {
+                                            "type": "float32",
+                                            "name": "env2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "5": {
+                                            "type": "float32",
+                                            "name": "random",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "6": {
+                                            "type": "float32",
+                                            "name": "velocity",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "7": {
+                                            "type": "float32",
+                                            "name": "key",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "8": {
+                                            "type": "float32",
+                                            "name": "wheel",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "9": {
+                                            "type": "float32",
+                                            "name": "pressure",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "10": {
+                                            "type": "float32",
+                                            "name": "age",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        }
+                                    }
+                                }
+                            },
+                            "17": {
+                                "type": "object",
+                                "name": "resonance",
+                                "class": {
+                                    "name": "ModulationDepths",
+                                    "fields": {
+                                        "1": {
+                                            "type": "float32",
+                                            "name": "lfo1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "2": {
+                                            "type": "float32",
+                                            "name": "lfo2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "3": {
+                                            "type": "float32",
+                                            "name": "env1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "4": {
+                                            "type": "float32",
+                                            "name": "env2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "5": {
+                                            "type": "float32",
+                                            "name": "random",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "6": {
+                                            "type": "float32",
+                                            "name": "velocity",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "7": {
+                                            "type": "float32",
+                                            "name": "key",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "8": {
+                                            "type": "float32",
+                                            "name": "wheel",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "9": {
+                                            "type": "float32",
+                                            "name": "pressure",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "10": {
+                                            "type": "float32",
+                                            "name": "age",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        }
+                                    }
+                                }
+                            },
+                            "18": {
+                                "type": "object",
+                                "name": "cutoffRandom",
+                                "class": {
+                                    "name": "ModulationDepths",
+                                    "fields": {
+                                        "1": {
+                                            "type": "float32",
+                                            "name": "lfo1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "2": {
+                                            "type": "float32",
+                                            "name": "lfo2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "3": {
+                                            "type": "float32",
+                                            "name": "env1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "4": {
+                                            "type": "float32",
+                                            "name": "env2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "5": {
+                                            "type": "float32",
+                                            "name": "random",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "6": {
+                                            "type": "float32",
+                                            "name": "velocity",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "7": {
+                                            "type": "float32",
+                                            "name": "key",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "8": {
+                                            "type": "float32",
+                                            "name": "wheel",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "9": {
+                                            "type": "float32",
+                                            "name": "pressure",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "10": {
+                                            "type": "float32",
+                                            "name": "age",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        }
+                                    }
+                                }
+                            },
+                            "19": {
+                                "type": "object",
+                                "name": "azimuth",
+                                "class": {
+                                    "name": "ModulationDepths",
+                                    "fields": {
+                                        "1": {
+                                            "type": "float32",
+                                            "name": "lfo1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "2": {
+                                            "type": "float32",
+                                            "name": "lfo2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "3": {
+                                            "type": "float32",
+                                            "name": "env1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "4": {
+                                            "type": "float32",
+                                            "name": "env2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "5": {
+                                            "type": "float32",
+                                            "name": "random",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "6": {
+                                            "type": "float32",
+                                            "name": "velocity",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "7": {
+                                            "type": "float32",
+                                            "name": "key",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "8": {
+                                            "type": "float32",
+                                            "name": "wheel",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "9": {
+                                            "type": "float32",
+                                            "name": "pressure",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "10": {
+                                            "type": "float32",
+                                            "name": "age",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        }
+                                    }
+                                }
+                            },
+                            "20": {
+                                "type": "object",
+                                "name": "spread",
+                                "class": {
+                                    "name": "ModulationDepths",
+                                    "fields": {
+                                        "1": {
+                                            "type": "float32",
+                                            "name": "lfo1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "2": {
+                                            "type": "float32",
+                                            "name": "lfo2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "3": {
+                                            "type": "float32",
+                                            "name": "env1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "4": {
+                                            "type": "float32",
+                                            "name": "env2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "5": {
+                                            "type": "float32",
+                                            "name": "random",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "6": {
+                                            "type": "float32",
+                                            "name": "velocity",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "7": {
+                                            "type": "float32",
+                                            "name": "key",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "8": {
+                                            "type": "float32",
+                                            "name": "wheel",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "9": {
+                                            "type": "float32",
+                                            "name": "pressure",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "10": {
+                                            "type": "float32",
+                                            "name": "age",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        }
+                                    }
+                                }
+                            },
+                            "21": {
+                                "type": "object",
+                                "name": "elevation",
+                                "class": {
+                                    "name": "ModulationDepths",
+                                    "fields": {
+                                        "1": {
+                                            "type": "float32",
+                                            "name": "lfo1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "2": {
+                                            "type": "float32",
+                                            "name": "lfo2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "3": {
+                                            "type": "float32",
+                                            "name": "env1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "4": {
+                                            "type": "float32",
+                                            "name": "env2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "5": {
+                                            "type": "float32",
+                                            "name": "random",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "6": {
+                                            "type": "float32",
+                                            "name": "velocity",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "7": {
+                                            "type": "float32",
+                                            "name": "key",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "8": {
+                                            "type": "float32",
+                                            "name": "wheel",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "9": {
+                                            "type": "float32",
+                                            "name": "pressure",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "10": {
+                                            "type": "float32",
+                                            "name": "age",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        }
+                                    }
+                                }
+                            },
+                            "22": {
+                                "type": "object",
+                                "name": "distance",
+                                "class": {
+                                    "name": "ModulationDepths",
+                                    "fields": {
+                                        "1": {
+                                            "type": "float32",
+                                            "name": "lfo1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "2": {
+                                            "type": "float32",
+                                            "name": "lfo2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "3": {
+                                            "type": "float32",
+                                            "name": "env1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "4": {
+                                            "type": "float32",
+                                            "name": "env2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "5": {
+                                            "type": "float32",
+                                            "name": "random",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "6": {
+                                            "type": "float32",
+                                            "name": "velocity",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "7": {
+                                            "type": "float32",
+                                            "name": "key",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "8": {
+                                            "type": "float32",
+                                            "name": "wheel",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "9": {
+                                            "type": "float32",
+                                            "name": "pressure",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "10": {
+                                            "type": "float32",
+                                            "name": "age",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        }
+                                    }
+                                }
+                            },
+                            "23": {
+                                "type": "object",
+                                "name": "distanceRandom",
+                                "class": {
+                                    "name": "ModulationDepths",
+                                    "fields": {
+                                        "1": {
+                                            "type": "float32",
+                                            "name": "lfo1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "2": {
+                                            "type": "float32",
+                                            "name": "lfo2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "3": {
+                                            "type": "float32",
+                                            "name": "env1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "4": {
+                                            "type": "float32",
+                                            "name": "env2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "5": {
+                                            "type": "float32",
+                                            "name": "random",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "6": {
+                                            "type": "float32",
+                                            "name": "velocity",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "7": {
+                                            "type": "float32",
+                                            "name": "key",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "8": {
+                                            "type": "float32",
+                                            "name": "wheel",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "9": {
+                                            "type": "float32",
+                                            "name": "pressure",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "10": {
+                                            "type": "float32",
+                                            "name": "age",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        }
+                                    }
+                                }
+                            },
+                            "24": {
+                                "type": "object",
+                                "name": "motion",
+                                "class": {
+                                    "name": "ModulationDepths",
+                                    "fields": {
+                                        "1": {
+                                            "type": "float32",
+                                            "name": "lfo1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "2": {
+                                            "type": "float32",
+                                            "name": "lfo2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "3": {
+                                            "type": "float32",
+                                            "name": "env1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "4": {
+                                            "type": "float32",
+                                            "name": "env2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "5": {
+                                            "type": "float32",
+                                            "name": "random",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "6": {
+                                            "type": "float32",
+                                            "name": "velocity",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "7": {
+                                            "type": "float32",
+                                            "name": "key",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "8": {
+                                            "type": "float32",
+                                            "name": "wheel",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "9": {
+                                            "type": "float32",
+                                            "name": "pressure",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "10": {
+                                            "type": "float32",
+                                            "name": "age",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        }
+                                    }
+                                }
+                            },
+                            "25": {
+                                "type": "object",
+                                "name": "room",
+                                "class": {
+                                    "name": "ModulationDepths",
+                                    "fields": {
+                                        "1": {
+                                            "type": "float32",
+                                            "name": "lfo1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "2": {
+                                            "type": "float32",
+                                            "name": "lfo2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "3": {
+                                            "type": "float32",
+                                            "name": "env1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "4": {
+                                            "type": "float32",
+                                            "name": "env2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "5": {
+                                            "type": "float32",
+                                            "name": "random",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "6": {
+                                            "type": "float32",
+                                            "name": "velocity",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "7": {
+                                            "type": "float32",
+                                            "name": "key",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "8": {
+                                            "type": "float32",
+                                            "name": "wheel",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "9": {
+                                            "type": "float32",
+                                            "name": "pressure",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "10": {
+                                            "type": "float32",
+                                            "name": "age",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        }
+                                    }
+                                }
+                            },
+                            "32": {
+                                "type": "object",
+                                "name": "gain",
+                                "class": {
+                                    "name": "ModulationDepths",
+                                    "fields": {
+                                        "1": {
+                                            "type": "float32",
+                                            "name": "lfo1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "2": {
+                                            "type": "float32",
+                                            "name": "lfo2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "3": {
+                                            "type": "float32",
+                                            "name": "env1",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "4": {
+                                            "type": "float32",
+                                            "name": "env2",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "5": {
+                                            "type": "float32",
+                                            "name": "random",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "6": {
+                                            "type": "float32",
+                                            "name": "velocity",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "7": {
+                                            "type": "float32",
+                                            "name": "key",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "8": {
+                                            "type": "float32",
+                                            "name": "wheel",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "9": {
+                                            "type": "float32",
+                                            "name": "pressure",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        },
+                                        "10": {
+                                            "type": "float32",
+                                            "name": "age",
+                                            "value": 0,
+                                            "constraints": "bipolar",
+                                            "unit": ""
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "pointerRules": {
+            "accepts": [
+                "Device",
+                "Selection",
+                "MetaData",
+                "SideChain"
+            ],
+            "mandatory": false
+        },
+        "tags": {
+            "type": "device",
+            "device-type": "instrument"
+        }
+    }
+]

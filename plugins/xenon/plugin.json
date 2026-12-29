@@ -1,0 +1,21 @@
+{
+    "id": "opendaw.xenon",
+    "key": "Xenon",
+    "version": "1.0.0",
+    "kind": "instrument",
+    "name": "Xenon",
+    "icon": "Waveform",
+    "brief": "Granular Synthesizer",
+    "description": "Grains read a sample, each with its own pitch, envelope, filter and place around the head. Two LFOs, two envelopes, chance, velocity, key, wheel, pressure and the age of a grain modulate the values of the grains. A port of André Michelle's WebCLAP.",
+    "manual": "",
+    "tags": [
+        "synth",
+        "granular",
+        "sampler",
+        "spatial"
+    ],
+    "boxType": "opendaw.xenon:XenonDeviceBox",
+    "module": "opendaw_xenon.wasm",
+    "editor": "editor.js",
+    "license": "MIT"
+}

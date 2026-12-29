@@ -1,0 +1,184 @@
+component
+  display: grid
+  grid-template: 104px 23px 49px / 512px
+  font-family: system-ui, sans-serif
+  font-variant-numeric: normal
+
+  .hidden
+    display: none !important
+
+  > div.wave
+    position: relative
+    border-radius: 6px
+    outline: 0.5px solid hsla(200, 40%, 70%, 0.08)
+    outline-offset: -1px
+
+    > canvas
+      position: absolute
+      inset: 4px
+      width: 504px
+      height: 96px
+      border-radius: 3px
+      box-shadow: 0 0 4px 0 hsla(200, 83%, 60%, 0.04) inset, 0 0 1px 0 hsla(200, 83%, 60%, 0.04) inset
+      touch-action: none
+      cursor: crosshair
+
+    > div
+      position: absolute
+      text-transform: uppercase
+      color: rgba(255, 255, 255, 0.8)
+      font-weight: 500
+
+    > div.hint, > div.drop
+      inset: 0
+      font-size: 8px
+      line-height: 104px
+      letter-spacing: 0.32em
+      text-align: center
+      pointer-events: none
+
+    > div.drop
+      opacity: 0
+      transition: opacity 0.12s
+
+    &.accept
+      > div.drop
+        opacity: 1
+
+      > div.hint
+        opacity: 0
+
+    > div.tag
+      top: 7px
+      font-size: 7px
+      line-height: 11px
+      letter-spacing: 0.16em
+      white-space: nowrap
+
+    > div.name
+      left: 12px
+      max-width: 350px
+      overflow: hidden
+      text-overflow: ellipsis
+      pointer-events: none
+
+    > div.load, > div.clear
+      cursor: pointer
+
+      &:hover
+        color: #ffffff
+
+    > div.load
+      right: 12px
+
+    > div.clear
+      right: 48px
+
+  > div.tabs
+    display: flex
+    padding: 0 8px 0 4px
+    font-size: 7px
+    font-weight: 500
+    line-height: 28px
+    letter-spacing: 1.2px
+    white-space: nowrap
+    color: #5f6268
+
+    > div.tab
+      height: 23px
+      padding: 0 5px 0 4px
+      text-transform: uppercase
+      cursor: pointer
+
+      &.active
+        color: #e8e8e8
+
+    > div.sources
+      display: flex
+      margin-left: auto
+      letter-spacing: 0.6px
+
+      div.source
+        position: relative
+        height: 23px
+        padding-left: 12px
+        text-transform: uppercase
+        cursor: pointer
+
+        &::before
+          content: ""
+          position: absolute
+          left: 5px
+          top: 12px
+          width: 5px
+          height: 5px
+          background: radial-gradient(circle, var(--color) 1px, transparent 1.4px)
+          opacity: 0.45
+
+        &.used
+          color: #9a9da3
+
+        &.used::before, &.active::before
+          opacity: 1
+
+        &.active
+          color: #e8e8e8
+
+          &::before
+            background: radial-gradient(circle, var(--color) 1.6px, transparent 2px)
+
+  > div.page
+    display: grid
+    grid-template-columns: repeat(8, 64px)
+
+    div.control
+      display: grid
+      grid-template-rows: 14px 22px 12px
+      justify-items: center
+      width: 64px
+      height: 49px
+      text-transform: uppercase
+      letter-spacing: 1px
+      cursor: ns-resize
+      touch-action: none
+
+      &:hover, &.dragged, &.pointed
+        > h3
+          color: #e8e8e8
+
+      > h3
+        margin: 0
+        font-size: 7px
+        font-weight: 500
+        line-height: 16px
+        color: #5f6268
+
+      > div.value
+        display: flex
+        align-items: baseline
+        column-gap: 2px
+        line-height: 19px
+
+        > span.number
+          font-size: 16px
+          font-weight: 300
+          color: #e8e8e8
+
+        > span.unit
+          font-size: 6px
+          font-weight: 500
+          color: #5f6268
+
+          &:empty
+            display: none
+
+      > canvas
+        width: 64px
+        height: 12px
+
+      &.fixed
+        opacity: 0.3
+        cursor: default
+
+        > h3
+          color: #5f6268
