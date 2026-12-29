@@ -552,7 +552,10 @@ lifecycle.own(context.shortcuts.on(list, "delete-lane", () => focused().mapOr(la
 }, false)))
 ```
 
-The studio's transport and undo keys keep working while the editor holds the focus.
+The plugin gets every key first. A key it does not use goes on to the studio: transport, undo, and the notes of the software
+keyboard keep working while the editor holds the focus. A key counts as used when the action of a shortcut returns true, or
+when your own `keydown` listener calls `event.preventDefault()`, so call it for each key you handle. Keys typed into a text
+field stay there. openDAW up to December 2026 does not pass on the notes, and keeps a shortcut whose action returns false.
 
 openDAW up to December 2026 throws in `context.shortcuts.on` for every plugin that is not its own, which stops the panel.
 Catch it, see [Problems](./21-problems.md#the-panel).
