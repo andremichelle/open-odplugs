@@ -1,4 +1,4 @@
-import {int} from "@opendaw/lib-std"
+import type {int} from "@opendaw/lib-std"
 
 // the number the DSP knows it by and its name, nothing for a line in a menu
 export type Named = readonly [int, string] | null

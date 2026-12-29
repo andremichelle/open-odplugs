@@ -3405,11 +3405,13 @@
                 },
                 "161": {
                     "type": "string",
-                    "name": "patch"
+                    "name": "patch",
+                    "deprecated": true
                 },
                 "162": {
                     "type": "string",
-                    "name": "author"
+                    "name": "author",
+                    "deprecated": true
                 }
             }
         },

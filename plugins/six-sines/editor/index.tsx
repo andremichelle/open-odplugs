@@ -20,6 +20,7 @@ export default (context: PluginEditorContext): HTMLElement => {
     loadFonts()
     const {lifecycle, project, ui} = context
     const model = Model(context)
+    ui.presetSteps()
     const root: HTMLElement = <div className={className}/>
     const widgets = Widgets(context, model, root)
     const {dial, label, light, ratio, button} = widgets

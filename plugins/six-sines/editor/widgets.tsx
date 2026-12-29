@@ -482,11 +482,11 @@ export const Widgets = (context: PluginEditorContext, model: Model, root: HTMLEl
             const [whole, high, low] = digits()
             text.textContent = `${String(whole).padStart(3)}.${String(high).padStart(2, "0")}${String(low).padStart(2, "0")} `
         }
-        let loads = 0
-        watch(() => `${model.get(name)}|${model.loads()}`, () => {
+        let patch = model.patch.getValue()
+        watch(() => `${model.get(name)}|${model.patch.getValue()}`, () => {
             // what is neither above nor below 1 begins above it with a patch
-            if (loads !== model.loads()) {negative = false}
-            loads = model.loads()
+            if (patch !== model.patch.getValue()) {negative = false}
+            patch = model.patch.getValue()
             show()
         })
         const slotWidth = Math.floor((width - 2) / 3)

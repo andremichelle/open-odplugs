@@ -1,7 +1,6 @@
 import type {PluginEditorContext} from "@opendaw/studio-adapters"
 import {clamp, int, isDefined, Optional} from "@opendaw/lib-std"
 import {choicesOf, isPlain, Kind, nodeOf, Nodes, Ops, sourceName, targetName} from "./nodes"
-import {Patches} from "./patches"
 import {Initials, Rows, Unit} from "./table"
 
 // What a value is in the original: every number of the editor is in these units, the box holds plain ones (ms, Hz, dB)
@@ -37,12 +36,16 @@ export const specOf = (name: string): Spec => {
     specs.set(name, spec)
     return spec
 }
-const Names: ReadonlyArray<string> = Nodes.flatMap(({name, kind}) => Object.keys(Rows[kind]).map(key => `${name}.${key}`))
+export const Names: ReadonlyArray<string> = Nodes.flatMap(({name, kind}) => Object.keys(Rows[kind]).map(key => `${name}.${key}`))
+export const initialOf = (name: string): number => {
+    const {unit, initial} = specOf(name)
+    return unit === "source" || unit === "target" ? 0 : initial
+}
 
 const tidy = (value: number): number => Math.round(value * 1e6) / 1e6
 const milliseconds = (value: number): number =>
     value < 2.0 / 1024.0 ? ShortestTime : clamp(Math.exp(TimeLow + value * (TimeHigh - TimeLow)) - 2.0, ShortestTime, 25000.0)
-const toPort = (unit: Unit, value: number): number => {
+export const toPort = (unit: Unit, value: number): number => {
     switch (unit) {
         case "whole": case "source": case "target": return Math.round(value)
         case "step": return Math.round(value * 1000.0)
@@ -199,52 +202,14 @@ export const Model = (context: PluginEditorContext) => {
     }
     const change = (name: string, value: number): void => {if (value !== access(name).read(false)) {context.edit(() => set(name, value))}}
 
-    // the values of a patch that are not the defaults, by name
-    const valuesOf = (index: int): ReadonlyMap<string, number> => {
-        const list = Patches[index]?.[4] ?? []
-        return new Map(Array.from({length: list.length / 2}, (_, at) => [Names[list[at * 2]], list[at * 2 + 1]]))
-    }
-    const initial = (name: string): number => {
-        const {unit, initial} = specOf(name)
-        return unit === "source" || unit === "target" ? 0 : initial
-    }
-    // some patches share a name: the one that was loaded stays until the name is another
-    let loaded = -1
-    let loads = 0
-    const index = (): int => {
-        const name = patch.getValue()
-        if (loaded < 0 || pathOf(loaded) !== name) {loaded = Patches.findIndex((_, at) => pathOf(at) === name)}
-        return loaded
-    }
-    const pathOf = (at: int): string => `${Patches[at][0]}/${Patches[at][1]}`
+    // the values of a file that are not the defaults, by name; without any it is the state of a new device
     const apply = (name: string, by: string, titles: ReadonlyArray<string>, values: ReadonlyMap<string, number>): void => context.edit(() => {
-        Names.forEach(name => access(name).write(values.get(name) ?? initial(name)))
+        Names.forEach(name => access(name).write(values.get(name) ?? initialOf(name)))
         macroTitles.forEach((field, index) => field.setValue(titles[index] ?? ""))
         patch.setValue(name)
         author.setValue(by)
-        loads++
         changed = true
     })
-    // -1 is the state without a patch
-    const load = (at: int): void => {
-        loaded = at
-        const row = Patches[at]
-        if (row === undefined) {return apply("Init", "", [], new Map())}
-        apply(pathOf(at), row[2], row[3] === 0 ? [] : row[3], valuesOf(at))
-    }
-    const isDirty = (): boolean => {
-        const at = index()
-        if (at < 0 && patch.getValue() !== "Init") {return false}
-        const values = valuesOf(at)
-        // the box holds times and ratios as 32-bit floats
-        return Names.some(name => {
-            const {unit} = specOf(name)
-            const stored = values.get(name) ?? initial(name)
-            const wanted = unit === "whole" ? Math.round(stored) : stored
-            const value = access(name).read(false)
-            return Math.abs(value - wanted) > 1e-3 && !(unit === "time" && Math.max(value, wanted) < 0.0237)
-        })
-    }
     const partOf = (node: string, part: string): ReadonlyArray<string> => {
         const isIn = (key: string): boolean => part === "node" || (part === "envelope" ? key.startsWith("env.")
             : part === "lfo" ? key.startsWith("lfo.") : key.startsWith("mod."))
@@ -252,9 +217,7 @@ export const Model = (context: PluginEditorContext) => {
     }
     lifecycle.own(project.subscribeToUpdates(() => changed = true))
     return {
-        get, set, isOn, change, load, apply, index, patch, author, isDirty, initial,
-        // how many patches were loaded
-        loads: (): int => loads,
+        get, set, isOn, change, apply, patch, author, initial: initialOf,
         flip: (name: string): void => change(name, isOn(name) ? 0 : 1),
         parameterOf: (name: string): Optional<PluginEditorContext.Parameter<number> | PluginEditorContext.Parameter<boolean>> =>
             isPlain(name) ? undefined : specOf(name).unit === "switch" ? parameters.boolean(name) : parameters.number(name),
@@ -277,7 +240,7 @@ export const Model = (context: PluginEditorContext) => {
         },
         // every stored value and the names, for a file
         snapshot: () => ({
-            values: Object.fromEntries(Names.map(name => [name, access(name).read(false)] as const).filter(([name, value]) => value !== initial(name))),
+            values: Object.fromEntries(Names.map(name => [name, access(name).read(false)] as const).filter(([name, value]) => value !== initialOf(name))),
             macros: macroTitles.map(field => field.getValue())
         }),
         copy: (node: string, part: string): Clip => ({
@@ -288,7 +251,7 @@ export const Model = (context: PluginEditorContext) => {
             if (isDefined(Rows[nodeOf(node).kind][key])) {set(`${node}.${key}`, value)}
         })),
         reset: (node: string, part: string): void => context.edit(() =>
-            partOf(node, part).forEach(key => set(`${node}.${key}`, initial(`${node}.${key}`)))),
+            partOf(node, part).forEach(key => set(`${node}.${key}`, initialOf(`${node}.${key}`)))),
         // whether something changed since the last call
         takeChange: (): boolean => {
             const result = changed

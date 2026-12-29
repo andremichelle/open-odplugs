@@ -18,14 +18,19 @@ original's repository. It holds the unchanged font Aldrich too, Copyright 2011 M
   four LFOs, the five effects in any order, the arpeggiator with its two modulation lanes, the matrix of nine rows, unison, legato,
   retrigger and glide.
 - The window with its graphics, everything where the original has it, and its knobs in the device panel.
+- The 260 factory patches in `presets.json`, converted by `presets.mjs`. They come with Odin 2 under its license. Who made one wrote so
+  at the end of its name, and so it stands in the file: Photonic (36), RS (30), psylion (20), RM (10), XR (9), tx (6), Projektor (4),
+  yellowmix (4), 4T (3), 4T-RS (2). 136 name nobody.
 
 ## What is different
 
 - Four voices are computed at once.
 - The two knobs of the vector oscillator have their titles the right way round.
-- Tuning files, the patch browser with the factory patches, MIDI learn and the zoom are left out, openDAW has presets of its own.
+- Tuning files, the patch browser, MIDI learn and the zoom are left out. The factory patches are in the preset menu of the device's header.
 - An odPlug gets no pitch bend, modulation wheel, breath, pressure or pedals. Pitch Bend and Modwheel are parameters and can be
-  automated, the others are no sources.
+  automated, the others are no sources. Eleven factory patches lose the part that pressure or a pedal moves: Sound of Paradise and
+  Sound of Paradise2 [psylion], Hi-Hat [RS], Suitcase n Amp [yellowmix], and by Photonic Chello, DistGuit, Flute, PhasClavi, LeadPuls,
+  Strings and VangBrass.
 - Which kind an oscillator or a filter is, a wave and what a row of the matrix leads to can be set but not automated.
 - Random phases and noises are others than in the original.
 - A comb filter at exactly full resonance rings by up to about 1 dB louder or quieter, as rounding decides there.

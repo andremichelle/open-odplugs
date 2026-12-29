@@ -11,8 +11,11 @@ Helm by Matt Tytel, rewritten in Rust as an odPlug.
 - The oscillators with unison and cross modulation, the sub oscillator, noise, feedback, filter, stutter, formant filter, envelopes,
   LFOs, step sequencer, arpeggiator, distortion, delay and reverb, the routing of 13 sources, all controls with their ranges, and the
   order in which voices are stolen. Notes that depend on no random number sound alike.
-- The page of the WebCLAP: its sections, knobs, drawings, texts and the 274 factory patches of Helm. The patches are licensed under
-  CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), the author of each stands beside its name.
+- The page of the WebCLAP: its sections, knobs, drawings, and texts.
+- The 274 factory patches of Helm in `presets.json`, converted by `presets.mjs`: Cris Owl Alvarez (130), SF (57), Matt Tytel (39),
+  Mikolis (24), Ones & Zeros (24), the author of each stands with it in the file. They are licensed under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/), five of Cris Owl Alvarez under GPL-3.0-or-later: COA Hard Bass 10, COA Sub-Layer for Trap
+  Kick 5, COA Trap Bass 7, 8 and 9. One of SF has no author in the original, its name begins with theirs.
 
 ## What is different
 
@@ -22,4 +25,4 @@ Helm by Matt Tytel, rewritten in Rust as an odPlug.
 - The tempo is the one of the project, there is no parameter for it.
 - The LFOs and the steps that follow the playhead are right after a pause too, and a restart comes with the note.
 - The stutter repeats two seconds at most, at 48 kHz.
-- The window is the page of the WebCLAP. The device panel shows the sections that are played with most.
+- The window is the page of the WebCLAP without its patch menu: the patches are in the preset menu of the device's header. The device panel shows the sections that are played with most.

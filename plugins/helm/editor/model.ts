@@ -1,7 +1,6 @@
 import type {PluginEditorContext} from "@opendaw/studio-adapters"
 import {clamp, DefaultObservableValue, Exec, int, isDefined, Nullable, Optional} from "@opendaw/lib-std"
 import {Control, Controls} from "./table"
-import {Patch} from "./patches"
 
 // in the order of the DSP (src/routes.rs)
 export const Sources = [
@@ -164,15 +163,6 @@ export const Model = (context: PluginEditorContext) => {
         writeRoutes([...routes, {source, target, amount}])
     }
 
-    const [patch, author] = [fields.string("patch"), fields.string("author")]
-    // the defaults, then what the patch has: one undo step
-    const load = ({name, author: by, values, modulations}: Omit<Patch, "folder">): void => context.edit(() => {
-        Controls.forEach(control => {if (control.name !== "beats_per_minute") {set(control.name, values[control.name] ?? control.default)}})
-        writeRoutes(modulations.map(([source, target, amount]) => ({source: sourceOf(source), target: ids.get(target) ?? -1, amount}))
-            .filter(({source, target}) => source >= 0 && target >= 0 && Controls[target].mod).slice(0, MaxRoutes))
-        patch.setValue(name)
-        author.setValue(by)
-    })
     // the source whose depths the knobs show and set, null for their values
     const armed = new DefaultObservableValue<Nullable<int>>(null)
     const routed: Array<Exec> = []
@@ -188,7 +178,7 @@ export const Model = (context: PluginEditorContext) => {
             before.clear()
         },
         cancelDrag: (): void => {if (before.size > 0) {context.edit(() => [...before.values()].forEach(restore => restore()), false)}},
-        controlOf, parameterOf, get, set, subscribe, amountOf, setAmount, armed, patch, author, load,
+        controlOf, parameterOf, get, set, subscribe, amountOf, setAmount, armed,
         parse: (name: string, typed: string, unit: string): Optional<number> => parse(controlOf(name), typed, unit),
         routesTo: (name: string): ReadonlyArray<Route> => routes.filter(route => route.target === idOf(name)),
         countOf: (source: int): int => routes.filter(route => route.source === source).length,

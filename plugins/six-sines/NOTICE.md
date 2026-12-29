@@ -17,11 +17,16 @@ License, version 3 or later ([LICENSE](LICENSE)), as its original is.
   sweeps and noises, the mixer, the macros, an envelope, an LFO and three routes for each of the 42 nodes, unison, portamento, piano
   mode, the switch for the sound of version 1.2, and the output stage with its rates, saturation, filters and reductions.
 - The window, drawn anew after the source of Six Sines and sst-jucegui: every part at its place, with its menus, texts, colours and
-  ways of dragging, the bar for patches, the analyzer and the page about it.
-- The 216 factory patches with the names of their authors. Files of the original (.sxsnp) are read and written.
+  ways of dragging, the analyzer and the page about it.
+- The 216 factory patches in `presets.json`, converted by `presets.mjs`, the author of each stands with it in the file: Jacky Ligon (74),
+  Kinsey Dulcet (51), ZULU MATRIX - Tommy Gerencser (24), SiL3NC3 (15), James Alan Nguyen (14), Metamyther (14), baconpaul (9),
+  Videco (5), A.Liv (3), 0.5° (3), Trinitou (3). One names nobody. They are under the MIT license as Six Sines is.
+- Files of the original (.sxsnp) are read and written.
 
 ## What is different
 
+- The bar for patches is left out: the factory patches are in the preset menu of the device's header. What else its menu held (files,
+  the author, a reset) is in the menu a right-click opens.
 - Four voices are computed at once.
 - User wavetables, the audio input, MPE, MTS-ESP, the other outputs, themes, the zoom, the order of the panels, the design mode, the
   folder of user patches and the display of the load are left out. MPE and the two smoothing times are shown dimmed under Settings.

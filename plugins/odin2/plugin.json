@@ -18,5 +18,6 @@
     "boxType": "opendaw.odin2:Odin2DeviceBox",
     "module": "opendaw_odin2.wasm",
     "editor": "editor.js",
+    "presets": "presets.json",
     "license": "GPL-3.0-or-later"
 }

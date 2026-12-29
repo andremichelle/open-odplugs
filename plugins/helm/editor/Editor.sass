@@ -261,33 +261,9 @@ component
         letter-spacing: 0.2em
         color: var(--color-blue)
 
-      > button
-        padding: 0.25em 0.5em
-        border-radius: 2px
-        color: var(--color-gray)
-        background: rgba(255, 255, 255, 0.04)
-
-        &:hover
-          background: rgba(255, 255, 255, 0.08)
-
-      > .patch
-        min-width: 18em
-        text-align: left
-        color: var(--color-bright)
-
-        > .folder
-          margin-right: 0.5em
-          color: var(--color-shadow)
-
-      > .author
-        flex: 1
-        white-space: nowrap
-        text-overflow: ellipsis
-        overflow: hidden
-        color: var(--color-shadow)
-
       // the count is two digits wide, nothing moves
       > .voices
+        margin-left: auto
         white-space: nowrap
         color: var(--color-shadow)
 
@@ -409,31 +385,13 @@ component
       color: var(--color-gray)
       background: hsl(197, 14%, 16%)
 
-      &.patches
-        display: grid
-        grid-template-columns: repeat(3, auto)
-        max-height: 36em
-        padding: 0.25em
-
-        .heading
-          padding: 0.4em 1em 0.15em 1em
-          color: var(--color-blue)
-
-        > .folder > div:not(.heading)
-          padding: 0.15em 1em
-
-      > div:not(.folder), > .folder > div:not(.heading)
+      > div
+        padding: 0.25em 1em
         white-space: nowrap
         cursor: pointer
 
         &:hover
           background: rgba(255, 255, 255, 0.08)
-
-      > div:not(.folder)
-        padding: 0.25em 1em
-
-      .heading
-        cursor: default
 
       .current
         color: var(--color-blue)

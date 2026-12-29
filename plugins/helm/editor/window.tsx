@@ -1,71 +1,12 @@
 import css from "./Editor.sass?inline"
 import {createElement} from "@opendaw/lib-jsx"
-import {Events, Html} from "@opendaw/lib-dom"
+import {Html} from "@opendaw/lib-dom"
 import {int} from "@opendaw/lib-std"
 import type {PluginEditorContext} from "@opendaw/studio-adapters"
 import {Parts} from "./parts"
-import {Patches} from "./patches"
 
 const className = Html.adoptStyleSheet(css, "HelmWindow")
 export const WindowSize = {width: 1128, height: 700} as const
-
-const Init = {name: "Init", author: "", values: {}, modulations: []} as const
-
-// the patch in use: a step to the next ones, a menu of all by their folders
-const patchBrowser = ({model, popup}: Parts, context: PluginEditorContext): ReadonlyArray<HTMLElement> => {
-    const {lifecycle} = context
-    const {patch, author, load} = model
-    const folder: HTMLElement = <span className="folder"/>
-    const name: HTMLElement = <span className="name"/>
-    const by: HTMLElement = <span className="author"/>
-    const button: HTMLElement = <button className="patch">{folder}{name}</button>
-    // some patches share a name: the one that was loaded stays until the name is another
-    let loaded = -1
-    const index = (): int => {
-        if (Patches[loaded]?.name !== patch.getValue()) {
-            loaded = Patches.findIndex(({name}) => name === patch.getValue())
-        }
-        return loaded
-    }
-    const show = (next: int): void => {
-        loaded = next
-        load(Patches[next])
-    }
-    const update = (): void => {
-        name.textContent = patch.getValue() === "" ? Init.name : patch.getValue()
-        folder.textContent = Patches[index()]?.folder ?? ""
-        by.textContent = author.getValue() === "" ? "" : `by ${author.getValue()}, CC BY 4.0`
-    }
-    lifecycle.ownAll(patch.catchupAndSubscribe(update), author.catchupAndSubscribe(update))
-    lifecycle.own(Events.subscribe(button, "pointerdown", event => {
-        if (event.button !== 0 || event.ctrlKey) {return}
-        popup(button, "patches", close => {
-            const heading = (text: string): HTMLElement => <div className="heading">{text.toUpperCase()}</div>
-            const item = (text: string, current: boolean, action: () => void): HTMLElement => <div className={current ? "current" : ""} onclick={() => {
-                action()
-                close()
-            }}>{text}</div>
-            const columns: ReadonlyArray<HTMLElement> = [<div className="folder"/>, <div className="folder"/>, <div className="folder"/>]
-            columns[0].append(heading(Init.name), item(Init.name, false, () => load(Init)))
-            const folders = [...new Set(Patches.map(({folder}) => folder))]
-            const current = index()
-            const third = (Patches.length + folders.length + 2) / 3.0
-            let [column, rows] = [0, 1]
-            for (const folder of folders) {
-                const patches = Patches.filter(patch => patch.folder === folder)
-                if (rows > third && column < 2) {[column, rows] = [column + 1, 0]}
-                columns[column].append(heading(folder), ...patches.map(patch => item(patch.name, patch === Patches[current], () => show(Patches.indexOf(patch)))))
-                rows += patches.length + 1
-            }
-            return columns
-        })
-    }))
-    return [
-        <button title="Previous patch" onclick={() => show((Math.max(index(), 0) - 1 + Patches.length) % Patches.length)}>{"\u2039"}</button>,
-        <button title="Next patch" onclick={() => show((index() + 1) % Patches.length)}>{"\u203a"}</button>,
-        button, by
-    ]
-}
 
 // The page of the WebCLAP: the bar, the sources of the modulation, all sections. A row that leaves room gets an empty tile
 // at either end
@@ -92,7 +33,6 @@ export const HelmWindow = (context: PluginEditorContext): HTMLElement => {
         <div className={`${className} window`}>
             <div className="bar">
                 <span className="logo">HELM</span>
-                {patchBrowser(parts, context)}
                 {parts.voiceCount()}
                 {parts.meter()}
                 <span className="master">{knob("volume", "volume")}</span>

@@ -11,7 +11,6 @@ import {Clip, Model} from "./model"
 import {Node, nodeOf, Nodes, Ops} from "./nodes"
 import {analyzerIcon, canvas, icon, logo} from "./paint"
 import {PaneHeight, Panes, Use, usesOf} from "./panes"
-import {Patches} from "./patches"
 import {Box, Entry, place, Widgets} from "./widgets"
 
 const className = Html.adoptStyleSheet(css, "SixSinesWindow")
@@ -34,7 +33,7 @@ export const SixSinesWindow = (context: PluginEditorContext): HTMLElement => {
     const model = Model(context)
     const root: HTMLElement = <div className={className}/>
     const widgets = Widgets(context, model, root)
-    const {watch, popup, pointOf, dial, label, button, toggle, light, stepper, ratio, levels} = widgets
+    const {watch, popup, pointOf, dial, label, button, toggle, light, ratio, levels} = widgets
     const {get, isOn, change} = model
     const cells = new Map<string, HTMLElement>()
     const area: HTMLElement = place(<div/>, [653, 58, 386, PaneHeight])
@@ -44,9 +43,8 @@ export const SixSinesWindow = (context: PluginEditorContext): HTMLElement => {
     let scope: object = {}
 
     // these look at everything, once after each change
-    let [dirty, uses]: [boolean, ReadonlyArray<ReadonlyArray<Use>>] = [false, []]
+    let uses: ReadonlyArray<ReadonlyArray<Use>> = []
     const look = (): void => {
-        dirty = model.isDirty()
         uses = Ops.map(op => usesOf(model, op))
     }
     look()
@@ -268,7 +266,6 @@ export const SixSinesWindow = (context: PluginEditorContext): HTMLElement => {
         input.select()
     }
 
-    const shownName = (): string => `${model.patch.getValue() === "" ? "Init" : model.patch.getValue()}${dirty ? " *" : ""}`
     // a picker that is closed rejects, there is nothing to say then
     const report = (error: unknown): void => {
         if (error instanceof DOMException && error.name === "AbortError") {return}
@@ -279,7 +276,6 @@ export const SixSinesWindow = (context: PluginEditorContext): HTMLElement => {
         if (!isDefined(file)) {return}
         const patch = read(await file.text(), file.name)
         if (!isDefined(patch)) {throw new Error(`${file.name} is not a patch of Six Sines.`)}
-        model.load(-1)
         model.apply(patch.name, patch.author, patch.macros, patch.values)
     }
     const saveFile = async (): Promise<void> => {
@@ -288,44 +284,22 @@ export const SixSinesWindow = (context: PluginEditorContext): HTMLElement => {
         const text = write({name, author: model.author.getValue(), macros, values: new Map(Object.entries(values))})
         await services.saveFile(new TextEncoder().encode(text).buffer, {suggestedName: `${name}.sxsnp`, types: PatchFiles})
     }
-    const presets = (at: HTMLElement | readonly [number, number]): void => {
-        const current = model.index()
-        const folders = [...new Set(Patches.map(([folder]) => folder))]
-        popup(at, "Main Menu", [
-            {
-                label: "Factory Presets", children: folders.map((folder): Entry => ({
-                    label: folder, children: Patches.flatMap(([other, label], index): ReadonlyArray<Entry> =>
-                        other === folder ? [{label, checked: index === current, action: () => model.load(index)}] : [])
-                }))
-            }, null,
-            {label: "Load Patch", action: () => {loadFile().catch(report)}}, {label: "Save Patch", action: () => {saveFile().catch(report)}}, null,
-            {label: model.author.getValue() === "" ? "Set Author" : `Set Author (${model.author.getValue()})`, action: askAuthor}, null,
-            {label: "Reset to Init", action: () => model.load(-1)}, null,
-            {label: analyzer === null ? "Show Analyzer" : "Hide Analyzer", action: toggleAnalyzer}, null,
-            {label: "Read the Manual", action: () => visit(Manual)}, {label: "Get the Source", action: () => visit(Repository)}, null,
-            {label: "About Six Sines", action: about}
-        ])
-    }
-    const jog = stepper([110, 4, 747, 29], {
-        className: "patch", text: shownName, menu: presets,
-        // a file that was loaded has no place among them, the arrows begin at the first
-        step: way => {
-            const count = Patches.length + 1
-            model.load((model.index() + 1 + way + count) % count - 1)
-        }
-    })
     const navigation = (event: MouseEvent): void => {
         const list = (label: string, nodes: ReadonlyArray<Node>, name: (node: Node) => string): Entry =>
             ({label, children: nodes.map(node => ({label: name(node), action: () => select(node)}))})
         const of = (kind: Node["kind"]): ReadonlyArray<Node> => Nodes.filter(node => node.kind === kind)
         popup(pointOf(event), "Navigation", [
-            {label: "Preset Browser", action: () => presets(jog)}, null,
             list("Sources", of("source"), ({name}) => `Op ${name[2]} Ratio`), list("Matrix Feedback", of("feedback"), ({name}) => `Op ${name[2]} Feedback Level`),
             list("Matrix Modulation", of("matrix"), ({name}) => `Op ${name[2]} to Op ${name[5]} Level`),
             list("Mixer", of("mixer"), ({name}) => `Op ${name[2]} Level`), list("Macros", of("macro"), ({name}) => model.macroTitle(Number(name[5]))),
             list("Main", ["main", "panMod", "tune"].map(nodeOf), ({name}) => name === "main" ? "Main Level" : name === "tune" ? "Main Tune" : "Main Pan"), null,
+            {label: "Load Patch", action: () => {loadFile().catch(report)}}, {label: "Save Patch", action: () => {saveFile().catch(report)}},
+            {label: model.author.getValue() === "" ? "Set Author" : `Set Author (${model.author.getValue()})`, action: askAuthor},
+            {label: "Reset to Init", action: () => model.apply("Init", "", [], new Map())}, null,
             {label: "Settings", action: settings}, null,
-            {label: analyzer === null ? "Show Analyzer" : "Hide Analyzer", action: toggleAnalyzer}, null, {label: "About Six Sines", action: about}
+            {label: analyzer === null ? "Show Analyzer" : "Hide Analyzer", action: toggleAnalyzer}, null,
+            {label: "Read the Manual", action: () => visit(Manual)}, {label: "Get the Source", action: () => visit(Repository)},
+            {label: "About Six Sines", action: about}
         ])
     }
     const editMenu = (element: HTMLElement): void => {
@@ -354,7 +328,7 @@ export const SixSinesWindow = (context: PluginEditorContext): HTMLElement => {
     edit.classList.add("edit")
     edit.querySelector("h4")!.replaceWith(title)
     root.append(
-        place(crest.element, [0, 0, 116, 35]), jog, analyze, output,
+        place(crest.element, [0, 0, 116, 35]), analyze, output,
         panel("Source", [0, 33, 477, 99], sourceMenu), panel("Main", [477, 33, 167, 99]), panel("Matrix", [0, 132, 477, 444]),
         panel("Mixer", [477, 132, 167, 444]), panel("Macros", [0, 576, 477, 99]), panel("Settings", [477, 576, 167, 99]), edit,
         ...[1, 3, 5].map(row => place(<div className="stripe"/>, [14, 158 + row * 69, 460, 63])),

@@ -13,6 +13,7 @@ const className = Html.adoptStyleSheet(css, "Odin2Editor")
 // What is played with, with the knobs of Odin. The button opens the whole of it
 export default (context: PluginEditorContext): HTMLElement => {
     const {knob, label, press} = Controls(context)
+    context.ui.presetSteps()
     const open = (): void => context.ui.window({title: "Odin 2", icon: "Piano", ...WindowSize}, Odin2Window)
     const cell = (content: ReadonlyArray<HTMLElement>): HTMLElement => <div className="cell">{content}</div>
     const cells = (entries: ReadonlyArray<readonly [string, string]>): ReadonlyArray<HTMLElement> =>

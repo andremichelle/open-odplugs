@@ -13,6 +13,7 @@ const className = Html.adoptStyleSheet(css, "HelmEditor")
 // What is played with, drawn as on Helm's page: the display of a section above four of its knobs. The button opens the page
 export default (context: PluginEditorContext): HTMLElement => {
     const {section, pick, wave, filter, envelope, knob} = Parts(context)
+    context.ui.presetSteps()
     const open = (): void => context.ui.window({title: "Helm", icon: "Piano", ...WindowSize}, HelmWindow)
     const withChoice = (element: HTMLElement, name: string): HTMLElement => {
         element.querySelector("header")?.append(pick(name))

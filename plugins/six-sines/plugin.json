@@ -17,5 +17,6 @@
     "boxType": "opendaw.six-sines:SixSinesDeviceBox",
     "module": "opendaw_six_sines.wasm",
     "editor": "editor.js",
+    "presets": "presets.json",
     "license": "GPL-3.0-or-later"
 }

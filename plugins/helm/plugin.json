@@ -17,5 +17,6 @@
     "boxType": "opendaw.helm:HelmDeviceBox",
     "module": "opendaw_helm.wasm",
     "editor": "editor.js",
+    "presets": "presets.json",
     "license": "GPL-3.0-or-later"
 }
