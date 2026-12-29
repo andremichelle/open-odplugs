@@ -1,0 +1,19 @@
+{
+    "id": "opendaw.protracker",
+    "key": "ProTracker",
+    "version": "1.0.0",
+    "kind": "instrument",
+    "name": "ProTracker",
+    "icon": "Waveform",
+    "brief": "Amiga Module Player",
+    "description": "Plays Amiga modules as ProTracker 2.3A does, locked to the tempo and position of the project. A mixer pans each channel, the window edits the position list, the steps of a pattern and the samples with their loops. Based on the ProTracker 2.3A playroutine by Peter \"Crayon\" Hanning / Mushroom Studios, 1992, public domain.",
+    "manual": "",
+    "tags": [
+        "sampler",
+        "tracker"
+    ],
+    "boxType": "opendaw.protracker:ProTrackerDeviceBox",
+    "module": "opendaw_protracker.wasm",
+    "editor": "editor.js",
+    "license": "MIT"
+}

@@ -1,0 +1,356 @@
+component
+  display: grid
+  position: relative
+  grid-template-rows: 24px minmax(0, 1fr) 28px 72px
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
+  row-gap: 8px
+  width: 100%
+  height: 100%
+  padding: 12px
+  box-sizing: border-box
+  font-size: 11px
+  color: var(--color-gray)
+
+  .hidden
+    display: none !important
+
+  .button
+    height: 20px
+    line-height: 20px
+    min-width: 56px
+    padding: 0 10px
+    box-sizing: border-box
+    text-align: center
+    white-space: nowrap
+    border-radius: 2px
+    color: var(--color-cream)
+    background-color: color-mix(in srgb, var(--color-cream) 10%, transparent)
+
+    &.dropdown
+      position: relative
+      padding-right: 20px
+
+      &::after
+        content: ""
+        position: absolute
+        right: 8px
+        top: calc(50% - 1.5px)
+        border: solid transparent
+        border-width: 4px 3px 0
+        border-top-color: currentColor
+
+    &.active
+      color: var(--color-black)
+      background-color: var(--color-cream)
+
+    &.disabled
+      opacity: 0.3
+
+  > div.bar
+    display: flex
+    align-items: center
+    gap: 4px
+
+    > span.title
+      color: var(--color-cream)
+      white-space: nowrap
+      overflow: hidden
+
+    > span.state
+      flex: 1
+      margin-left: 8px
+      color: var(--color-shadow)
+
+  > div.channels
+    display: grid
+    grid-template-columns: repeat(4, 1fr)
+    column-gap: 8px
+
+    > div.channel
+      display: grid
+      grid-template-columns: 30px 28px 1fr
+      align-items: center
+      column-gap: 8px
+      padding: 0 10px
+      border-radius: 3px
+      background-color: rgba(255, 255, 255, 0.03)
+      color: var(--color-shadow)
+
+      > span.note
+        color: var(--color-cream)
+
+      > div.meter
+        height: 6px
+        border-radius: 3px
+        overflow: hidden
+        background-color: rgba(255, 255, 255, 0.08)
+
+        > i
+          display: block
+          height: 100%
+          background-color: var(--color-green)
+
+  > div.flyout
+    position: absolute
+    z-index: 1
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: 6px
+    width: max-content
+    padding: 8px
+    border-radius: 3px
+    background-color: #2b3236
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5)
+
+    > .button
+      min-width: 0
+      padding: 0 8px
+
+    > div.hint
+      // as wide as the fields, without widening them
+      width: 0
+      min-width: 100%
+      font-size: 9px
+      color: var(--color-shadow)
+
+  > div.mixer
+    display: grid
+    grid-template-columns: repeat(5, 1fr)
+    column-gap: 8px
+
+    > div.strip
+      grid-template-rows: 18px 16px 16px
+      align-content: center
+      row-gap: 4px
+      padding: 0 10px
+
+    div.switch
+      line-height: 16px
+
+    div.fader
+      grid-template-columns: 24px 1fr 44px
+
+  > div.page
+    display: grid
+    grid-template-columns: 200px minmax(0, 1fr)
+    column-gap: 8px
+    min-height: 0
+
+    > div
+      display: grid
+      min-width: 0
+      min-height: 0
+      border-radius: 2px
+      background-color: rgba(0, 0, 0, 0.15)
+
+    > div.side, > div.pattern
+      grid-template-rows: 22px minmax(0, 1fr)
+
+    > div.sample
+      grid-template-rows: auto minmax(0, 1fr) auto
+
+      > canvas
+        width: 100%
+        height: 100%
+        min-height: 0
+
+  div.head
+    font-size: 9px
+    line-height: 22px
+    color: var(--color-shadow)
+
+  div.side
+    > div.head
+      display: flex
+      justify-content: space-between
+      padding: 0 12px
+
+    > div.positions, > div.slots
+      overflow-y: auto
+      scrollbar-width: none
+
+    div.item
+      display: flex
+      justify-content: space-between
+      column-gap: 8px
+      height: 18px
+      line-height: 18px
+      padding: 0 12px
+      white-space: nowrap
+
+      > span.name
+        flex: 1
+        overflow: hidden
+        text-overflow: ellipsis
+
+      &.empty
+        color: var(--color-shadow)
+
+      &.playing
+        color: var(--color-green)
+
+      &.selected
+        color: var(--color-cream)
+        background-color: color-mix(in srgb, var(--color-cream) 12%, transparent)
+
+  div.tools, div.flyout
+    display: flex
+    align-items: center
+    gap: 6px
+    padding: 8px
+
+    > span.space
+      flex: 1
+
+    > .button
+      min-width: 48px
+      padding: 0 8px
+
+      &.dropdown
+        padding-right: 20px
+
+    > label
+      font-size: 9px
+      color: var(--color-shadow)
+
+    > input
+      width: 40px
+      height: 20px
+      box-sizing: border-box
+      padding: 0
+      font: inherit
+      text-align: center
+      color: var(--color-cream)
+      background-color: rgba(0, 0, 0, 0.3)
+      border: 1px solid transparent
+      border-radius: 2px
+      outline: none
+
+      &:focus
+        border-color: var(--color-cream)
+
+      &.invalid
+        border-color: var(--color-red)
+
+      &:disabled
+        opacity: 0.4
+
+      &.pattern
+        width: 28px
+
+      &.value
+        width: 52px
+
+      &.name
+        width: 168px
+
+  div.row
+    display: grid
+    grid-template-columns: 40px repeat(4, 1fr)
+    height: 18px
+    line-height: 18px
+    text-align: center
+
+    &.head
+      height: 22px
+      line-height: 22px
+
+  div.rows
+    position: relative
+    overflow-y: auto
+    scrollbar-width: none
+
+    > div.row
+      > span.index
+        color: var(--color-shadow)
+
+      &.beat
+        background-color: rgba(255, 255, 255, 0.02)
+
+        > span.index
+          color: var(--color-gray)
+
+      &.playing
+        background-color: color-mix(in srgb, var(--color-green) 18%, transparent)
+
+      > span.cell
+        display: grid
+        grid-template-columns: 30px 22px 30px
+        justify-content: center
+        column-gap: 6px
+        border-radius: 2px
+
+        > span.none
+          opacity: 0.25
+
+        > span.note
+          color: var(--color-blue)
+
+        > span.sample
+          color: var(--color-green)
+
+        > span.effect
+          color: var(--color-orange)
+
+        &.selected
+          background-color: color-mix(in srgb, var(--color-cream) 20%, transparent)
+
+  div.mixer
+    div.strip
+      display: grid
+      border-radius: 3px
+      background-color: rgba(255, 255, 255, 0.03)
+
+      > div.name
+        display: flex
+        align-items: center
+        column-gap: 4px
+        color: var(--color-shadow)
+
+        > span
+          flex: 1
+
+    div.switch
+      padding: 0 5px
+      border-radius: 2px
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12)
+      color: var(--color-shadow)
+
+      &.on
+        color: var(--color-black)
+        background-color: var(--color-cream)
+        box-shadow: none
+
+    div.fader
+      display: grid
+      align-items: center
+      column-gap: 5px
+
+      > span.name
+        color: var(--color-shadow)
+
+      > div.track
+        position: relative
+        height: 12px
+        margin: 0 4px
+        touch-action: none
+
+        &::before
+          content: ""
+          position: absolute
+          left: 0
+          right: 0
+          top: 5px
+          height: 2px
+          border-radius: 1px
+          background-color: rgba(255, 255, 255, 0.12)
+
+        > i
+          position: absolute
+          top: 2px
+          width: 8px
+          height: 8px
+          margin-left: -4px
+          border-radius: 50%
+          background-color: var(--color-cream)

@@ -1,0 +1,386 @@
+[
+    {
+        "type": "box",
+        "class": {
+            "name": "opendaw.protracker:ProTrackerDeviceBox",
+            "fields": {
+                "1": {
+                    "type": "pointer",
+                    "name": "host",
+                    "pointerType": "InstrumentHost",
+                    "mandatory": true
+                },
+                "2": {
+                    "type": "string",
+                    "name": "label"
+                },
+                "3": {
+                    "type": "string",
+                    "name": "icon"
+                },
+                "4": {
+                    "type": "boolean",
+                    "name": "enabled",
+                    "value": true
+                },
+                "5": {
+                    "type": "boolean",
+                    "name": "minimized",
+                    "value": false
+                },
+                "10": {
+                    "type": "object",
+                    "name": "channel1",
+                    "class": {
+                        "name": "ProTrackerChannel1",
+                        "fields": {
+                            "1": {
+                                "type": "float32",
+                                "name": "pan",
+                                "pointerRules": {
+                                    "accepts": [
+                                        "Modulation",
+                                        "Automation",
+                                        "MIDIControl",
+                                        "MacroMapping"
+                                    ],
+                                    "mandatory": false
+                                },
+                                "value": -1,
+                                "constraints": "bipolar",
+                                "unit": "%",
+                                "parameter": {
+                                    "name": "Pan 1",
+                                    "anchor": 0.5
+                                }
+                            },
+                            "2": {
+                                "type": "float32",
+                                "name": "volume",
+                                "pointerRules": {
+                                    "accepts": [
+                                        "Modulation",
+                                        "Automation",
+                                        "MIDIControl",
+                                        "MacroMapping"
+                                    ],
+                                    "mandatory": false
+                                },
+                                "value": 1,
+                                "constraints": "unipolar",
+                                "unit": "%",
+                                "parameter": {
+                                    "name": "Volume 1"
+                                }
+                            },
+                            "3": {
+                                "type": "boolean",
+                                "name": "mute",
+                                "pointerRules": {
+                                    "accepts": [
+                                        "Modulation",
+                                        "Automation",
+                                        "MIDIControl",
+                                        "MacroMapping"
+                                    ],
+                                    "mandatory": false
+                                },
+                                "value": false,
+                                "parameter": {
+                                    "name": "Mute 1"
+                                }
+                            }
+                        }
+                    }
+                },
+                "11": {
+                    "type": "object",
+                    "name": "channel2",
+                    "class": {
+                        "name": "ProTrackerChannel2",
+                        "fields": {
+                            "1": {
+                                "type": "float32",
+                                "name": "pan",
+                                "pointerRules": {
+                                    "accepts": [
+                                        "Modulation",
+                                        "Automation",
+                                        "MIDIControl",
+                                        "MacroMapping"
+                                    ],
+                                    "mandatory": false
+                                },
+                                "value": 1,
+                                "constraints": "bipolar",
+                                "unit": "%",
+                                "parameter": {
+                                    "name": "Pan 2",
+                                    "anchor": 0.5
+                                }
+                            },
+                            "2": {
+                                "type": "float32",
+                                "name": "volume",
+                                "pointerRules": {
+                                    "accepts": [
+                                        "Modulation",
+                                        "Automation",
+                                        "MIDIControl",
+                                        "MacroMapping"
+                                    ],
+                                    "mandatory": false
+                                },
+                                "value": 1,
+                                "constraints": "unipolar",
+                                "unit": "%",
+                                "parameter": {
+                                    "name": "Volume 2"
+                                }
+                            },
+                            "3": {
+                                "type": "boolean",
+                                "name": "mute",
+                                "pointerRules": {
+                                    "accepts": [
+                                        "Modulation",
+                                        "Automation",
+                                        "MIDIControl",
+                                        "MacroMapping"
+                                    ],
+                                    "mandatory": false
+                                },
+                                "value": false,
+                                "parameter": {
+                                    "name": "Mute 2"
+                                }
+                            }
+                        }
+                    }
+                },
+                "12": {
+                    "type": "object",
+                    "name": "channel3",
+                    "class": {
+                        "name": "ProTrackerChannel3",
+                        "fields": {
+                            "1": {
+                                "type": "float32",
+                                "name": "pan",
+                                "pointerRules": {
+                                    "accepts": [
+                                        "Modulation",
+                                        "Automation",
+                                        "MIDIControl",
+                                        "MacroMapping"
+                                    ],
+                                    "mandatory": false
+                                },
+                                "value": 1,
+                                "constraints": "bipolar",
+                                "unit": "%",
+                                "parameter": {
+                                    "name": "Pan 3",
+                                    "anchor": 0.5
+                                }
+                            },
+                            "2": {
+                                "type": "float32",
+                                "name": "volume",
+                                "pointerRules": {
+                                    "accepts": [
+                                        "Modulation",
+                                        "Automation",
+                                        "MIDIControl",
+                                        "MacroMapping"
+                                    ],
+                                    "mandatory": false
+                                },
+                                "value": 1,
+                                "constraints": "unipolar",
+                                "unit": "%",
+                                "parameter": {
+                                    "name": "Volume 3"
+                                }
+                            },
+                            "3": {
+                                "type": "boolean",
+                                "name": "mute",
+                                "pointerRules": {
+                                    "accepts": [
+                                        "Modulation",
+                                        "Automation",
+                                        "MIDIControl",
+                                        "MacroMapping"
+                                    ],
+                                    "mandatory": false
+                                },
+                                "value": false,
+                                "parameter": {
+                                    "name": "Mute 3"
+                                }
+                            }
+                        }
+                    }
+                },
+                "13": {
+                    "type": "object",
+                    "name": "channel4",
+                    "class": {
+                        "name": "ProTrackerChannel4",
+                        "fields": {
+                            "1": {
+                                "type": "float32",
+                                "name": "pan",
+                                "pointerRules": {
+                                    "accepts": [
+                                        "Modulation",
+                                        "Automation",
+                                        "MIDIControl",
+                                        "MacroMapping"
+                                    ],
+                                    "mandatory": false
+                                },
+                                "value": -1,
+                                "constraints": "bipolar",
+                                "unit": "%",
+                                "parameter": {
+                                    "name": "Pan 4",
+                                    "anchor": 0.5
+                                }
+                            },
+                            "2": {
+                                "type": "float32",
+                                "name": "volume",
+                                "pointerRules": {
+                                    "accepts": [
+                                        "Modulation",
+                                        "Automation",
+                                        "MIDIControl",
+                                        "MacroMapping"
+                                    ],
+                                    "mandatory": false
+                                },
+                                "value": 1,
+                                "constraints": "unipolar",
+                                "unit": "%",
+                                "parameter": {
+                                    "name": "Volume 4"
+                                }
+                            },
+                            "3": {
+                                "type": "boolean",
+                                "name": "mute",
+                                "pointerRules": {
+                                    "accepts": [
+                                        "Modulation",
+                                        "Automation",
+                                        "MIDIControl",
+                                        "MacroMapping"
+                                    ],
+                                    "mandatory": false
+                                },
+                                "value": false,
+                                "parameter": {
+                                    "name": "Mute 4"
+                                }
+                            }
+                        }
+                    }
+                },
+                "14": {
+                    "type": "float32",
+                    "name": "separation",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": "unipolar",
+                    "unit": "%",
+                    "parameter": {
+                        "name": "Separation",
+                        "description": "1 keeps every channel's pan, 0 plays all in the middle"
+                    }
+                },
+                "15": {
+                    "type": "boolean",
+                    "name": "filter",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": true,
+                    "parameter": {
+                        "name": "A500 Filter"
+                    }
+                },
+                "16": {
+                    "type": "boolean",
+                    "name": "declick",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": false,
+                    "parameter": {
+                        "name": "Declick"
+                    }
+                },
+                "20": {
+                    "type": "string",
+                    "name": "header",
+                    "description": "The first 1084 bytes of the module as base64: title, sample headers and position list. Empty plays the built-in example"
+                },
+                "21": {
+                    "type": "array",
+                    "name": "patterns",
+                    "length": 128,
+                    "element": {
+                        "type": "string",
+                        "name": "pattern",
+                        "description": "1024 bytes as base64"
+                    }
+                },
+                "22": {
+                    "type": "array",
+                    "name": "samples",
+                    "length": 31,
+                    "element": {
+                        "type": "string",
+                        "name": "sample",
+                        "description": "The sample data as base64"
+                    }
+                }
+            }
+        },
+        "pointerRules": {
+            "accepts": [
+                "Device",
+                "Selection",
+                "MetaData",
+                "SideChain"
+            ],
+            "mandatory": false
+        },
+        "tags": {
+            "type": "device",
+            "device-type": "instrument"
+        }
+    }
+]
