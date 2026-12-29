@@ -1,0 +1,20 @@
+{
+    "id": "opendaw.radar",
+    "key": "Radar",
+    "version": "1.0.0",
+    "kind": "instrument",
+    "name": "Radar",
+    "icon": "Waveform",
+    "brief": "Ray Loop Sampler",
+    "description": "A ray turns once per loop, reflects off the segments drawn into a circle, and where it leaves the circle picks the position in the sample. Twelve patterns, picked by a parameter or by notes. A port of André Michelle's Radar, first shown at Flash on the Beach in 2009.",
+    "manual": "",
+    "tags": [
+        "sampler",
+        "loop",
+        "granular"
+    ],
+    "boxType": "opendaw.radar:RadarDeviceBox",
+    "module": "opendaw_radar.wasm",
+    "editor": "editor.js",
+    "license": "MIT"
+}

@@ -1,0 +1,144 @@
+component
+  position: relative
+  width: 900px
+  height: 600px
+  overflow: hidden
+  font-family: RadarInter, sans-serif
+  font-weight: normal
+  letter-spacing: 0
+  color: #a6a6a6
+  background-color: #232323
+  outline: none
+  user-select: none
+  -webkit-font-smoothing: antialiased
+
+  div, canvas, svg
+    position: absolute
+
+  > .header
+    background-color: #1b1b1b
+
+  > .panel
+    background-color: #2c2c2c
+
+  > .divider
+    background-color: #191919
+
+  .text
+    white-space: nowrap
+    pointer-events: none
+
+    &.bright
+      color: #d8d8d8
+
+    &.caption
+      color: #969696
+
+    &.italic
+      font-style: italic
+
+    &.center
+      text-align: center
+
+    &.right
+      overflow: hidden
+      text-align: right
+
+    &.name
+      letter-spacing: 0.218em
+
+  .pill
+    font-size: 9.09px
+    text-align: center
+    border-radius: 11px
+    background-color: #383838
+    clip-path: inset(0.5px round 10.5px)
+    cursor: pointer
+
+    > span
+      display: block
+
+    &:hover
+      color: #d8d8d8
+      background-color: #444444
+
+    &.on
+      color: #d8d8d8
+      background-color: rgba(167, 123, 255, 0.28)
+
+    &.disabled
+      color: rgba(150, 150, 150, 0.6)
+      background-color: #383838
+
+  .icon
+    cursor: pointer
+
+    &::before
+      content: ""
+      position: absolute
+      inset: 1px 4px
+      border-radius: 4px
+
+    > svg
+      left: 26px
+      top: 6px
+      width: 20px
+      height: 20px
+      overflow: visible
+      fill: none
+      stroke: currentColor
+      stroke-width: 1.6
+      stroke-linecap: round
+      stroke-linejoin: round
+
+      &.filled
+        fill: currentColor
+        stroke: none
+
+    > .text
+      text-align: center
+
+    &:hover
+      color: #d8d8d8
+
+    &.on
+      color: #d8d8d8
+
+      &::before
+        background-color: #424242
+
+      > svg
+        color: #a77bff
+
+    &.disabled
+      color: rgba(150, 150, 150, 0.5)
+
+  .stepper
+    .arrow
+      fill: #a6a6a6
+
+      &.disabled
+        fill: #3c3c3c
+
+  .choice
+    display: flex
+    align-items: center
+    font-size: 9.09px
+    color: #969696
+    cursor: pointer
+
+    > span
+      margin: 0 1px
+      padding: 0 6px
+      line-height: 18px
+      border-radius: 9px
+
+      &.on
+        color: #d8d8d8
+        background-color: #383838
+
+  .dial.disabled
+    opacity: 0.35
+
+  .dial > canvas
+    touch-action: none

@@ -1,0 +1,127 @@
+component
+  display: flex
+  column-gap: 16px
+  width: 427px
+  height: 176px
+  padding: 8px 4px
+  color: #b9bda4
+
+  > div.screen
+    position: relative
+    flex: none
+    width: 304px
+    height: 160px
+    cursor: pointer
+
+    > canvas
+      display: block
+      width: 304px
+      height: 160px
+
+    > span.edit
+      position: absolute
+      left: 2px
+      top: 2px
+      height: 13px
+      padding: 0 6px
+      font-size: 9px
+      line-height: 13px
+      border-radius: 2px
+      color: hsl(197, 12%, 74%)
+      background-color: rgba(255, 255, 255, 0.04)
+
+      &:hover
+        color: hsl(197, 9%, 54%)
+
+  > div.controls
+    display: grid
+    grid-template: repeat(3, 50px) / auto auto
+    gap: 3px 10px
+    align-content: start
+
+    > div.choices
+      grid-column: 1 / -1
+      align-self: center
+      display: grid
+      grid-template-columns: auto auto
+      gap: 6px 8px
+      align-items: center
+      font-size: 9px
+      line-height: 13px
+
+      span.pills
+        display: flex
+        column-gap: 1px
+
+        > span
+          padding: 0 6px
+          border-radius: 2px
+          color: hsl(197, 10%, 30%)
+          white-space: nowrap
+          cursor: pointer
+
+          &.on
+            color: hsl(197, 12%, 74%)
+            background-color: rgba(255, 255, 255, 0.04)
+
+    > div.cell
+      display: grid
+      justify-items: center
+      align-items: end
+
+      div.control
+        position: relative
+        display: flex
+        flex-direction: column
+        align-items: center
+        row-gap: 4px
+        min-width: 28px
+        cursor: ns-resize
+        touch-action: none
+
+        > svg
+          display: block
+          width: 28px
+          height: 28px
+          overflow: visible
+          fill: none
+          stroke-width: 1.5
+
+          .track
+            stroke: hsl(197, 15%, 84%)
+            stroke-opacity: 0.14
+
+          .value
+            stroke: #b9bda4
+
+          circle
+            fill: hsl(197, 11%, 17%)
+            stroke: none
+
+          .pointer
+            stroke: #b9bda4
+            stroke-width: 1.25
+            stroke-linecap: round
+
+        > div
+          height: 11px
+          font-size: 9px
+          line-height: 11px
+          white-space: nowrap
+
+        > div.readout
+          position: absolute
+          bottom: 0
+          left: 50%
+          transform: translateX(-50%)
+          color: hsl(189, 100%, 65%)
+          font-variant-numeric: tabular-nums
+          opacity: 0
+          pointer-events: none
+
+        &:hover, &:active
+          > div.label
+            visibility: hidden
+
+          > div.readout
+            opacity: 1

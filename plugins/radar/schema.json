@@ -1,0 +1,289 @@
+[
+    {
+        "type": "box",
+        "class": {
+            "name": "opendaw.radar:RadarDeviceBox",
+            "fields": {
+                "1": {
+                    "type": "pointer",
+                    "name": "host",
+                    "pointerType": "InstrumentHost",
+                    "mandatory": true
+                },
+                "2": {
+                    "type": "string",
+                    "name": "label"
+                },
+                "3": {
+                    "type": "string",
+                    "name": "icon"
+                },
+                "4": {
+                    "type": "boolean",
+                    "name": "enabled",
+                    "value": true
+                },
+                "5": {
+                    "type": "boolean",
+                    "name": "minimized",
+                    "value": false
+                },
+                "10": {
+                    "type": "int32",
+                    "name": "pattern",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": {
+                        "min": 1,
+                        "max": 12
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Pattern",
+                        "description": "The pattern of segments the ray runs through"
+                    }
+                },
+                "11": {
+                    "type": "int32",
+                    "name": "bars",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 2,
+                    "constraints": {
+                        "min": 1,
+                        "max": 16
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Bars",
+                        "description": "The bars a turn of the ray lasts"
+                    }
+                },
+                "12": {
+                    "type": "float32",
+                    "name": "grain",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 30,
+                    "constraints": {
+                        "min": 5,
+                        "max": 250,
+                        "scaling": "exponential"
+                    },
+                    "unit": "ms",
+                    "parameter": {
+                        "name": "Grain",
+                        "fractionDigits": 1,
+                        "description": "The time a read head sounds before it jumps to where the ray points"
+                    }
+                },
+                "13": {
+                    "type": "float32",
+                    "name": "pitch",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": -24,
+                        "max": 24,
+                        "scaling": "linear"
+                    },
+                    "unit": "st",
+                    "parameter": {
+                        "name": "Pitch",
+                        "anchor": 0.5,
+                        "fractionDigits": 2,
+                        "description": "Transposes the sample"
+                    }
+                },
+                "14": {
+                    "type": "int32",
+                    "name": "keys",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": 0,
+                        "max": 1
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Keys",
+                        "labels": [
+                            "Pattern",
+                            "Pitch"
+                        ],
+                        "description": "What the notes pick: C plays pattern 1, C# pattern 2 and so on, or the pitch from C3 on"
+                    }
+                },
+                "15": {
+                    "type": "int32",
+                    "name": "play",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 1,
+                    "constraints": {
+                        "min": 0,
+                        "max": 1
+                    },
+                    "unit": "",
+                    "parameter": {
+                        "name": "Play",
+                        "labels": [
+                            "Note",
+                            "Free"
+                        ],
+                        "description": "Plays while a note is held, or while the transport runs"
+                    }
+                },
+                "16": {
+                    "type": "float32",
+                    "name": "attack",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 2,
+                    "constraints": {
+                        "min": 0.1,
+                        "max": 1000,
+                        "scaling": "exponential"
+                    },
+                    "unit": "ms",
+                    "parameter": {
+                        "name": "Attack",
+                        "fractionDigits": 1,
+                        "description": "How fast a note fades in"
+                    }
+                },
+                "17": {
+                    "type": "float32",
+                    "name": "release",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 40,
+                    "constraints": {
+                        "min": 1,
+                        "max": 2000,
+                        "scaling": "exponential"
+                    },
+                    "unit": "ms",
+                    "parameter": {
+                        "name": "Release",
+                        "fractionDigits": 1,
+                        "description": "How fast a note fades out"
+                    }
+                },
+                "18": {
+                    "type": "float32",
+                    "name": "volume",
+                    "pointerRules": {
+                        "accepts": [
+                            "Modulation",
+                            "Automation",
+                            "MIDIControl",
+                            "MacroMapping"
+                        ],
+                        "mandatory": false
+                    },
+                    "value": 0,
+                    "constraints": {
+                        "min": -48,
+                        "max": 6,
+                        "scaling": "linear"
+                    },
+                    "unit": "dB",
+                    "parameter": {
+                        "name": "Volume",
+                        "fractionDigits": 1,
+                        "description": "Level of the loop, silent at the lowest value"
+                    }
+                },
+                "20": {
+                    "type": "pointer",
+                    "name": "sample",
+                    "pointerType": "AudioFile",
+                    "mandatory": false
+                },
+                "21": {
+                    "type": "array",
+                    "name": "patterns",
+                    "length": 12,
+                    "element": {
+                        "type": "string",
+                        "name": "pattern",
+                        "description": "x y of the origin, then for each segment a semicolon and l ax ay bx by, a ax ay bx by bend or c ax ay bx by cx cy, in ten-thousandths of the radius"
+                    }
+                }
+            }
+        },
+        "pointerRules": {
+            "accepts": [
+                "Device",
+                "Selection",
+                "MetaData",
+                "SideChain"
+            ],
+            "mandatory": false
+        },
+        "tags": {
+            "type": "device",
+            "device-type": "instrument"
+        }
+    }
+]

@@ -30,6 +30,7 @@ npm --prefix site install                          # once
 npm run new -- my-gain com.example.gain "My Gain"  # folder, id, name
 npm run build -- my-gain                           # writes plugins/my-gain/dist/com.example.gain-1.0.0.odplug
 npm run site                                       # http://localhost:8140
+npm run look -- my-gain                            # measures the panel on the running site: labels cut or off-centre
 ```
 
 `npm run new` starts with an audio effect that has one parameter. The id never changes once you have shared the plugin,
@@ -88,10 +89,18 @@ More in [Sharing](skills/opendaw-odplug/manual/22-sharing.md).
 | [Coopiano](plugins/coopiano) | A modelled piano, ported from Peter Cooper's C++ original. A worker computes the strings and the soundboard | MIT |
 | [Ro Mono 303](plugins/ro-mono-303) | The voice of a TB-303, computed from its circuit, ported from ro-mono-303 of Lemus. With a pattern sequencer, a window with the whole machine, grooves, a clipboard, shortcuts and a script module | AGPL-3.0 |
 | [Ro Mono 101](plugins/ro-mono-101) | The synth board of an SH-101, computed from its circuit, ported from ro-mono-101 of Lemus. The whole synth is in the device panel, with a bender | AGPL-3.0 |
+| [ProTracker](plugins/protracker) | Plays Amiga modules as ProTracker 2.3A does, ported from the WebCLAP. With a window for the positions, steps and samples | MIT |
+| [Xenon](plugins/xenon) | A granular synthesizer, ported from the WebCLAP. Grains around the head, ten sources of modulation, the sample shown with its grains | MIT |
+| [Helm](plugins/helm) | The polyphonic synthesizer of Matt Tytel, ported from Helm 0.9. Two oscillators with unison, a sub oscillator, filters, stutter, formant filter and effects, thirteen sources that move nearly every value | GPL-3.0-or-later |
+| [Radar](plugins/radar) | A loop sampler, ported from the WebCLAP. A ray reflects off segments drawn into a circle and picks the place in the sample | MIT |
+| [OB-Xf](plugins/obxf) | A virtual analog synthesizer with up to 32 voices that are all a little different, ported from OB-Xf of the Surge Synth Team. Two- and four-pole filters, the modes of the Xpander, two LFOs, and the original's front as its window | GPL-3.0-or-later |
+| [Six Sines](plugins/six-sines) | A synthesizer with audio rate modulation, ported from Six Sines of Paul Walker. Six operators in a matrix, an envelope, an LFO and routes for each of its nodes, up to 64 voices, the 216 factory patches and the original's window | GPL-3.0-or-later |
+| [Odin 2](plugins/odin2) | A hybrid synthesizer with 24 voices, ported from Odin 2 of TheWaveWarden. Three oscillators of eleven kinds, three filters, a modulation matrix, an arpeggiator with a step sequencer, five effects in any order, and the original's front as its window | GPL-3.0-or-later |
 
 ## License
 
-The site, the scripts, Tremolo and Coopiano are MIT ([LICENSE](LICENSE)). Ro Mono 303 and Ro Mono 101 are
-AGPL-3.0 ([LICENSE](plugins/ro-mono-303/LICENSE)). The files in [`site/vendor`](site/vendor) and the
+The site, the scripts, Tremolo, Coopiano, ProTracker, Xenon and Radar are MIT ([LICENSE](LICENSE)). Ro Mono 303 and Ro Mono 101
+are AGPL-3.0 ([LICENSE](plugins/ro-mono-303/LICENSE)), Helm, OB-Xf, Six Sines and Odin 2 are GPL-3.0-or-later
+([LICENSE](plugins/helm/LICENSE)). The files in [`site/vendor`](site/vendor) and the
 manual with its skill in [`skills`](skills) come from openDAW and are LGPL-3.0-or-later. The site runs on the [openDAW SDK](https://www.npmjs.com/package/@opendaw/studio-sdk), whose
 studio packages are AGPL-3.0-or-later, so a hosted copy of the site falls under it too. The Rubik font is OFL-1.1. A port keeps the license of its original, named in its folder.
