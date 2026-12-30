@@ -15,6 +15,15 @@ Both are under the GNU Affero General Public License, version 3 ([LICENSE](LICEN
 - How notes become pitch and gate without the ROM (`core/voice_keys.h`).
 - The measures of the panel (`docs/panel.json`, `plugin/HardwareView.cpp`), drawn anew and closer together.
 
+## Presets
+
+The 13 presets in `presets.json` are patches by Walter Cruz for D16's LuSH-101, converted by `presets.mjs`:
+https://github.com/waltercruz/lush-sh101-presets. That repository states no license, and says its patches are conversions of
+patches from the demo of Roland's SH-101 plugin. They are not covered by the license of this port.
+
+They are not the same sounds as in LuSH-101: its second envelope, high-pass, EQ and effects are left out, and the curves of its
+knobs are assumed, because D16 does not document them.
+
 ## What is different
 
 - There is no arpeggio, no sequencer, no keyboard, no HOLD pedal and no POWER switch. The original runs the first two with

@@ -19,6 +19,7 @@ export default (context: PluginEditorContext): HTMLElement => {
         action: () => edit(() => randomize((field, value) => parameters.number(field).setUnitValue(value)))
     }]
     ui.deviceMenu(entries)
+    ui.presetSteps()
     const panel: HTMLElement = (
         <div className={className}>
             {controls.display(Width, Height, 0.0, 0.0, paintPanel).element}

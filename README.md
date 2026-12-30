@@ -88,7 +88,7 @@ More in [Sharing](skills/opendaw-odplug/manual/22-sharing.md).
 | [Tremolo](plugins/tremolo) | The example: two parameters, a panel with a display, a migration from an older version | MIT |
 | [Coopiano](plugins/coopiano) | A modelled piano, ported from Peter Cooper's C++ original. A worker computes the strings and the soundboard | MIT |
 | [Ro Mono 303](plugins/ro-mono-303) | The voice of a TB-303, computed from its circuit, ported from ro-mono-303 of Lemus. With a pattern sequencer, a window with the whole machine, grooves, a clipboard, shortcuts and a script module | AGPL-3.0 |
-| [Ro Mono 101](plugins/ro-mono-101) | The synth board of an SH-101, computed from its circuit, ported from ro-mono-101 of Lemus. The whole synth is in the device panel, with a bender | AGPL-3.0 |
+| [Ro Mono 101](plugins/ro-mono-101) | The synth board of an SH-101, computed from its circuit, ported from ro-mono-101 of Lemus. The whole synth is in the device panel, with a bender and 13 presets | AGPL-3.0 |
 | [ProTracker](plugins/protracker) | Plays Amiga modules as ProTracker 2.3A does, ported from the WebCLAP. With a window for the positions, steps and samples | MIT |
 | [Xenon](plugins/xenon) | A granular synthesizer, ported from the WebCLAP. Grains around the head, ten sources of modulation, the sample shown with its grains | MIT |
 | [Helm](plugins/helm) | The polyphonic synthesizer of Matt Tytel, ported from Helm 0.9. Two oscillators with unison, a sub oscillator, filters, stutter, formant filter and effects, thirteen sources that move nearly every value | GPL-3.0-or-later |
