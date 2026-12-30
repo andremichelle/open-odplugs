@@ -65,6 +65,7 @@ Symptoms seen while building odPlugs, what caused them and what helps.
 | a button that removes the sample does nothing, the page reports `Target _AudioFileBox … requires an edge` | the pointer was deferred and the project's audio file stayed without a user | inside the same edit read `boxes.targetOf(pointer)` first, defer the pointer, then call `boxes.releaseSample(uuid)` |
 | a button opens a window on the testing site, in openDAW nothing happens | it calls `ui.window` on `pointerdown`. openDAW opens windows, menus, dialogs and file pickers only once the browser counts the press as the user's, a moment later | call them on `click` |
 | a window opens and stays empty | an exception while it was built, often a field name that the schema does not have | the testing site lists it under Messages |
+| the arrow to the next preset is disabled on a new device | an "Init" preset without values fits a new device, and as one without a group it is the last of the list | give it a group of its own and name it first in the file, see [Presets](./23-presets.md#buttons-for-the-previous-and-the-next-preset) |
 | the panel loads no image or font from an address | the sandbox has no network | bundle it as a `data:` url |
 
 ## Installing

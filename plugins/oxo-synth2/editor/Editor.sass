@@ -1,0 +1,264 @@
+// The colours of the original
+component
+  --panel: #B7B79B
+  --header: #3B3B38
+  --ink: #2E2E29
+  --button: #363630
+  --button-text: #D8D8C8
+  --led: #5CF266
+  --radio: #FF331A
+  --off: #2A2A26
+  --display: #24272F
+  --display-text: #73F2FF
+  box-sizing: border-box
+  font-family: Verdana, Geneva, "DejaVu Sans", sans-serif
+  font-size: 10px
+  letter-spacing: normal
+  color: var(--ink)
+  background: var(--panel)
+  cursor: default
+
+  *
+    box-sizing: border-box
+
+  button
+    margin: 0
+    padding: 0
+    border: none
+    font: inherit
+    color: inherit
+    background: none
+    cursor: inherit
+
+  section
+    position: relative
+    flex: none
+    border-radius: 3px
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45)
+    background: rgba(255, 255, 255, 0.07)
+
+    > h1
+      margin: 0
+      padding: 0 8px
+      height: 18px
+      line-height: 18px
+      border-radius: 3px 3px 0 0
+      font-size: 10px
+      font-weight: bold
+      letter-spacing: 0.4px
+      white-space: nowrap
+      color: var(--panel)
+      background: var(--header)
+
+  .at
+    position: absolute
+    width: 0
+    height: 0
+    display: grid
+    place-content: center
+
+  .text
+    white-space: nowrap
+    line-height: 12px
+
+  .badge
+    width: 16px
+    height: 16px
+    border-radius: 50%
+    font-size: 9px
+    font-weight: bold
+    line-height: 16px
+    text-align: center
+    color: var(--panel)
+    background: var(--header)
+
+  .knob
+    position: relative
+    width: 30px
+    height: 30px
+    touch-action: none
+
+    > svg
+      display: block
+      overflow: visible
+
+    .disc
+      fill: #171717
+      stroke: #000
+
+    path
+      fill: none
+      stroke-width: 2
+
+    .track
+      stroke: #3A3A34
+
+    .value
+      stroke: #C8C8B8
+
+    .hand
+      stroke: #FFF
+      stroke-width: 1.8
+
+    &.idle
+      opacity: 0.4
+
+    // the value has a ground of its own, it can be wider than the space between two knobs
+    &.reading
+      z-index: 1
+
+      > .text
+        padding: 0 3px
+        border-radius: 2px
+        color: var(--display-text)
+        background: var(--display)
+
+  .knob > .text, .titled > .text
+    position: absolute
+    top: calc(100% + 1px)
+    left: 50%
+    transform: translateX(-50%)
+
+  .titled
+    position: relative
+    display: grid
+    align-content: center
+    height: 30px
+
+  .button
+    position: relative
+    display: block
+    height: 20px
+    line-height: 18px
+    border: 1px solid #000
+    border-radius: 2px
+    text-align: center
+    white-space: nowrap
+    color: var(--button-text)
+    background: var(--button)
+
+    > i
+      display: inline-block
+      width: 6px
+      height: 6px
+      margin-right: 4px
+      border-radius: 50%
+      vertical-align: 1px
+      background: #1C1C19
+
+    &.on
+      color: #111
+      background: #D2D2BC
+
+      > i
+        background: #2FBF3A
+        box-shadow: 0 0 4px var(--led)
+
+  .waves
+    display: grid
+    grid-auto-rows: 18px
+    gap: 1px
+
+    .wave
+      position: relative
+      display: grid
+      place-content: center
+      border: 1px solid rgba(0, 0, 0, 0.35)
+      background: rgba(0, 0, 0, 0.12)
+
+      svg
+        display: block
+
+      path
+        fill: none
+        stroke: var(--ink)
+        stroke-width: 1.4
+
+      &.on
+        background: rgba(255, 255, 255, 0.45)
+
+        > i
+          position: absolute
+          top: 1px
+          right: 1px
+          width: 4px
+          height: 4px
+          border-radius: 50%
+          background: var(--radio)
+          box-shadow: 0 0 3px var(--radio)
+
+  .lights
+    position: absolute
+    display: grid
+    transform: translateY(-50%)
+
+    &.flat
+      grid-auto-flow: column
+      column-gap: 10px
+
+    .light
+      display: flex
+      align-items: center
+      column-gap: 5px
+      white-space: nowrap
+
+      > i
+        width: 6px
+        height: 6px
+        border-radius: 50%
+        background: var(--off)
+
+      &.on > i
+        background: var(--radio)
+        box-shadow: 0 0 3px var(--radio)
+
+  .display
+    display: block
+    height: 18px
+    line-height: 17px
+    border: 1px solid #000
+    border-radius: 1px
+    font-family: "Courier New", ui-monospace, monospace
+    font-size: 11px
+    font-weight: bold
+    text-align: center
+    white-space: nowrap
+    overflow: hidden
+    touch-action: none
+    color: var(--display-text)
+    background: var(--display)
+
+  &.panel
+    display: flex
+    column-gap: 4px
+    width: max-content
+    height: 192px
+    padding: 8px
+
+    > .tools
+      position: relative
+      width: 66px
+
+      > .open
+        width: 100%
+
+  &.window
+    display: grid
+    grid-template-columns: 698px 304px
+    grid-template-rows: 400px 70px
+    gap: 6px
+    place-content: center
+    width: 100%
+    height: 100%
+
+    > .columns
+      display: flex
+      column-gap: 6px
+
+    .column, > .side
+      display: grid
+      row-gap: 6px
+      align-content: start
+
+    > .side
+      grid-area: 1 / 2 / 3 / 3

@@ -96,10 +96,11 @@ More in [Sharing](skills/opendaw-odplug/manual/22-sharing.md).
 | [OB-Xf](plugins/obxf) | A virtual analog synthesizer with up to 32 voices that are all a little different, ported from OB-Xf of the Surge Synth Team, with 492 of its factory presets. Two- and four-pole filters, the modes of the Xpander, two LFOs, and the original's front as its window | GPL-3.0-or-later |
 | [Six Sines](plugins/six-sines) | A synthesizer with audio rate modulation, ported from Six Sines of Paul Walker. Six operators in a matrix, an envelope, an LFO and routes for each of its nodes, up to 64 voices, the 216 factory patches and the original's window | GPL-3.0-or-later |
 | [Odin 2](plugins/odin2) | A hybrid synthesizer with 24 voices, ported from Odin 2 of TheWaveWarden. Three oscillators of eleven kinds, three filters, a modulation matrix, an arpeggiator with a step sequencer, five effects in any order, and the original's front as its window | GPL-3.0-or-later |
+| [Oxo Synth2](plugins/oxo-synth2) | A recreation of Synth1, ported from Oxo Synth2 of Francois Chabloz. Two oscillators with FM, sync and ring modulation, five filters, two LFOs, unison, an arpeggiator, ten effects, an equalizer, a delay and a chorus, with 186 presets | MIT |
 
 ## License
 
-The site, the scripts, Tremolo, Coopiano, ProTracker, Xenon and Radar are MIT ([LICENSE](LICENSE)). Ro Mono 303 and Ro Mono 101
+The site, the scripts, Tremolo, Coopiano, ProTracker, Xenon, Radar and Oxo Synth2 are MIT ([LICENSE](LICENSE)). Ro Mono 303 and Ro Mono 101
 are AGPL-3.0 ([LICENSE](plugins/ro-mono-303/LICENSE)), Helm, OB-Xf, Six Sines and Odin 2 are GPL-3.0-or-later
 ([LICENSE](plugins/helm/LICENSE)). The files in [`site/vendor`](site/vendor) and the
 manual with its skill in [`skills`](skills) come from openDAW and are LGPL-3.0-or-later. The site runs on the [openDAW SDK](https://www.npmjs.com/package/@opendaw/studio-sdk), whose

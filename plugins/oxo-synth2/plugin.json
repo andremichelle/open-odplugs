@@ -1,0 +1,17 @@
+{
+    "id": "opendaw.oxo-synth2",
+    "key": "OxoSynth2",
+    "version": "1.0.0",
+    "kind": "instrument",
+    "name": "Oxo Synth2",
+    "icon": "Piano",
+    "brief": "Virtual Analog Synthesizer",
+    "description": "A recreation of Synth1, the classic free synthesizer after the Nord Lead 2: two oscillators with FM, sync and ring modulation, a sub oscillator and eight detuned copies, five filters, two LFOs, unison, an arpeggiator, ten effects, an equalizer, a delay and a chorus. A port of Oxo Synth2 by Francois Chabloz.",
+    "manual": "",
+    "tags": ["synth", "polyphonic", "analog", "subtractive"],
+    "boxType": "opendaw.oxo-synth2:OxoSynth2DeviceBox",
+    "module": "opendaw_oxo_synth2.wasm",
+    "editor": "editor.js",
+    "presets": "presets.json",
+    "license": "MIT"
+}
