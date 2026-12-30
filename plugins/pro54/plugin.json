@@ -1,0 +1,22 @@
+{
+    "id": "opendaw.pro54",
+    "key": "Pro54",
+    "version": "1.0.0",
+    "kind": "instrument",
+    "name": "Pro54",
+    "icon": "Piano",
+    "brief": "Virtual Analog Synthesizer",
+    "description": "Cmajor's Pro54, a port of the Pro-53 by Native Instruments: two oscillators with sync, noise, an external input, a four pole filter in three versions, poly and wheel modulation, unison, up to 32 voices, a delay with four moving taps, and the 512 programs of the original.",
+    "manual": "",
+    "tags": [
+        "synth",
+        "polyphonic",
+        "analog",
+        "subtractive"
+    ],
+    "boxType": "opendaw.pro54:Pro54DeviceBox",
+    "module": "opendaw_pro54.wasm",
+    "editor": "editor.js",
+    "presets": "presets.json",
+    "license": "GPL-3.0"
+}

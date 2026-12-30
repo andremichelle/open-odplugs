@@ -1,0 +1,34 @@
+@use "./Parts" as *
+
+component
+  @include parts
+  // the device has a padding of its own
+  width: max-content
+  height: 176px
+
+  > .sections
+    position: relative
+    width: 540px
+    height: 141px
+    overflow: hidden
+    background-size: 100% 100%
+
+  > .wood
+    display: flex
+    align-items: center
+    width: 540px
+    height: 35px
+    padding-left: 12px
+    box-sizing: border-box
+    background-size: 100% 100%
+
+    > button
+      width: 78px
+      height: 22.5px
+      padding: 0
+      border: none
+      background-color: transparent
+      background-size: 100% 100%
+
+      &:hover
+        filter: brightness(1.25)

@@ -1,0 +1,19 @@
+@use "./Parts" as *
+
+component
+  @include parts
+  position: relative
+  width: 1143px
+  height: 537px
+  overflow: hidden
+  background-size: 100% 100%
+
+  // the words of the panel light up where they open a menu
+  .source:hover
+    background-color: rgba(255, 255, 255, 0.12)
+
+  .keyboard
+    touch-action: none
+
+    > .key.down
+      background-color: rgba(0, 0, 0, 0.27)
