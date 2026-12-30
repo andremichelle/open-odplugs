@@ -26,28 +26,40 @@ It checks the file and prints the account, name, id, version and license. A WebC
 | The plugin is | What happens |
 |---|---|
 | new | your browser opens its filled-in page. Look at it, confirm that you built it or ported it as its license allows, and choose **Publish plugin** within 30 minutes. An agent cannot do this step. Only one upload waits for each account: the next one replaces it, so publish one plugin before you upload another. |
-| yours already, with a higher version | nothing yet. With `--publish` the version is published at once. |
+| yours already, with a higher version | nothing yet: the Community measures it beside the versions before and the command prints the result. Look at it, then publish with `--publish --changes "what is new"`. |
 
 | Option | What it does |
 |---|---|
-| `--publish` | publishes a new version of your plugin |
+| `--publish` | publishes a new version of your plugin, needs `--changes` |
+| `--changes "<text>"` | what is new, up to 1000 characters. People read it before they update their projects |
+| `--compatible` | says that the version is backwards compatible: projects made with an earlier version keep working with it. Leave it out when you are not sure |
 | `--source <https address>` | the source shown on the plugin's page: for a port the original's repository, else your own. It warns when the plugin's folder has changes that are not pushed |
 | `--to <address>` | another Community, like a local one at `https://localhost:8090`. It has a key of its own |
 | `--no-open` | prints the address and opens no browser |
 
+## A new version
+
+1. A setting that an earlier version has must stay. A version without it is refused, and the answer names what is missing. See
+   [Migrations](./15-migrations.md).
+2. The Community opens projects made with your last five versions in the new one and measures the sound, up to some minutes. The
+   result refuses nothing, but people see it when they update. Check it before you publish: a sound you did not mean to change
+   shows here. `/plugin-compare` in openDAW does the same with two files on your computer and plays both sounds.
+3. Whether it is backwards compatible is for the author to say, the measurement does not answer it. An agent asks the user.
+
 ## Without the command
 
-Any program can make the same three calls. Each carries the key as `Authorization: Bearer <key>`:
+Any program can make the same calls. Each carries the key as `Authorization: Bearer <key>`:
 
 | Call | What it does |
 |---|---|
 | `GET /api/agent/me` | says whose key it is: `{handle, scope}` |
 | `POST /api/agent/plugins/check?source=<https address>` | takes the file as the body (`Content-Type: application/octet-stream`), checks it and publishes nothing. `action` is `new` or `update`, `upload` names the checked file for 30 minutes, and `problem` says why openDAW could not draw the panel, the page has no picture then |
-| `POST /api/agent/plugins` | publishes a checked new version: `{"upload": "<upload>"}`, answers `{path, url}` |
+| `GET /api/agent/plugins/<upload>/measurement` | how a new version compares with the ones before: `state` is `running` until it is `done` (or `unavailable`), then `versions` lists `{version, status, reason}` with `same`, `different` or `broken` |
+| `POST /api/agent/plugins` | publishes a checked new version that is measured: `{"upload": "<upload>", "changes": "what is new", "compatible": true}`, answers `{path, url}` |
 
 For a new plugin the check answers `confirm`, the address where you publish it yourself. Errors come as `{"error": "…"}` in
-plain words, with status 401 for a missing or removed key, 409 for a version that is on the site already, 422 for a file that
-cannot be read, 429 for more than 6 checks a minute, and 503 while openDAW's studio, which draws the picture of the panel,
+plain words, with status 401 for a missing or removed key, 400 when `changes` is missing, 409 for a version that is on the site
+already or still measured, 422 for a file that cannot be read or would break projects, 429 for more than 6 checks a minute, and 503 while openDAW's studio, which draws the picture of the panel,
 does not answer. After a 503 nothing was uploaded: try again in a few minutes.
 
 ## Before you share

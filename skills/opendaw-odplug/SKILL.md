@@ -44,8 +44,10 @@ the manual nor in the declarations does not exist.
 9. **Share, only when the user asks.** `npm run share -- <folder>` uploads the file to
    https://opendaw.community with the user's agent key; read `manual/22-sharing.md` first, it also has the HTTP calls
    of the agent API. When the upload fails because openDAW's studio does not answer, nothing was uploaded: try again
-   later. A new plugin opens in the browser and the user publishes it there. `--publish` publishes a new version at
-   once: use it only when the user asked in this conversation to publish this version. Never ask for the key, read its
+   later. A new plugin opens in the browser and the user publishes it there. For a new version, run it without
+   `--publish` first and tell the user how it was measured beside the versions before. `--publish --changes "<what is new>"`
+   publishes it: use it only when the user asked in this conversation to publish this version, and add `--compatible` only
+   when the user says that it is backwards compatible. Never ask for the key, read its
    file or let the user paste it into the chat. A port names the original and its author in `description`,
    and its `--source` is the original's repository at the ported version, never the port's own; the port's address goes into
    `NOTICE.md`. The Community takes `description` and `license` from `plugin.json`, so fill both in before the build.

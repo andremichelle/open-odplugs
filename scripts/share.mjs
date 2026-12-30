@@ -1,7 +1,7 @@
-// npm run share -- <folder|file> [--publish] [--source <https address>] [--to <address>] [--no-open]
+// npm run share -- <folder|file> [--publish --changes <text> [--compatible]] [--source <https address>] [--to <address>] [--no-open]
 // npm run share -- key [--to <address>]
 // Uploads a built plugin, an .odplug or a .wclap.tar.gz, to the openDAW Community with the member's agent key. A new plugin
-// opens in the browser, where the member publishes it. A new version goes up with --publish.
+// opens in the browser, where the member publishes it. A new version is measured beside the ones before, and goes up with --publish.
 import {execFileSync, spawn} from "node:child_process"
 import {chmodSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync} from "node:fs"
 import {request} from "node:https"
@@ -11,7 +11,10 @@ import {parseArgs} from "node:util"
 
 const Community = "https://opendaw.community"
 const MaxBytes = 64 << 20
-const Usage = `usage: npm run share -- <folder|file> [--publish] [--source <https address>] [--to <address>] [--no-open]
+const MaxChanges = 1000
+const PollMillis = 2000
+const Usage = `usage: npm run share -- <folder|file> [--source <https address>] [--to <address>] [--no-open]
+       npm run share -- <folder|file> --publish --changes "what is new" [--compatible]      a new version of your plugin
        npm run share -- key [--to <address>]      keeps your agent key, run it in your own terminal`
 const root = resolve(import.meta.dirname, "..")
 const keysFile = join(homedir(), ".config", "opendaw", "community-keys.json")
@@ -26,7 +29,8 @@ const optionsOf = () => {
         return parseArgs({
             allowPositionals: true,
             options: {
-                publish: {type: "boolean", default: false}, source: {type: "string"},
+                publish: {type: "boolean", default: false}, changes: {type: "string", default: ""},
+                compatible: {type: "boolean", default: false}, source: {type: "string"},
                 to: {type: "string", default: Community}, "no-open": {type: "boolean", default: false}
             }
         })
@@ -38,6 +42,8 @@ const {values: options, positionals} = optionsOf()
 if (positionals.length !== 1) {fail(Usage)}
 if (!URL.canParse(options.to) || new URL(options.to).protocol !== "https:") {fail("--to must be an address starting with https://")}
 const site = new URL(options.to)
+const changes = options.changes.trim()
+if (changes.length > MaxChanges) {fail(`--changes is longer than ${MaxChanges} characters.`)}
 
 const savedKeys = () => existsSync(keysFile) ? JSON.parse(readFileSync(keysFile, "utf8")) : {}
 
@@ -133,6 +139,23 @@ const openPage = address => {
     spawn(command, args, {stdio: "ignore", detached: true}).on("error", () => {}).unref()
 }
 
+const outcomeOf = ({version, status, reason}) => status === "same" ? `sounds like ${version}`
+    : status === "broken" ? `breaks projects made with ${version}: ${reason}` : `does not sound like ${version}: ${reason}`
+
+// The Community measures a new version beside the ones before, up to some minutes. A site that does not measure says nothing.
+const measuredOf = async (key, upload, measurement) => {
+    if (measurement === undefined || measurement.state === "none") {return}
+    if (measurement.state === "running") {
+        if (process.stdout.isTTY) {process.stdout.write(`\r  measured  ${measurement.done} of ${measurement.total} versions…`)}
+        await new Promise(resolve => setTimeout(resolve, PollMillis))
+        return measuredOf(key, upload, await call("GET", `/api/agent/plugins/${upload}/measurement`, {key}))
+    }
+    if (process.stdout.isTTY) {process.stdout.write("\r\u001b[K")}
+    const lines = measurement.state === "unavailable" ? ["not possible right now, it is measured after you publish it"]
+        : measurement.versions.length === 0 ? ["there is no earlier version to measure it beside"] : measurement.versions.map(outcomeOf)
+    lines.forEach(line => console.log(`  measured  ${line}`))
+}
+
 const share = async () => {
     const {file, folder} = fileOf(positionals[0])
     if (statSync(file).size > MaxBytes) {fail(`${basename(file)} is larger than 64 MB.`)}
@@ -160,14 +183,17 @@ const share = async () => {
         console.log(`\nNot published yet. Sign in as @${handle}, look at it and choose Publish plugin, within 30 minutes:\n${checked.confirm}`)
         return
     }
+    if (options.publish && changes.length === 0) {return fail("\nNot published. Say what is new: --changes \"…\"")}
+    await measuredOf(key, checked.upload, checked.measurement)
     if (!options.publish) {
-        console.log("\nNot published. Add --publish to publish this version.")
+        console.log(`\nNot published. To publish this version, add --publish --changes "what is new", and --compatible when projects
+made with an earlier version keep working with it.`)
         return
     }
     const {url} = await call("POST", "/api/agent/plugins", {
-        key, body: Buffer.from(JSON.stringify({upload: checked.upload})), type: "application/json"
+        key, body: Buffer.from(JSON.stringify({upload: checked.upload, changes, compatible: options.compatible})), type: "application/json"
     })
-    console.log(`\nPublished: ${url}`)
+    console.log(`\nPublished${options.compatible ? ", marked as backwards compatible" : ""}: ${url}`)
 }
 
 await (positionals[0] === "key" ? saveKey() : share()).catch(reason => fail(reason.message || String(reason.code ?? reason)))
