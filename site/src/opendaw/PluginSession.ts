@@ -207,8 +207,10 @@ export class PluginSession implements Terminable {
     }
 
     // A sample for one of the plugin's own pointers
-    loadSample(pointer: PointerField, {name, buffer}: { readonly name: string, readonly buffer: AudioBuffer }): void {
-        const sample = LocalSamples.add(name, LocalSamples.fromAudioBuffer(buffer))
+    loadSample(pointer: PointerField, {name, buffer, uuid}: {
+        readonly name: string, readonly buffer: AudioBuffer, readonly uuid?: UUID.String
+    }): void {
+        const sample = LocalSamples.add(name, LocalSamples.fromAudioBuffer(buffer), uuid)
         const {boxGraph, editing} = this.project
         editing.modify(() => {
             this.#dropSample(pointer)

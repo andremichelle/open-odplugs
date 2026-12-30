@@ -29,6 +29,7 @@ type Message<T extends FrameProtocol.FrameMessage["type"]> = Extract<FrameProtoc
 type Construct = {
     lifecycle: Lifecycle, session: PluginSession, log: Procedure<string>, window?: Message<"window">
     title?: string // above the panel
+    controls?: HTMLElement // the page's own controls, in the title's place above the panel or its window in `windowHost`
     windowHost?: HTMLElement // always shows the plugin's window, in the page's flow, with the presets in its title; without it the window opens over the page
     onWindow?: Exec // with `windowHost`: its window is there, or the plugin has none
     probe?: Procedure<Message<"window">> // a hidden copy that only finds out which window the plugin has
@@ -64,9 +65,14 @@ addEventListener("click", event => event.preventDefault())
 addEventListener("message", ({data}) => {
     if (data !== "probe") {return}
     const words = /\\b(edit|editor|open|window)\\b/i
-    const named = element => words.test([element.textContent, element.title, element.getAttribute("aria-label")].join(" ")) ? 0 : 1
+    // a button whose word is a picture is known by its class
+    const named = element => words.test([element.textContent, element.title, element.getAttribute("aria-label"),
+        element.getAttribute("class"), element.parentElement.getAttribute("class")].join(" ")) ? 0 : 1
     const leaves = Array.from(document.querySelectorAll(".frame-root *")).filter(element => element.childElementCount === 0)
         .sort((a, b) => named(a) - named(b))
+    // a browser slows the timers of a frame nobody sees (Chrome: one a second), messages keep their pace
+    const {port1, port2} = new MessageChannel()
+    port1.onmessage = () => next()
     const next = () => {
         const element = leaves.shift()
         if (element === undefined) {return parent.postMessage("probed", "*")}
@@ -76,12 +82,14 @@ addEventListener("message", ({data}) => {
         element.dispatchEvent(new PointerEvent("pointerdown", {...init, buttons: 1}))
         element.dispatchEvent(new PointerEvent("pointerup", init))
         element.dispatchEvent(new MouseEvent("click", init))
-        setTimeout(next)
+        port2.postMessage(null)
     }
     next()
 })`
 
-const ProbeTimeout = 4000
+const ProbeTimeout = 10_000
+// the last element was pressed: the window's message comes another way and can be a moment behind
+const ProbeGrace = 250
 
 const FontUrl = (weight: number): string => `/fonts/rubik-${weight}.woff2`
 
@@ -92,14 +100,14 @@ const loadFonts = (url: Func<number, string>): Promise<ReadonlyArray<FrameProtoc
 // through messages. Samples come from files. What needs the studio around it (its browsers, the user's presets, dialogs) is refused
 // and noted in the page's messages.
 export const DevicePanel = ({
-    lifecycle, session, log, window: view, title = "Device panel", windowHost, onWindow, probe, fontUrl = FontUrl, onRefused
+    lifecycle, session, log, window: view, title = "Device panel", controls, windowHost, onWindow, probe, fontUrl = FontUrl, onRefused
 }: Construct) => {
     const {project, device, adapter, plugin, engine, audioUnitBox} = session
     const {manifest} = plugin
     const {graph} = device
     const {editing, timelineBox, liveStreamReceiver} = project
     const viewport: HTMLElement = <div className="viewport"/>
-    const titlebar: HTMLElement = <div className="titlebar"><span>{view?.title ?? title}</span></div>
+    const titlebar: HTMLElement = <div className="titlebar">{controls ?? <span>{view?.title ?? title}</span>}</div>
     const element: HTMLElement = (
         <div className={className}>
             {titlebar}
@@ -257,7 +265,8 @@ export const DevicePanel = ({
         state.window.ifSome(open => open.terminate())
         const owner = new Terminator()
         const content: HTMLElement = (
-            <DevicePanel lifecycle={owner} session={session} log={log} window={message} fontUrl={fontUrl} onRefused={onRefused}/>
+            <DevicePanel lifecycle={owner} session={session} log={log} window={message} fontUrl={fontUrl} onRefused={onRefused}
+                         controls={isDefined(windowHost) ? controls : undefined}/>
         )
         const close = (): void => {
             owner.terminate()
@@ -311,7 +320,7 @@ export const DevicePanel = ({
             </div>
         )
         owner.own(Events.subscribe(window, "message", (event: MessageEvent) => {
-            if (event.data === "probed" && event.source === copy.querySelector("iframe")?.contentWindow) {done()}
+            if (event.data === "probed" && event.source === copy.querySelector("iframe")?.contentWindow) {setTimeout(done, ProbeGrace)}
         }))
         const timeout = setTimeout(done, ProbeTimeout)
         element.append(copy)

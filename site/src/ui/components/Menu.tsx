@@ -1,5 +1,5 @@
 import css from "./Menu.sass?inline"
-import {Exec, Func, int, isDefined, Option, Optional, Procedure, Terminable, Terminator} from "@opendaw/lib-std"
+import {Exec, Func, int, isDefined, Option, Optional, Procedure, Provider, Terminable, Terminator} from "@opendaw/lib-std"
 import {createElement, Frag} from "@opendaw/lib-jsx"
 import {AnimationFrame, Events, Html} from "@opendaw/lib-dom"
 import {Colors, IconSymbol} from "@opendaw/studio-enums"
@@ -25,12 +25,16 @@ export class Menu implements Terminable {
     static readonly ContextOffset = -2 // a context menu opens under the pointer
     static readonly MinTime = 250 // ms, a menu placed under the pointer takes no accidental click
 
+    // the part of this window that can be seen, in its own pixels: a page that shows it in a frame taller than the screen
+    // says which, so a menu stays within what is seen
+    static room: Provider<{ readonly top: number, readonly bottom: number }> = () => ({top: 0, bottom: innerHeight})
+
     static open(entries: ReadonlyArray<FrameProtocol.MenuData>, x: number, y: number, options: Options): Menu {
         const oldFocus = document.activeElement
         const menu = new Menu(Option.None, entries, options)
         menu.#terminator.own({
             terminate: () => {
-                if (menu.#focused && oldFocus instanceof HTMLElement) {oldFocus.focus()}
+                if (menu.#focused && oldFocus instanceof HTMLElement) {oldFocus.focus({preventScroll: true})}
                 options.closed()
             }
         })
@@ -99,14 +103,21 @@ export class Menu implements Terminable {
         target.append(this.#element)
         const {right, bottom, width, height} = this.#element.getBoundingClientRect()
         const offset = this.#fontSize() / 4
-        if (right > innerWidth) {this.#moveTo(this.#parent.isEmpty() ? innerWidth - width - offset : offset - width, this.#y)}
-        if (height > innerHeight) {
-            this.#setupScrolling()
-            this.#moveTo(this.#x, this.#parent.isEmpty() ? 0 : -target.getBoundingClientRect().top)
-        } else if (bottom > innerHeight) {
-            this.#moveTo(this.#x, this.#y - bottom + innerHeight)
+        if (right > innerWidth) {
+            // a submenu goes to the left of its menu, over it where that is cut off (a phone)
+            this.#moveTo(this.#parent.isEmpty() ? innerWidth - width - offset
+                : Math.max(offset - width, offset - target.getBoundingClientRect().left), this.#y)
         }
-        AnimationFrame.once(() => {if (this.#open) {this.#element.focus()}})
+        const room = Menu.room()
+        if (height > room.bottom - room.top) {
+            this.#setupScrolling()
+            this.#element.style.maxHeight = `${room.bottom - room.top - 11}px`
+            this.#moveTo(this.#x, room.top - (this.#parent.isEmpty() ? 0 : target.getBoundingClientRect().top))
+        } else if (bottom > room.bottom) {
+            this.#moveTo(this.#x, this.#y - bottom + room.bottom)
+        }
+        // the focus alone: a page around this frame scrolled to bring a long menu into view
+        AnimationFrame.once(() => {if (this.#open) {this.#element.focus({preventScroll: true})}})
     }
 
     #createItem(entry: FrameProtocol.MenuData, index: int): Element {
@@ -170,7 +181,7 @@ export class Menu implements Terminable {
 
     #closeChild(): void {
         this.#child.ifSome(({menu}) => {
-            this.#element.focus()
+            this.#element.focus({preventScroll: true})
             menu.terminate()
         })
         this.#child = Option.None

@@ -15,8 +15,8 @@ export namespace LocalSamples {
     }
 
     // bpm 0: a seconds-timebase region, played as it is whatever the project tempo
-    export const add = (name: string, audioData: AudioData): Sample => {
-        const uuid = UUID.toString(UUID.generate())
+    // `uuid`: the one it is known by elsewhere, for a project that leaves this page
+    export const add = (name: string, audioData: AudioData, uuid: UUID.String = UUID.toString(UUID.generate())): Sample => {
         const meta: SampleMetaData = {
             name, bpm: 0, duration: audioData.numberOfFrames / audioData.sampleRate,
             sample_rate: audioData.sampleRate, origin: "import"
