@@ -15,6 +15,12 @@ Symptoms seen while building odPlugs, what caused them and what helps.
 | the preset menu lists nothing of the plugin | `presets` is missing in plugin.json, or the installed kit is 0.0.10 or older and left the file out | name the file, `npm update` in the plugin's folder |
 | tests with workers pass alone and fail together | all test threads share 256 native job slots | run them one after the other behind a `static Mutex` |
 | two fresh instances differ in a test | statics of the worker crate keep a cache from the first run, or `init` leaves a field unset | run each render in a thread of its own when the cache is thread local, set every field in `init` |
+| `'surge_worker.wasm' is in the plugin twice` when packing | the same file is in `"workers"` and `"editorWorkers"` | a crate for each. The linker drops what one does not call, so the second can be small |
+| `'name' is no field name` when the testing site loads the plugin | some names are reserved in a box, `name` among them, also in nested objects | another name (`title`) |
+| `No loader is configured for ".woff2" files` | the build bundles `.json`, `.sass` and code only | the bytes as base64 in a `.json`, see the font of [Surge XT](https://github.com/andremichelle/open-odplugs/blob/main/plugins/surge-xt/editor/skin.ts) |
+| linking C++ objects into a worker fails with a feature that is `used by … but is not allowed` | the objects of Emscripten name features the Rust target does not | `cargo:rustc-link-arg=--no-check-features` in `build.rs` |
+| a C++ engine in a worker traps at its first call, or its tables are zero | nothing runs the constructors of its statics | call `__wasm_call_ctors()` once before anything else |
+| two devices with a C++ engine disturb each other, or the second traps once the first is removed | a `static` inside a function was made in the memory of the first device | make those before the first device, in memory that all share |
 
 ## Sound
 

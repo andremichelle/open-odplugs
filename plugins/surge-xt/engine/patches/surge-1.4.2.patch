@@ -1,0 +1,519 @@
+Submodule libs/pffft contains modified content
+diff --git a/libs/pffft/fft_convolve.hpp b/libs/pffft/fft_convolve.hpp
+index d612237..0f1e08b 100644
+--- a/libs/pffft/fft_convolve.hpp
++++ b/libs/pffft/fft_convolve.hpp
+@@ -23,6 +23,9 @@
+ 
+ #include <span>
+ #include <vector>
++#if SURGE_ODPLUG
++#include <algorithm>
++#endif
+ 
+ #include "pffft.hpp"
+ 
+@@ -69,6 +72,22 @@ class Convolver
+     // Resets the convolver and discards the set inpulse response.
+     void reset();
+ 
++#if SURGE_ODPLUG
++    // Silences the convolver and keeps the impulse response, allocating nothing
++    void clearState()
++    {
++        std::ranges::fill(fftBuffer_, 0);
++        for (auto &segment : segments_)
++            std::ranges::fill(segment, 0);
++        std::ranges::fill(preMultiplied_, 0);
++        std::ranges::fill(conv_, 0);
++        std::ranges::fill(inputBuffer_, 0);
++        std::ranges::fill(overlap_, 0);
++        currentSegment_ = 0;
++        inputBufferFill_ = 0;
++    }
++#endif
++
+   private:
+     friend class TwoStageConvolver;
+     using RTFFT = FFT<float, std::dynamic_extent>;
+@@ -114,6 +133,21 @@ class TwoStageConvolver
+     void process(std::span<float> input, std::span<float> output);
+     void reset();
+ 
++#if SURGE_ODPLUG
++    // Silences the convolver and keeps the impulse response, allocating nothing
++    void clearState()
++    {
++        headConvolver_.clearState();
++        tailConvolver0_.clearState();
++        tailConvolver_.clearState();
++        for (auto *v : {&tailOutput0_, &tailPrecalculated0_, &tailOutput_, &tailPrecalculated_, &tailInput_,
++                        &backgroundProcessingInput_})
++            std::ranges::fill(*v, 0);
++        tailInputFill_ = 0;
++        precalculatedPos_ = 0;
++    }
++#endif
++
+   private:
+     using FloatVec = Convolver::RTFFT::UnorderedTimeVector;
+     std::size_t headBlockSize_{0};
+Submodule libs/sst/sst-effects contains modified content
+diff --git a/libs/sst/sst-effects/include/sst/effects/NimbusImpl.h b/libs/sst/sst-effects/include/sst/effects/NimbusImpl.h
+index fdfa28a..7e6c2e3 100644
+--- a/libs/sst/sst-effects/include/sst/effects/NimbusImpl.h
++++ b/libs/sst/sst-effects/include/sst/effects/NimbusImpl.h
+@@ -79,8 +79,30 @@ template <typename FXConfig> void Nimbus<FXConfig>::initialize()
+     mix.set_target(1.f);
+     mix.instantize();
+ 
+-    surgeSR_to_euroSR = std::make_unique<resamp_t>(this->sampleRate(), processor_sr);
+-    euroSR_to_surgeSR = std::make_unique<resamp_t>(processor_sr, this->sampleRate());
++#if SURGE_ODPLUG
++    // a suspend (the host's reset) runs on the audio thread: the resamplers and the granular processor (its
++    // buffer, grains, feedback and reverb) start over in place, allocating nothing
++    if (surgeSR_to_euroSR && euroSR_to_surgeSR)
++    {
++        new (surgeSR_to_euroSR.get()) resamp_t(this->sampleRate(), processor_sr);
++        new (euroSR_to_surgeSR.get()) resamp_t(processor_sr, this->sampleRate());
++
++        const int memLen = 118784; // as the constructor
++        const int ccmLen = 65536 - 128;
++        std::memset(block_mem, 0, memLen);
++        std::memset(block_ccm, 0, ccmLen);
++        processor->~GranularProcessor();
++        std::memset((void *)processor, 0, sizeof(clouds::GranularProcessor));
++        processor = new (processor) clouds::GranularProcessor();
++        processor->Init(block_mem, memLen, block_ccm, ccmLen);
++        numStubs = 0;
++    }
++    else
++#endif
++    {
++        surgeSR_to_euroSR = std::make_unique<resamp_t>(this->sampleRate(), processor_sr);
++        euroSR_to_surgeSR = std::make_unique<resamp_t>(processor_sr, this->sampleRate());
++    }
+ 
+     memset(resampled_output, 0, raw_out_sz * 2 * sizeof(float));
+ 
+diff --git a/libs/sst/sst-effects/include/sst/effects/Reverb2.h b/libs/sst/sst-effects/include/sst/effects/Reverb2.h
+index a09b5e3..f9b2dd1 100644
+--- a/libs/sst/sst-effects/include/sst/effects/Reverb2.h
++++ b/libs/sst/sst-effects/include/sst/effects/Reverb2.h
+@@ -63,13 +63,13 @@ template <typename FXConfig> struct Reverb2 : core::EffectTemplateBase<FXConfig>
+     static constexpr int NUM_BLOCKS = 4;
+     static constexpr int NUM_INPUT_ALLPASSES = 4;
+     static constexpr int NUM_ALLPASSES_PER_BLOCK = 2;
+-    static constexpr int MAX_ALLPASS_LEN = 16384 * 8;
+-    static constexpr int MAX_DELAY_LEN = 16384 * 8;
++    static constexpr int MAX_ALLPASS_LEN = 16384 * 2; // odplug: at most 121 ms, was 16384 * 8
++    static constexpr int MAX_DELAY_LEN = 16384 * 4; // odplug: at most 358 ms, was 16384 * 8
+     static constexpr int DELAY_LEN_MASK = MAX_DELAY_LEN - 1;
+     static constexpr int DELAY_SUBSAMPLE_BITS = 8;
+     static constexpr int DELAY_SUBSAMPLE_RANGE = (1 << DELAY_SUBSAMPLE_BITS);
+     static constexpr int PREDELAY_BUFFER_SIZE =
+-        48000 * 8 * 4; // max sample rate is 48000 * 8 probably
++        48000 * 8; // odplug: 8 s at 48 kHz, was 48000 * 8 * 4
+     static constexpr int PREDELAY_BUFFER_SIZE_LIMIT =
+         48000 * 8 * 3; // allow for one second of diffusion
+ 
+@@ -79,6 +79,9 @@ template <typename FXConfig> struct Reverb2 : core::EffectTemplateBase<FXConfig>
+         allpass();
+         float process(float x, float coeff);
+         void setLen(int len);
++#if SURGE_ODPLUG
++        void clear() { memset(_data, 0, MAX_ALLPASS_LEN * sizeof(float)); }
++#endif
+ 
+       private:
+         int _len;
+@@ -93,6 +96,9 @@ template <typename FXConfig> struct Reverb2 : core::EffectTemplateBase<FXConfig>
+         float process(float x, int tap1, float &tap_out1, int tap2, float &tap_out2,
+                       int modulation);
+         void setLen(int len);
++#if SURGE_ODPLUG
++        void clear() { memset(_data, 0, MAX_DELAY_LEN * sizeof(float)); }
++#endif
+ 
+       private:
+         int _len;
+@@ -104,6 +110,9 @@ template <typename FXConfig> struct Reverb2 : core::EffectTemplateBase<FXConfig>
+     {
+       public:
+         predelay() { memset(_data, 0, PREDELAY_BUFFER_SIZE * sizeof(float)); }
++#if SURGE_ODPLUG
++        void clear() { memset(_data, 0, PREDELAY_BUFFER_SIZE * sizeof(float)); }
++#endif
+         float process(float in, int tap)
+         {
+             k = (k + 1);
+@@ -128,6 +137,9 @@ template <typename FXConfig> struct Reverb2 : core::EffectTemplateBase<FXConfig>
+         onepole_filter();
+         float process_lowpass(float x, float c0);
+         float process_highpass(float x, float c0);
++#if SURGE_ODPLUG
++        void clear() { a0 = 0.f; }
++#endif
+ 
+       private:
+         float a0;
+@@ -139,7 +151,28 @@ template <typename FXConfig> struct Reverb2 : core::EffectTemplateBase<FXConfig>
+     void initialize() { setvars(true); }
+     void processBlock(float *__restrict L, float *__restrict R);
+ 
++#if SURGE_ODPLUG
++    // initialize keeps the delay lines: a suspend (the host's reset) clears what rings on
++    void suspendProcessing()
++    {
++        for (auto &a : _input_allpass)
++            a.clear();
++        for (auto &block : _allpass)
++            for (auto &a : block)
++                a.clear();
++        for (int b = 0; b < NUM_BLOCKS; b++)
++        {
++            _delay[b].clear();
++            _hf_damper[b].clear();
++            _lf_damper[b].clear();
++        }
++        _predelay.clear();
++        _state = 0.f;
++        initialize();
++    }
++#else
+     void suspendProcessing() { initialize(); }
++#endif
+     int getRingoutDecay() const { return ringout_time; }
+     size_t silentSamplesLength() const { return 10; }
+     void onSampleRateChanged() { initialize(); }
+Submodule libs/sst/sst-waveshapers contains modified content
+diff --git a/libs/sst/sst-waveshapers/include/sst/waveshapers/WaveshaperTables.h b/libs/sst/sst-waveshapers/include/sst/waveshapers/WaveshaperTables.h
+index ac705a7..db6c2e4 100644
+--- a/libs/sst/sst-waveshapers/include/sst/waveshapers/WaveshaperTables.h
++++ b/libs/sst/sst-waveshapers/include/sst/waveshapers/WaveshaperTables.h
+@@ -55,7 +55,7 @@ struct WaveshaperTables
+     }
+ };
+ 
+-const static WaveshaperTables globalWaveshaperTables;
++inline const WaveshaperTables globalWaveshaperTables;
+ 
+ static inline double lookup_waveshape(sst::waveshapers::WaveshaperType entry, double x)
+ {
+diff --git a/src/common/LuaSupport.h b/src/common/LuaSupport.h
+index cb5b134..2336790 100644
+--- a/src/common/LuaSupport.h
++++ b/src/common/LuaSupport.h
+@@ -45,6 +45,12 @@ extern "C"
+  * today. It is kept because it is three lines and it is what lets the PUC backend
+  * be pointed at a 5.1 series Lua without touching any comparison site.
+  */
++#if SURGE_ODPLUG
++// with an end to scripts that have none, and an error when they take all memory
++int surge_protected_call(lua_State *L, int args, int results, int handler);
++#undef lua_pcall
++#define lua_pcall surge_protected_call
++#endif
+ #ifndef LUA_OK
+ #define LUA_OK 0
+ #endif
+diff --git a/src/common/SurgeStorage.cpp b/src/common/SurgeStorage.cpp
+index e1c44b1..f3bad0f 100644
+--- a/src/common/SurgeStorage.cpp
++++ b/src/common/SurgeStorage.cpp
+@@ -430,7 +430,7 @@ SurgeStorage::SurgeStorage(const SurgeStorage::SurgeStorageConfig &config) : oth
+     extraThirdPartyWavetablesPath = config.extraThirdPartyWavetablesPath;
+     extraUserWavetablesPath = config.extraUsersWavetablesPath;
+ 
+-    if (config.createUserDirectory)
++    if (config.createUserDirectory && !SURGE_ODPLUG)
+     {
+         createUserDirectory();
+     }
+diff --git a/src/common/dsp/Wavetable.cpp b/src/common/dsp/Wavetable.cpp
+index 143c174..5c9e8ed 100644
+--- a/src/common/dsp/Wavetable.cpp
++++ b/src/common/dsp/Wavetable.cpp
+@@ -489,18 +489,35 @@ bool Wavetable::Reslice(int newSize, int newFrames, int newFlags)
+ 
+ void Wavetable::MipMapWT()
+ {
++    // odplug: four samples at a time. The same sums in the same order as before, so the same tables, bit by bit
+     int levels = 1;
+     while (((1 << levels) < size) & (levels < max_mipmap_levels))
+         levels++;
+-    int ns = this->n_tables;
+-
+-    const int filter_size = 63;
+-    const int filter_id_of = (filter_size - 1) >> 1;
++    const int ns = this->n_tables;
++
++    constexpr int filter_size = 63;
++    constexpr int before = (filter_size - 1) >> 1;
++    constexpr int most = max_wtable_size + filter_size + 16;
++    alignas(16) float phases[2][most / 2 + 8];
++    alignas(16) short line[most];
++    alignas(16) float sums[max_wtable_size / 2 + 8];
++    alignas(16) short shorts[max_wtable_size / 2 + 8];
++
++    SIMD_M128 taps[filter_size];
++    SIMD_M128I pairs[(filter_size + 1) / 2];
++    for (int a = 0; a < filter_size; a++)
++        taps[a] = SIMD_MM(set1_ps)(hrfilter[a]);
++    for (int a = 0; a < filter_size; a += 2)
++    {
++        const int second = a + 1 < filter_size ? HRFilterI16[a + 1] : 0;
++        pairs[a / 2] = SIMD_MM(set1_epi32)(int((unsigned(second) << 16) | (unsigned(HRFilterI16[a]) & 0xffffu)));
++    }
++    const auto low = SIMD_MM(set1_epi32)(0xffff);
+ 
+     for (int l = 1; l < levels; l++)
+     {
+-        int psize = size >> (l - 1);
+-        int lsize = size >> l;
++        const int psize = size >> (l - 1);
++        const int lsize = size >> l;
+ 
+         for (int s = 0; s < ns; s++)
+         {
+@@ -508,73 +525,55 @@ void Wavetable::MipMapWT()
+             this->TableI16WeakPointers[l][s] =
+                 TableI16Data + GetWTIndex(s, size, n_tables, l, FIRipolI16_N);
+ 
+-            if (this->flags & wtf_is_sample)
++            // the level above with what lies around it: itself again, or for a sample the next table
++            const int length = 2 * (lsize - 1) + filter_size;
++            for (int at = 0; at < length; at++)
+             {
+-                for (int i = 0; i < lsize; i++)
+-                {
+-                    this->TableF32WeakPointers[l][s][i] = 0;
+-                    int64_t ival = 0;
+-
+-                    for (int a = 0; a < filter_size; a++)
+-                    {
+-                        int srcindex = (i << 1) + a - filter_id_of;
+-                        int srctable = max(0, s + (srcindex / psize));
+-                        srcindex = srcindex & (psize - 1);
+-                        if (srctable < ns)
+-                        {
+-                            this->TableF32WeakPointers[l][s][i] +=
+-                                hrfilter[a] * this->TableF32WeakPointers[l - 1][srctable][srcindex];
+-                            ival += static_cast<int64_t>(HRFilterI16[a]) *
+-                                    this->TableI16WeakPointers[l - 1][srctable]
+-                                                              [srcindex + FIRoffsetI16];
+-                        }
+-                    }
+-
+-                    // These used to be left at zero, which was harmless while only the
+-                    // wavetable oscillator played samples: it reads the float tables. The
+-                    // window oscillator reads the int16 ones, and picks a mipmap level from
+-                    // the read rate, so without these a sample went silent above whatever
+-                    // pitch first selected a level other than zero.
+-                    this->TableI16WeakPointers[l][s][i + FIRoffsetI16] =
+-                        static_cast<short>(std::clamp<int64_t>(ival >> 16, -32768, 32767));
+-                }
++                int index = at - before;
++                const int table = (this->flags & wtf_is_sample) ? max(0, s + (index / psize)) : s;
++                index &= psize - 1;
++                const bool there = table < ns;
++                phases[at & 1][at >> 1] = there ? this->TableF32WeakPointers[l - 1][table][index] : 0.f;
++                line[at] = there ? this->TableI16WeakPointers[l - 1][table][index + FIRoffsetI16] : short(0);
+             }
+-            else
++            for (int at = length; at < length + 16; at++)
+             {
+-                for (int i = 0; i < lsize; i++)
++                phases[at & 1][at >> 1] = 0.f;
++                line[at] = 0;
++            }
++
++            for (int i = 0; i < lsize; i += 4)
++            {
++                auto sum = SIMD_MM(setzero_ps)();
++                for (int a = 0; a < filter_size; a++)
++                    sum = SIMD_MM(add_ps)(
++                        sum, SIMD_MM(mul_ps)(taps[a], SIMD_MM(loadu_ps)(&phases[a & 1][i + (a >> 1)])));
++                SIMD_MM(store_ps)(&sums[i], sum);
++
++                // in halves, neither of which can leave 32 bits
++                SIMD_M128I half[2];
++                for (int h = 0; h < 2; h++)
+                 {
+-                    this->TableF32WeakPointers[l][s][i] = 0;
+-                    for (int a = 0; a < filter_size; a++)
+-                    {
+-                        this->TableF32WeakPointers[l][s][i] +=
+-                            hrfilter[a] * this->TableF32WeakPointers[l - 1][s][(
+-                                              ((i << 1) + a - filter_id_of) & (psize - 1))];
+-                    }
+-                    int64_t ival = 0;
+-                    for (int a = 0; a < filter_size; a++)
+-                    {
+-                        ival += static_cast<int64_t>(HRFilterI16[a]) *
+-                                this->TableI16WeakPointers[l - 1][s]
+-                                                          [(((i << 1) + a - 31) & (psize - 1)) +
+-                                                           FIRoffsetI16];
+-                    }
+-                    this->TableI16WeakPointers[l][s][i + FIRoffsetI16] =
+-                        static_cast<short>(std::clamp<int64_t>(ival >> 16, -32768, 32767));
++                    half[h] = SIMD_MM(setzero_si128)();
++                    for (int a = h * 16; a < h * 16 + 16; a++)
++                        half[h] = SIMD_MM(add_epi32)(
++                            half[h], SIMD_MM(madd_epi16)(
++                                         pairs[a], SIMD_MM(loadu_si128)((const SIMD_M128I *)&line[2 * (i + a)])));
+                 }
++                const auto carry = SIMD_MM(srli_epi32)(
++                    SIMD_MM(add_epi32)(SIMD_MM(and_si128)(half[0], low), SIMD_MM(and_si128)(half[1], low)), 16);
++                const auto whole = SIMD_MM(add_epi32)(
++                    SIMD_MM(add_epi32)(SIMD_MM(srai_epi32)(half[0], 16), SIMD_MM(srai_epi32)(half[1], 16)), carry);
++                SIMD_MM(storel_epi64)((SIMD_M128I *)&shorts[i], SIMD_MM(packs_epi32)(whole, whole));
+             }
+-            // float2i16_block(this->TableF32WeakPointers[l][s],this->TableI16WeakPointers[l][s],lsize);
++            memcpy(this->TableF32WeakPointers[l][s], sums, lsize * sizeof(float));
++            memcpy(&this->TableI16WeakPointers[l][s][FIRoffsetI16], shorts, lsize * sizeof(short));
++
+             auto toCopy = std::min(FIRoffsetI16, lsize);
+             memcpy(&this->TableI16WeakPointers[l][s][lsize + FIRoffsetI16],
+                    &this->TableI16WeakPointers[l][s][FIRoffsetI16], toCopy * sizeof(short));
+             memcpy(&this->TableI16WeakPointers[l][s][0], &this->TableI16WeakPointers[l][s][lsize],
+                    toCopy * sizeof(short));
+         }
+-        // fwrite(this->TableI16WeakPointers[l][0],lsize*sizeof(short),1,F);
+     }
+-    // fclose(F);
+-
+-    // TODO I16 mipmaps end up out of phase
+-    // The click/knot/bug probably results from the fact that there is no padding in the beginning,
+-    // so it becomes out of phase at mipmap switch - makes sense because as they were off by a whole
+-    // sample at the mipmap switch, which cannot be explained by the half rate filter
+ }
+diff --git a/src/common/dsp/effects/ConvolutionEffect.cpp b/src/common/dsp/effects/ConvolutionEffect.cpp
+index 492349f..03f7772 100644
+--- a/src/common/dsp/effects/ConvolutionEffect.cpp
++++ b/src/common/dsp/effects/ConvolutionEffect.cpp
+@@ -152,6 +152,21 @@ void ConvolutionEffect::init()
+     delay_latched_ = false;
+ }
+ 
++#if SURGE_ODPLUG
++void ConvolutionEffect::suspend()
++{
++    convolverL_.clearState();
++    convolverR_.clearState();
++    delayL_.clear();
++    delayR_.clear();
++    delayedL_.fill(0.f);
++    delayedR_.fill(0.f);
++    lc_.suspend();
++    hc_.suspend();
++    tilt_.init(); // clears the filter state only
++}
++#endif
++
+ void ConvolutionEffect::init_ctrltypes()
+ {
+     static struct ConvolutionDeactivator : public ParameterDynamicDeactivationFunction
+diff --git a/src/common/dsp/effects/ConvolutionEffect.h b/src/common/dsp/effects/ConvolutionEffect.h
+index b92037b..6c5589f 100755
+--- a/src/common/dsp/effects/ConvolutionEffect.h
++++ b/src/common/dsp/effects/ConvolutionEffect.h
+@@ -56,6 +56,8 @@ class ConvolutionEffect : public Effect
+     int group_label_ypos(int id) override;
+ 
+     void init() override;
++    // upstream has no suspend: the convolution tail sounded on after stopSound (the transport stop)
++    void suspend() override;
+     void userDataChanged() override;
+     void init_ctrltypes() override;
+     void init_default_values() override;
+diff --git a/src/common/dsp/effects/ResonatorEffect.cpp b/src/common/dsp/effects/ResonatorEffect.cpp
+index a2fc90d..3b3e6b5 100644
+--- a/src/common/dsp/effects/ResonatorEffect.cpp
++++ b/src/common/dsp/effects/ResonatorEffect.cpp
+@@ -51,6 +51,10 @@ void ResonatorEffect::init()
+     sampleRateReset();
+     setvars(true);
+     bi = 0;
++#if SURGE_ODPLUG
++    // the filter states ring on otherwise: suspend (the host's reset) calls init
++    memset(Reg, 0, sizeof(Reg));
++#endif
+ }
+ 
+ void ResonatorEffect::setvars(bool init)
+diff --git a/src/common/dsp/effects/SurgeSSTFXAdapter.h b/src/common/dsp/effects/SurgeSSTFXAdapter.h
+index a7d7389..c20ba13 100644
+--- a/src/common/dsp/effects/SurgeSSTFXAdapter.h
++++ b/src/common/dsp/effects/SurgeSSTFXAdapter.h
+@@ -23,6 +23,9 @@
+ #ifndef SURGE_SRC_COMMON_DSP_EFFECTS_SURGESSTFXADAPTER_H
+ #define SURGE_SRC_COMMON_DSP_EFFECTS_SURGESSTFXADAPTER_H
+ 
++#if SURGE_ODPLUG
++#include "heap.h"
++#endif
+ #include "Parameter.h"
+ #include "SurgeStorage.h"
+ #include "Effect.h"
+@@ -199,6 +202,10 @@ template <typename T> struct SurgeSSTFXBase : T
+     const sst::basic_blocks::params::ParamMetaData *metadataFor(int i) const
+     {
+         static const std::vector<sst::basic_blocks::params::ParamMetaData> table = [this]() {
++#if SURGE_ODPLUG
++            // made once for all instances, so not in the memory of the one that comes here first
++            odplug::ArenaScope shared(nullptr);
++#endif
+             std::vector<sst::basic_blocks::params::ParamMetaData> res;
+ 
+             res.reserve(T::numParams);
+diff --git a/src/common/dsp/effects/chowdsp/spring_reverb/ReflectionNetwork.h b/src/common/dsp/effects/chowdsp/spring_reverb/ReflectionNetwork.h
+index d2671ce..ab5919b 100644
+--- a/src/common/dsp/effects/chowdsp/spring_reverb/ReflectionNetwork.h
++++ b/src/common/dsp/effects/chowdsp/spring_reverb/ReflectionNetwork.h
+@@ -96,8 +96,8 @@ class ReflectionNetwork
+     float fs = 48000.0f;
+ 
+     using ReflectionDelay = DelayLine<float, chowdsp::DelayLineInterpolationTypes::Lagrange3rd>;
+-    std::array<ReflectionDelay, 4> delays{ReflectionDelay{1 << 18}, ReflectionDelay{1 << 18},
+-                                          ReflectionDelay{1 << 18}, ReflectionDelay{1 << 18}};
++    std::array<ReflectionDelay, 4> delays{ReflectionDelay{1 << 16}, ReflectionDelay{1 << 16},
++                                          ReflectionDelay{1 << 16}, ReflectionDelay{1 << 16}};
+ 
+     SIMD_M128 feedback;
+ 
+diff --git a/src/common/dsp/effects/chowdsp/spring_reverb/SchroederAllpass.h b/src/common/dsp/effects/chowdsp/spring_reverb/SchroederAllpass.h
+index bed2604..fe6afd0 100644
+--- a/src/common/dsp/effects/chowdsp/spring_reverb/SchroederAllpass.h
++++ b/src/common/dsp/effects/chowdsp/spring_reverb/SchroederAllpass.h
+@@ -65,7 +65,7 @@ template <typename T = float, int order = 1> class SchroederAllpass
+     }
+ 
+   private:
+-    DelayLine<T, DelayLineInterpolationTypes::Thiran> delay{1 << 18};
++    DelayLine<T, DelayLineInterpolationTypes::Thiran> delay{1 << 10}; // odplug: at most 3.35 ms, was 1 << 18
+     SchroederAllpass<T, order - 1> nestedAllpass;
+     T g;
+ };
+@@ -94,7 +94,7 @@ template <typename T> class SchroederAllpass<T, 1>
+     }
+ 
+   private:
+-    DelayLine<T, DelayLineInterpolationTypes::Thiran> delay{1 << 18};
++    DelayLine<T, DelayLineInterpolationTypes::Thiran> delay{1 << 10}; // odplug: at most 3.35 ms, was 1 << 18
+     T g;
+ };
+ } // namespace chowdsp
+diff --git a/src/common/dsp/effects/chowdsp/spring_reverb/SpringReverbProc.h b/src/common/dsp/effects/chowdsp/spring_reverb/SpringReverbProc.h
+index 60ab725..e469eb2 100644
+--- a/src/common/dsp/effects/chowdsp/spring_reverb/SpringReverbProc.h
++++ b/src/common/dsp/effects/chowdsp/spring_reverb/SpringReverbProc.h
+@@ -57,7 +57,7 @@ class SpringReverbProc
+     void processBlock(float *left, float *right, const int numSamples);
+ 
+   private:
+-    DelayLine<float, DelayLineInterpolationTypes::Lagrange3rd> delay{1 << 18};
++    DelayLine<float, DelayLineInterpolationTypes::Lagrange3rd> delay{1 << 15}; // odplug: at most 1000 samples + 0.106 s, was 1 << 18
+     float feedbackGain;
+ 
+     StateVariableFilter<float> dcBlocker;

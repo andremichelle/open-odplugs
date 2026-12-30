@@ -1,0 +1,15 @@
+{
+  "name": "opendaw-surge-xt",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "engine": "node engine/build.mjs",
+    "build": "opendaw-plugin build",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@opendaw/plugin-kit": "^0.0.12",
+    "typescript": "^5.9.2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+    "id": "opendaw.surge-xt",
+    "key": "SurgeXT",
+    "version": "1.0.0",
+    "kind": "instrument",
+    "name": "Surge XT",
+    "icon": "Piano",
+    "brief": "Hybrid Synthesizer",
+    "description": "The free hybrid synthesizer of the Surge Synth Team: two scenes with three oscillators of twelve types each, a waveshaper, two filters, twelve LFOs per scene, modulation of everything by everything, and sixteen effects. The engine is the original's.",
+    "manual": "https://surge-synthesizer.github.io/manual-xt/",
+    "tags": ["synth", "polyphonic", "wavetable", "fm", "subtractive"],
+    "boxType": "opendaw.surge-xt:SurgeXTDeviceBox",
+    "module": "opendaw_surge_xt.wasm",
+    "editor": "editor.js",
+    "workers": ["surge_tables.wasm"],
+    "editorWorkers": ["surge_worker.wasm"],
+    "presets": "presets.json",
+    "license": "GPL-3.0-or-later"
+}
