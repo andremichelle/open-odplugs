@@ -475,6 +475,8 @@ export const DevicePanel = ({
         if (isDefined(probe)) {
             if (message.type === "ready") {frame.contentWindow?.postMessage("probe", "*")}
             if (message.type === "window") {probe(message)}
+            // its button can be the one in the device's header, which the studio draws
+            if (message.type === "header") {send({type: "header-click"})}
             return
         }
         switch (message.type) {

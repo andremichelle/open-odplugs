@@ -38,8 +38,11 @@ type Created = {
 // MIDI effect between a note track and a sine (or a MIDI output). Notes go to the unit, effect input comes from
 // the track (a looped sample) or the unit's monitored capture.
 export class PluginSession implements Terminable {
-    static async create(env: Env, archive: ArrayBuffer): Promise<PluginSession> {
-        const plugin = await PluginPackages.install(archive)
+    // from an .odplug, or by its id one of openDAW's own devices, which the SDK serves
+    static async create(env: Env, source: ArrayBuffer | string): Promise<PluginSession> {
+        const plugin = typeof source === "string"
+            ? PluginPackages.byId(source).unwrap(`openDAW has no device '${source}'`)
+            : await PluginPackages.install(source)
         const {manifest} = plugin
         await PluginLoader.load(manifest.id) // its presets are in memory then
         const {audioContext, audioWorklets, sampleManager, soundfontManager} = env
