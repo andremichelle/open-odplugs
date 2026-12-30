@@ -5,7 +5,7 @@ import {IconLibrary} from "@vendor/icon-library.js"
 import {FrameProtocol, FrameTasks} from "@vendor/FrameProtocol"
 import WasmWorkerUrl from "@opendaw/lib-wasm-worker/worker.js?worker&url"
 import {
-    Arrays, ControlSource, isDefined, Lifecycle, Notifier, Option, Optional, panic, Procedure, Terminable, Terminator, tryCatch, UUID
+    Arrays, ControlSource, Exec, Func, isDefined, Lifecycle, Notifier, Option, Optional, panic, Procedure, Terminable, Terminator, tryCatch, UUID
 } from "@opendaw/lib-std"
 import {createElement} from "@opendaw/lib-jsx"
 import {AnimationFrame, Dragging, Events, Html, Shortcut} from "@opendaw/lib-dom"
@@ -26,14 +26,22 @@ const CSP = "default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'un
 type Message<T extends FrameProtocol.FrameMessage["type"]> = Extract<FrameProtocol.FrameMessage, { type: T }>
 
 // `window` shows a view the plugin opened with `ui.window` in place of the device panel's editor
-type Construct = { lifecycle: Lifecycle, session: PluginSession, log: Procedure<string>, window?: Message<"window"> }
+type Construct = {
+    lifecycle: Lifecycle, session: PluginSession, log: Procedure<string>, window?: Message<"window">
+    title?: string // above the panel
+    windowHost?: HTMLElement // always shows the plugin's window, in the page's flow, with the presets in its title; without it the window opens over the page
+    onWindow?: Exec // with `windowHost`: its window is there, or the plugin has none
+    probe?: Procedure<Message<"window">> // a hidden copy that only finds out which window the plugin has
+    fontUrl?: Func<number, string> // where the page serves Rubik, by weight
+    onRefused?: Procedure<string> // told once per kind of message that only openDAW itself answers
+}
 
 // what the plugins copied, by type, and the frames that watch it
 const clipboard = {entries: new Map<string, string>(), changed: new Notifier<string>()}
 
 const inline = (source: string, tag: string): string => source.replace(new RegExp(`</(${tag})`, "gi"), "<\\/$1")
 
-const buildSrcdoc = (): string => {
+const buildSrcdoc = (probe: boolean): string => {
     const library: Element = <IconLibrary/>
     const {style} = document.documentElement
     const variables = Array.from(style).filter(name => name.startsWith("--"))
@@ -41,22 +49,57 @@ const buildSrcdoc = (): string => {
     return `<!doctype html>
 <html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${CSP}">
 <style>${inline(`${frameCss}\n:root { ${variables} }`, "style")}</style></head>
-<body><svg width="0" height="0" style="position: absolute">${library.outerHTML}</svg><script>${inline(runtime, "script")}</script></body></html>`
+<body><svg width="0" height="0" style="position: absolute">${library.outerHTML}</svg><script>${inline(runtime, "script")}</script>${probe ? `<script>${ProbeScript}</script>` : ""}</body></html>`
 }
 
-const loadFonts = (): Promise<ReadonlyArray<FrameProtocol.Font>> => Promise.all([300, 400].map(weight =>
-    fetch(`/fonts/rubik-${weight}.woff2`).then(response => response.arrayBuffer()).then(bytes => ({weight, bytes}))))
+// An editor names its window only when its own button is pressed. In a hidden copy of the editor, whose messages change
+// nothing, this presses one element after the other until it does; what reads like the button comes first.
+const ProbeScript = `
+Element.prototype.setPointerCapture = () => {}
+HTMLElement.prototype.focus = SVGElement.prototype.focus = HTMLInputElement.prototype.select = () => {}
+console.warn = console.error = () => {}
+addEventListener("error", event => event.preventDefault())
+addEventListener("unhandledrejection", event => event.preventDefault())
+addEventListener("click", event => event.preventDefault())
+addEventListener("message", ({data}) => {
+    if (data !== "probe") {return}
+    const words = /\\b(edit|editor|open|window)\\b/i
+    const named = element => words.test([element.textContent, element.title, element.getAttribute("aria-label")].join(" ")) ? 0 : 1
+    const leaves = Array.from(document.querySelectorAll(".frame-root *")).filter(element => element.childElementCount === 0)
+        .sort((a, b) => named(a) - named(b))
+    const next = () => {
+        const element = leaves.shift()
+        if (element === undefined) {return parent.postMessage("probed", "*")}
+        const {left, top, width, height} = element.getBoundingClientRect()
+        const init = {bubbles: true, cancelable: true, composed: true, button: 0, pointerId: 1, isPrimary: true,
+            clientX: left + width / 2, clientY: top + height / 2}
+        element.dispatchEvent(new PointerEvent("pointerdown", {...init, buttons: 1}))
+        element.dispatchEvent(new PointerEvent("pointerup", init))
+        element.dispatchEvent(new MouseEvent("click", init))
+        setTimeout(next)
+    }
+    next()
+})`
+
+const ProbeTimeout = 4000
+
+const FontUrl = (weight: number): string => `/fonts/rubik-${weight}.woff2`
+
+const loadFonts = (url: Func<number, string>): Promise<ReadonlyArray<FrameProtocol.Font>> => Promise.all([300, 400].map(weight =>
+    fetch(url(weight)).then(response => response.arrayBuffer()).then(bytes => ({weight, bytes}))))
 
 // The plugin's editor as openDAW's device panel shows it: in the studio's sandboxed frame, which edits the device
 // through messages. Samples come from files. What needs the studio around it (its browsers, the user's presets, dialogs) is refused
 // and noted in the page's messages.
-export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) => {
+export const DevicePanel = ({
+    lifecycle, session, log, window: view, title = "Device panel", windowHost, onWindow, probe, fontUrl = FontUrl, onRefused
+}: Construct) => {
     const {project, device, adapter, plugin, engine, audioUnitBox} = session
     const {manifest} = plugin
     const {graph} = device
     const {editing, timelineBox, liveStreamReceiver} = project
     const viewport: HTMLElement = <div className="viewport"/>
-    const titlebar: HTMLElement = <div className="titlebar"><span>{view?.title ?? "Device panel"}</span></div>
+    const titlebar: HTMLElement = <div className="titlebar"><span>{view?.title ?? title}</span></div>
     const element: HTMLElement = (
         <div className={className}>
             {titlebar}
@@ -69,6 +112,7 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
     presetControls.ifSome(controls => titlebar.append(controls.element))
     if (!isDefined(manifest.editor)) {
         viewport.append(<p>This plugin has no editor of its own. In openDAW it gets a knob per parameter.</p>)
+        onWindow?.()
         return element
     }
     const editorUrl = plugin.url(manifest.editor)
@@ -80,6 +124,8 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
         frame.style.width = `${view.width}px`
         frame.style.height = `${view.height}px`
     }
+    // as wide as a panel can be, so everything in it has a size
+    if (isDefined(probe)) {frame.style.width = "1200px"}
     const terminator = lifecycle.own(new Terminator())
     const streams = new Map<number, Terminable>()
     const workers = new Map<number, Promise<WasmWorker>>()
@@ -112,8 +158,10 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
     const channel = new MessageChannel()
     const send = (message: FrameProtocol.HostMessage): void => channel.port1.postMessage(message)
     const at = (x: number, y: number) => {
-        const {left, top} = frame.getBoundingClientRect()
-        return {x: left + x, y: top + y}
+        // a page may show the frame smaller than it is
+        const {left, top, width} = frame.getBoundingClientRect()
+        const scale = frame.offsetWidth > 0 ? width / frame.offsetWidth : 1
+        return {x: left + x * scale, y: top + y * scale}
     }
     // the project's values of the fields an edit touched, the frame takes them over where the project clamped them
     const echo = (): void => {
@@ -205,15 +253,27 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
         }))
     }
     const openWindow = (message: Message<"window">): void => {
+        if (shown.name === message.name) {return}
         state.window.ifSome(open => open.terminate())
         const owner = new Terminator()
-        const content: HTMLElement = <DevicePanel lifecycle={owner} session={session} log={log} window={message}/>
+        const content: HTMLElement = (
+            <DevicePanel lifecycle={owner} session={session} log={log} window={message} fontUrl={fontUrl} onRefused={onRefused}/>
+        )
         const close = (): void => {
             owner.terminate()
             content.remove()
             state.window = Option.None
+            shown.name = ""
         }
         const bar = content.querySelector<HTMLElement>(".titlebar") ?? panic("No title bar")
+        state.window = Option.wrap({terminate: close})
+        if (isDefined(windowHost)) {
+            shown.name = message.name
+            // the page shows the window alone, the presets stay in reach
+            presetControls.ifSome(controls => bar.append(controls.element))
+            windowHost.append(content)
+            return
+        }
         bar.append(<button type="button" className="close" onclick={close}>Close</button>)
         owner.own(Dragging.attach(bar, event => {
             if (event.target instanceof HTMLButtonElement) {return Option.None}
@@ -229,7 +289,32 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
         document.body.append(content)
         content.style.left = `${Math.max(0, (innerWidth - message.width) / 2)}px`
         content.style.top = `${Math.max(0, (innerHeight - message.height - bar.offsetHeight) / 2)}px`
-        state.window = Option.wrap({terminate: close})
+    }
+    // the window `windowHost` shows, its button in the editor does not open it anew
+    const shown = {name: ""}
+    const findWindow = (): void => {
+        const owner = terminator.own(new Terminator())
+        const done = (): void => {
+            if (!isDefined(copy.parentNode)) {return}
+            clearTimeout(timeout)
+            owner.terminate()
+            copy.remove()
+            onWindow?.()
+        }
+        const copy: HTMLElement = (
+            <div style={{position: "absolute", width: "0", height: "0", overflow: "hidden", visibility: "hidden"}}>
+                <DevicePanel lifecycle={owner} session={session} log={() => {}} fontUrl={fontUrl} probe={message => {
+                    if (!isDefined(copy.parentNode)) {return}
+                    openWindow(message)
+                    done()
+                }}/>
+            </div>
+        )
+        owner.own(Events.subscribe(window, "message", (event: MessageEvent) => {
+            if (event.data === "probed" && event.source === copy.querySelector("iframe")?.contentWindow) {done()}
+        }))
+        const timeout = setTimeout(done, ProbeTimeout)
+        element.append(copy)
     }
     // a parameter shows its value and a hint at the same time
     const tooltips = new Map<string, Terminable>()
@@ -242,6 +327,7 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
         if (!refused.has(message.type)) {
             refused.add(message.type)
             log(`The editor asked for "${message.type}", which only openDAW itself offers`)
+            onRefused?.(message.type)
         }
         switch (message.type) {
             case "select": return send({type: "select-result", id: message.id, index: undefined})
@@ -371,13 +457,21 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
                 return input.click()
             }
             case "remove": return audioPointer(key).ifSome(pointer => session.removeSample(pointer))
-            case "record": return log("Only openDAW records samples")
+            case "record":
+                onRefused?.("record-sample")
+                return log("Only openDAW records samples")
         }
     }
     const receive = (message: FrameProtocol.FrameMessage): void => {
+        if (isDefined(probe)) {
+            if (message.type === "ready") {frame.contentWindow?.postMessage("probe", "*")}
+            if (message.type === "window") {probe(message)}
+            return
+        }
         switch (message.type) {
             case "ready":
                 frame.dataset.ready = "true"
+                if (isDefined(windowHost)) {findWindow()}
                 return log("Editor ready")
             case "size":
                 if (isDefined(view)) {return}
@@ -602,12 +696,15 @@ export const DevicePanel = ({lifecycle, session, log, window: view}: Construct) 
     })
     const alive = {value: true}
     terminator.own({terminate: () => alive.value = false})
-    Promise.all([fetch(editorUrl).then(response => response.text()), loadFonts()]).then(([editor, fonts]) => {
+    Promise.all([fetch(editorUrl).then(response => response.text()), loadFonts(fontUrl)]).then(([editor, fonts]) => {
         if (!alive.value) {return}
         // a second load is a page the editor navigated to, it gets no connection
         terminator.own(Events.subscribe(frame, "load", () => connect(editor, fonts), {once: true}))
-        frame.srcdoc = buildSrcdoc()
+        frame.srcdoc = buildSrcdoc(isDefined(probe))
         viewport.append(frame)
-    }, reason => log(`The editor could not load: ${String(reason)}`))
+    }, reason => {
+        log(`The editor could not load: ${String(reason)}`)
+        onWindow?.()
+    })
     return element
 }
