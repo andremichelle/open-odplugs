@@ -207,7 +207,7 @@ const listen = (device, key = 69, blocks = 100) => {
 }
 
 test("a removed device takes nothing with it", () => {
-    const create = load(), names = ["Init Saw", "Korg Triton", "13 Duophony"].filter(name => presets.has(name))
+    const create = load(), names = ["Korg Triton", "House Organ", "Dreamy Flute"]
     for (const values of [...names.map(name => presets.get(name)), {"fx1.type": 14, "a.osc1.type": 7}, {"fx1.type": 15, "a.waveshaper": 9}]) {
         const alone = load()(values), first = create(values), second = create(values)
         first.on(1, 60)

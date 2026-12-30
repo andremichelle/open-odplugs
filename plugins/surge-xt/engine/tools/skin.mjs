@@ -27,11 +27,16 @@ for (const [name, file] of [["defH", "hslider_def"], ["modH", "hslider_mod"], ["
     images[name] = {width: vertical ? 48 : 56, height: vertical ? 56 : 48, image: read(file), hover: read(`${file}_hover`), sync: read(`${file}_ts`), syncHover: read(`${file}_ts`)}
 }
 const Handles = {"def-hslider": "defH", "mod-hslider": "modH", "mod-vslider": "modV"}
-// the words over the patch browser, its buttons and the history: openDAW has all of that
-const Words = [["197.98", "50.05"], ["284.06", "48.16"], ["474.4", "44.52"], ["323.76", "6.39"]]
-const before = images[102].image.length
-images[102].image = images[102].image.replace(/<path[^>]*? d="M([\d.]+) ([\d.]+)[^>]*>/g, (path, x, y) => Words.some(word => word[0] === x && word[1] === y) ? "" : path)
-if (images[102].image.length > before - 30000) {throw new Error("the words of the patch browser are elsewhere")}
+// the words over the patch browser, its buttons and the history, and its frame: openDAW has all of that
+const Words = [["197.98", "50.05"], ["284.06", "48.16"], ["474.4", "44.52"], ["323.76", "6.39"], ["157.5", "14.5"], ["159.5", "13"]]
+const found = new Set()
+images[102].image = images[102].image.replace(/<path[^>]*? d="M([\d.]+) ([\d.]+)[^>]*>/g, (path, x, y) => {
+    const at = Words.findIndex(word => Number(word[0]) === Number(x) && Number(word[1]) === Number(y))
+    if (at < 0) {return path}
+    found.add(at)
+    return ""
+})
+if (found.size !== Words.length) {throw new Error("the words of the patch browser are elsewhere")}
 const controls = new Map(JSON.parse(readFileSync(layoutFile, "utf8")).map(it => [it.id, it]))
 const skin = readFileSync(`${dark}/skin.xml`, "utf8").replace(/<!--[\s\S]*?-->/g, "")
 const tags = name => [...skin.matchAll(new RegExp(`<${name} ([^>]*?)/?>`, "g"))].map(([, attributes]) => Object.fromEntries([...attributes.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, key, value]) => [key, value])))

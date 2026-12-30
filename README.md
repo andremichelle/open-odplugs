@@ -97,7 +97,7 @@ More in [Sharing](skills/opendaw-odplug/manual/22-sharing.md).
 | [Six Sines](plugins/six-sines) | A synthesizer with audio rate modulation, ported from Six Sines of Paul Walker. Six operators in a matrix, an envelope, an LFO and routes for each of its nodes, up to 64 voices, the 216 factory patches and the original's window | GPL-3.0-or-later |
 | [Odin 2](plugins/odin2) | A hybrid synthesizer with 24 voices, ported from Odin 2 of TheWaveWarden. Three oscillators of eleven kinds, three filters, a modulation matrix, an arpeggiator with a step sequencer, five effects in any order, and the original's front as its window | GPL-3.0-or-later |
 | [Oxo Synth2](plugins/oxo-synth2) | A recreation of Synth1, ported from Oxo Synth2 of Francois Chabloz. Two oscillators with FM, sync and ring modulation, five filters, two LFOs, unison, an arpeggiator, ten effects, an equalizer, a delay and a chorus, with 186 presets | MIT |
-| [Surge XT](plugins/surge-xt) | The hybrid synthesizer of the Surge Synth Team with its own engine and dark skin. Two scenes, twelve oscillator types, MSEG and formula modulators, sixteen effects, with 641 presets | GPL-3.0-or-later |
+| [Surge XT](plugins/surge-xt) | The hybrid synthesizer of the Surge Synth Team with its own engine and dark skin. Two scenes, twelve oscillator types, MSEG and formula modulators, sixteen effects, with 611 presets | GPL-3.0-or-later |
 
 ## License
 

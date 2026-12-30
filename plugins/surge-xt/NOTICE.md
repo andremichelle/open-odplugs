@@ -15,7 +15,8 @@ endorsed by it.
 
 - The whole engine: two scenes, twelve oscillator types, the filters and waveshapers, the LFOs with step sequencer, MSEG and formula, the modulation of
   everything by everything, the effects with those of Airwindows, Scala tunings.
-- The 641 factory patches with the group, author, licence and comment each has, in `presets.json`, and the wavetables they and the factory menu use.
+- 611 factory patches with the group, author, licence and comment each has, in `presets.json`, and the wavetables of the factory.
+  The 30 of the folders "Templates" and "Tutorials" are left out.
 - The 295 factory presets of the effects and the 128 of the modulators, in the menus where the original has them (`editor/library.json`).
 - The skin "Surge Dark" of the Surge Synth Team: its pictures, colours, places and texts, read out of the original by `engine/tools/skin.mjs`.
 - The curves, texts, menus and values of the window are not imitations. A second copy of the engine in a worker of the editor makes them.
