@@ -125,7 +125,8 @@ context.ui.presetSteps()
 3. The presets the user saved for the device come first, as in the menu, then the plugin's own. openDAW up to December 2026
    steps through the plugin's own only.
    Users share theirs on the openDAW Community once the plugin is published there. Those of others come with the user's.
-4. Without any preset they are not shown, and a call in a window or a dialog does nothing.
+4. Without any preset they are not shown. A window needs no call: openDAW puts the preset menu, the name of the current preset and
+   the arrows into its title bar. A call in a window or a dialog does nothing.
 5. Presets have their place in the header. Leave the preset or patch bar of an original out, in the panel and in the window.
 6. It needs `@opendaw/studio-adapters` 0.7.9 or newer, and a studio that knows it.
 

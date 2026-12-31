@@ -114,7 +114,7 @@ export const DevicePanel = ({
             {viewport}
         </div>
     )
-    // in openDAW they are in the device's header, a window has none
+    // in openDAW they are in the device's header, a window gets its own below
     const presetControls = isDefined(view) || session.presets.file.isEmpty()
         ? Option.None : Option.wrap(PresetControls({lifecycle, presets: session.presets}))
     presetControls.ifSome(controls => titlebar.append(controls.element))
@@ -283,9 +283,14 @@ export const DevicePanel = ({
             windowHost.append(content)
             return
         }
+        if (session.presets.file.nonEmpty()) {
+            const presets = PresetControls({lifecycle: owner, presets: session.presets})
+            presets.showSteps()
+            bar.append(presets.element)
+        }
         bar.append(<button type="button" className="close" onclick={close}>Close</button>)
         owner.own(Dragging.attach(bar, event => {
-            if (event.target instanceof HTMLButtonElement) {return Option.None}
+            if (event.target instanceof Element && isDefined(event.target.closest("button"))) {return Option.None}
             const {left, top} = content.getBoundingClientRect()
             return Option.wrap({
                 update: ({clientX, clientY}: Dragging.Event) => {
