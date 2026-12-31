@@ -46,6 +46,7 @@ built, loaded and drawn like the devices that ship with openDAW.
 | Upgrading old projects | new fields need nothing, an optional migration does the rest | the plugin reads its old data | the plugin reads its old data |
 | Modulation by the host | done by openDAW, the DSP gets the result | part of CLAP, the plugin applies it | part of CLAP, not of VST3 |
 | Key, chords and grooves of an openDAW project | yes | no | no |
+| Live Collaboration | works perfectly | works perfectly | does not work |
 | Interface | in the device panel, a window if you want one | a web page of its own | a native window of its own |
 | Access to your system | none | none beyond what the host offers | usually that of the DAW |
 
