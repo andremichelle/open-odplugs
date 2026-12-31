@@ -6,6 +6,7 @@ import type {PluginEditorContext} from "@opendaw/studio-adapters"
 import {Cables, centerOf, Picker, Point} from "./cables"
 import {Column} from "./column"
 import {Desk} from "./desk"
+import {Dial} from "./knob"
 import {Copied, Copies, MacroCount, Module, Slot, Slots} from "./model"
 import {ModuleView} from "./module"
 import {Cell, Groups, MaxModules, Modules, ModuleSpec} from "./spec"
@@ -357,17 +358,22 @@ export const SynthkitWindow = (context: PluginEditorContext): HTMLElement => {
 
     const macros = Array.from({length: MacroCount}, (_, index) => {
         const [name, count]: ReadonlyArray<HTMLElement> = [<span/>, <b/>]
-        const button: HTMLElement = <button><i>{String(index + 1)}</i>{name}{count}</button>
+        const button: HTMLElement = <button>{name}{count}</button>
+        const parameter = context.parameters.number(`macro${index + 1}`)
+        const dial = Dial()
+        const turn = ui.parameter(<div className="turn">{dial.element}</div>, parameter, {flyout: true})
+        lifecycle.own(parameter.catchupAndSubscribe(() => dial.set(parameter.getControlledUnitValue(), parameter.anchor, 0)))
+        const element: HTMLElement = <div className="macro">{turn}{button}</div>
         button.onclick = () => desk.pick(state.picked === index ? undefined : index)
-        desk.menus.set(button, () => ui.automationEntries(context.parameters.number(`macro${index + 1}`)))
+        desk.menus.set(button, () => ui.automationEntries(parameter))
         return {
-            button, update: (): void => {
+            element, update: (): void => {
                 const moves = model.patch.links.filter(({macro}) => macro === index).length
                 const isNamed = model.patch.names[index] !== ""
                 name.textContent = model.macroName(index)
                 count.textContent = String(moves)
-                button.classList.toggle("used", moves > 0 || isNamed)
-                button.classList.toggle("picked", state.picked === index)
+                element.classList.toggle("used", moves > 0 || isNamed)
+                element.classList.toggle("picked", state.picked === index)
             }
         }
     })
@@ -480,8 +486,8 @@ export const SynthkitWindow = (context: PluginEditorContext): HTMLElement => {
         </div>,
         <div className="middle">{list}{grid}{column.element}</div>,
         <div className="macros">
-            <div><h4>Macros</h4><p>Click one to set its knobs</p></div>
-            {macros.map(({button}) => button)}
+            <div><h4>Macros</h4><p>Click a name to set its knobs</p></div>
+            {macros.map(({element}) => element)}
         </div>)
     lifecycle.ownAll(
         project.subscribeToUpdates(() => {

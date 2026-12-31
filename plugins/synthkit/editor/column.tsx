@@ -1,6 +1,5 @@
 import {createElement} from "@opendaw/lib-jsx"
 import {Exec, int, isDefined} from "@opendaw/lib-std"
-import {DefaultFactory} from "@opendaw/plugin-ui"
 import {Desk} from "./desk"
 import {Explain} from "./explain"
 import {Module, Slots} from "./model"
@@ -9,9 +8,8 @@ type Shown = { readonly key: string, readonly update: Exec }
 
 /** the column at the right: the picked macro, or what the selected module does, or what the patch says */
 export const Column = (desk: Desk, selected: () => ReadonlyArray<string>) => {
-    const {model, state, context} = desk
+    const {model, state} = desk
     const element: HTMLElement = <aside/>
-    const factory = DefaultFactory.of(context)
     const shown: { now: Shown } = {now: {key: "", update: () => {}}}
     const attempt = (text: string): HTMLElement => <div className="try"><h4>Try it</h4><p>{text}</p></div>
 
@@ -29,7 +27,6 @@ export const Column = (desk: Desk, selected: () => ReadonlyArray<string>) => {
         const empty: HTMLElement = <p>Nothing yet. Drag any knob on the grid up or down.</p>
         element.replaceChildren(
             <label>{`Name of macro ${index + 1}`}</label>, input,
-            <div className="turn">{factory.knob(context.parameters.number(`macro${index + 1}`), {label: "Now"})}</div>,
             <p>While this macro is picked, every knob shows how far the macro moves it. Drag a knob to change that.</p>,
             <h4>What it moves</h4>, list, empty,
             <h4>Good to know</h4>,
