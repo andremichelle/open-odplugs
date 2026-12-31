@@ -27,9 +27,29 @@ export namespace Shapes {
         return sampled(160, x => 0.5 + 0.5 * depth * at(x * 0.9999))
     }
 
+    /** the height of a shape at `x` */
+    export const heightAt = (shape: Shape, x: number): number => {
+        const index = shape.findIndex(([right]) => right >= x)
+        if (index <= 0) {return shape.at(index)?.[1] ?? 0}
+        const [[left, from], [right, to]] = [shape[index - 1], shape[index]]
+        return right === left ? to : from + (to - from) * (x - left) / (right - left)
+    }
+
     // each stage takes room by its length, long ones are pressed together
+    const room = (time: number): number => 0.04 + 0.26 * Math.log10(1 + time / 20) / Math.log10(501)
+
+    /** where an envelope is in its picture: `stage` is 2 in the attack, 1 while the gate is open, 0 in the release */
+    export const envelopeAt = ({values: {attack, decay, sustain, release}}: Module, level: number, stage: number): number => {
+        const [rise, fall, end] = [attack, decay, release].map(room)
+        // how far a curve has come that falls to a hundred and fiftieth of its way
+        const passed = (rest: number): number => rest <= 0 ? 1 : Math.min(1, Math.max(0, -Math.log(rest) / 5))
+        if (stage >= 2) {return rise * Math.min(1, level)}
+        // a key that goes up early leaves the envelope above its sustain
+        if (stage >= 1 || level > sustain) {return rise + fall * passed((level - sustain) / Math.max(1e-3, 1 - sustain))}
+        return 1 - end + end * passed(level / Math.max(1e-3, sustain))
+    }
+
     export const envelope = (attack: number, decay: number, sustain: number, release: number): Shape => {
-        const room = (time: number): number => 0.04 + 0.26 * Math.log10(1 + time / 20) / Math.log10(501)
         const [rise, fall, end] = [attack, decay, release].map(room)
         const curve = (from: number, to: number, start: number, length: number): Shape =>
             sampled(24, x => x).map(([x]) => [start + x * length, to + (from - to) * Math.exp(-5 * x)])

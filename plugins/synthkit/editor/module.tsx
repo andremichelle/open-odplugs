@@ -6,8 +6,11 @@ import {Macros, Module, Slot} from "./model"
 import {Shape, Shapes} from "./shapes"
 import {Cell, KnobSpec, Lengths, QuarterNote, SlotSpec, Values} from "./spec"
 
-/** what the DSP tells of a module: its picture and its first output */
-export type Live = { readonly wave: Float32Array, readonly value: number, readonly isSounding: boolean }
+/** what the DSP tells of a module: its picture and its first output, of an LFO and an envelope also where it is */
+export type Live = {
+    readonly wave: Float32Array, readonly value: number, readonly isSounding: boolean
+    readonly place: number, readonly isPlaying: boolean
+}
 export type ModuleView = ReturnType<typeof ModuleView>
 
 const HistoryLength = 96
@@ -121,6 +124,14 @@ export const ModuleView = (desk: Desk, first: Module) => {
         const last = isWave ? values.length - 1 : HistoryLength - 1
         return values.map((value, index) => [(index + last + 1 - values.length) / last, (value - bottom) / (top - bottom)])
     }
+    // the picture of an LFO has two periods, the dot runs through both
+    const turn = {phase: 0, second: false}
+    const placeOf = ({value, place, isPlaying}: Live): number => {
+        if (kind.name === "Envelope") {return Shapes.envelopeAt(current.module, value, place)}
+        turn.second = isPlaying && turn.second !== place < turn.phase
+        turn.phase = isPlaying ? place : 0
+        return (place + (turn.second ? 1 : 0)) / 2
+    }
     const draw = (live?: Live): void => {
         if (display === 0) {return}
         if (isDefined(live) && isHistory && live.isSounding) {
@@ -137,7 +148,8 @@ export const ModuleView = (desk: Desk, first: Module) => {
         graphics.clearRect(0, 0, w, h)
         graphics.fillStyle = desk.context.theme.grid(0.12)
         graphics.fillRect(0, Math.round(h / 2), w, 1)
-        const path = new Path2D(pathOf(shapeOf(live), w, h, 4))
+        const shape = shapeOf(live)
+        const path = new Path2D(pathOf(shape, w, h, 4))
         graphics.strokeStyle = color
         graphics.lineWidth = 1.5
         graphics.lineJoin = "round"
@@ -150,11 +162,12 @@ export const ModuleView = (desk: Desk, first: Module) => {
         }
         graphics.stroke(path)
         // where an envelope or an LFO is now
-        if (isDefined(live) && live.isSounding && (kind.name === "Envelope" || kind.name === "Lfo")) {
-            const level = kind.name === "Envelope" ? live.value : live.value * 0.5 + 0.5
+        if (isDefined(live) && (kind.name === "Envelope" || kind.name === "Lfo")) {
+            const x = placeOf(live)
+            if (!live.isPlaying) {return}
             graphics.fillStyle = "white"
             graphics.beginPath()
-            graphics.arc(w - 5, 4 + (1 - Math.min(1, Math.max(0, level))) * (h - 8), 2.5, 0, Math.PI * 2)
+            graphics.arc(4 + x * (w - 8), 4 + (1 - Shapes.heightAt(shape, x)) * (h - 8), 3, 0, Math.PI * 2)
             graphics.fill()
         }
     }

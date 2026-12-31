@@ -300,3 +300,31 @@ fn dirt(output: u32, kind: usize, note: f32) -> f32 {
         }
     }
 }
+
+#[test] fn an_lfo_and_an_envelope_tell_where_they_are() {
+    let mut rig = basic();
+    rig.modules[3] = {rig.add(ENVELOPE, &[(0, 100.0), (1, 100.0), (2, 0.5), (3, 100.0)]); let mut row = rig.modules.pop().unwrap(); row[0] = 103; row};
+    let lfo = rig.add(LFO, &[(1, 2.0), (5, 1.0)]);
+    rig.send();
+    rig.engine.shown = true;
+    let places = |rig: &Rig| {
+        let (mut values, mut waves) = (vec![0.0; 64 * 4], vec![0.0; 64 * opendaw_synthkit::engine::WAVE]);
+        rig.engine.show(&mut values, &mut waves);
+        [values[3 * 4 + 1], values[3 * 4 + 2], values[lfo * 4 + 1]]
+    };
+    rig.play(0.1); // the knobs glide
+    rig.engine.note_on(1, 69.0, 1.0);
+    rig.play(0.05);
+    let [stage, playing, phase] = places(&rig);
+    assert_eq!([stage, playing], [2.0, 1.0]);
+    assert!((phase - 0.1).abs() < 0.01, "{phase}");
+    rig.play(0.2);
+    let [stage, _, phase] = places(&rig);
+    assert_eq!(stage, 1.0);
+    assert!((phase - 0.5).abs() < 0.01, "{phase}");
+    rig.engine.note_off(1);
+    rig.play(0.02);
+    assert_eq!(places(&rig)[..2], [0.0, 1.0]);
+    rig.play(0.5);
+    assert_eq!(places(&rig)[1], 0.0);
+}

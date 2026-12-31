@@ -231,11 +231,23 @@ impl Engine {
     pub fn active(&self) -> usize {self.quads.iter().flat_map(|quad| &quad.lanes).filter(|lane| lane.active).count()}
 
     /// For the editor, in the order of the modules' ids: the four outputs of each in the newest voice, and its picture.
+    /// An LFO and an envelope have one output, the next two values tell where they are and whether the voice sounds.
     pub fn show(&self, values: &mut [f32], waves: &mut [f32]) {
         let (quad, lane) = (&self.quads[self.newest / LANES], self.newest % LANES);
         for (row, &module) in self.patch.rows[..self.patch.row_count].iter().enumerate() {
             for (output, signal) in quad.out[module as usize].iter().enumerate() {
                 values[row * OUTPUTS + output] = signal[CHUNK - 1].array()[lane];
+            }
+            let memory = |at: usize| quad.memory[module as usize][at].array()[lane];
+            let place = match self.patch.kinds[module as usize] as usize {
+                LFO => Some(memory(0)),
+                // 2 in the attack, 1 while the gate is open, 0 in the release
+                ENVELOPE => Some(memory(1) + if memory(2) > 0.0 {1.0} else {0.0}),
+                _ => None
+            };
+            if let Some(place) = place {
+                values[row * OUTPUTS + 1] = place;
+                values[row * OUTPUTS + 2] = if quad.lanes[lane].active {1.0} else {0.0};
             }
             waves[row * WAVE..][..WAVE].copy_from_slice(&self.waves[module as usize]);
         }

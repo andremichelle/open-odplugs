@@ -484,7 +484,8 @@ export const SynthkitWindow = (context: PluginEditorContext): HTMLElement => {
                 const row = live.rows.get(uuid)
                 if (spec.display === 0 || !isDefined(row)) {return}
                 const wave = waves.slice(row * WaveLength, (row + 1) * WaveLength)
-                draw({wave, value: live.values[row * Outputs] ?? 0, isSounding: wave.some(value => Math.abs(value) > 1e-4)})
+                const [value, place, playing] = live.values.subarray(row * Outputs, (row + 1) * Outputs)
+                draw({wave, value: value ?? 0, place: place ?? 0, isPlaying: playing > 0, isSounding: wave.some(value => Math.abs(value) > 1e-4)})
             })
         }))
     update()
