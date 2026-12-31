@@ -73,15 +73,17 @@ component
       margin-right: 8px
       padding: 0
       background: none
-      color: var(--color-gray)
+      color: var(--color-cream)
 
       > i
+        flex: none
         box-sizing: border-box
-        width: 22px
-        height: 12px
+        width: 24px
+        height: 14px
         padding: 2px
-        border-radius: 6px
-        background-color: rgba(white, 0.14)
+        border: 1px solid currentColor
+        border-radius: 7px
+        opacity: 0.5
 
         &::before
           content: ""
@@ -89,17 +91,13 @@ component
           width: 8px
           height: 8px
           border-radius: 4px
-          background-color: var(--color-gray)
-
-      &:hover, &.active
-        color: var(--color-cream)
+          background-color: currentColor
 
       &.active > i
-        background-color: var(--color-cream)
+        opacity: 1
 
         &::before
           margin-left: 10px
-          background-color: hsl(204, 14%, 9%)
 
     > div.legend
       flex: 1
@@ -297,6 +295,13 @@ component
     background-color: hsl(204, 14%, 9%)
     background-image: radial-gradient(circle, hsla(200, 14%, 50%, var(--dots)) 1px, transparent 1.2px)
     touch-action: none
+
+    &::after
+      content: ""
+      position: absolute
+      inset: 0
+      box-shadow: inset 0 0 0 1px rgba(white, 0.08), inset 0 -1px 0 1px rgba(white, 0.05), inset 0 4px 14px rgba(black, 0.6), inset 0 1px 4px rgba(black, 0.5)
+      pointer-events: none
 
     &.panning, &.panning *
       cursor: grabbing !important

@@ -335,15 +335,22 @@ export const SynthkitWindow = (context: PluginEditorContext): HTMLElement => {
     lifecycle.own(ui.tooltip(voices, () => "Notes at once. With 1 the synth is mono"))
 
     const column = Column(desk, () => Array.from(selection))
-    const columnState = {isOpen: true}
+    // a macro that is picked opens the column, what the switch says goes for both
+    const columnState: { isOpen: boolean, isOpenForMacro: boolean, picked: Optional<int> } = {isOpen: true, isOpenForMacro: true, picked: undefined}
+    const isColumnOpen = (): boolean => isDefined(state.picked) ? columnState.isOpenForMacro : columnState.isOpen
     const explain: HTMLElement = <button className="toggle"><i/>Explain</button>
     const showColumn = (): void => {
-        const isOpen = columnState.isOpen || isDefined(state.picked)
+        if (columnState.picked !== state.picked) {
+            columnState.picked = state.picked
+            columnState.isOpenForMacro = true
+        }
+        const isOpen = isColumnOpen()
         column.element.classList.toggle("hidden", !isOpen)
         explain.classList.toggle("active", isOpen)
     }
     explain.onclick = () => {
-        columnState.isOpen = !columnState.isOpen
+        const isOpen = !isColumnOpen()
+        Object.assign(columnState, {isOpen, isOpenForMacro: isOpen})
         showColumn()
     }
     percent.onclick = () => zoomTo(1, middle())
