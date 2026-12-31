@@ -205,6 +205,9 @@ A column is a [`TableColumn`](https://dev.opendaw.studio/docs/plugins/rust/abi/s
 | `TableColumn::value(key)` | the child's field `key`: an int, the bits of a float, a bool as 0 or 1 |
 | `TableColumn::sample(key)` | the sample handle of the child's `AudioFile` pointer `key`, ready for `resolve_sample` |
 | `TableColumn::target(key, target_key)` | the int field `target_key` of the box the child's pointer `key` refers to |
+| `TableColumn::target_field(key)` | the key of the field the child's pointer `key` refers to, 0 for the box itself |
+| `TableColumn::id()` | a number for the child, the same in all tables of the device for as long as it lives |
+| `TableColumn::target_id(key)` | that number of the box the child's pointer `key` refers to |
 
 A pointer column holds [`TABLE_NONE`](https://dev.opendaw.studio/docs/plugins/rust/abi/constant.TABLE_NONE.html) while the pointer is empty,
 and so does a value column whose field does not exist.
@@ -223,7 +226,12 @@ its words stay valid and unchanged until the next delivery. `Table::empty()` is 
 
 A cell outside the table panics, so loop over `rows()`. Rows are ordered by the child boxes' ids, an order without
 meaning. A device that needs an order observes the child's `index` field and sorts by it. Rows can move between
-deliveries: a sounding voice copies what it needs instead of keeping a row number.
+deliveries: a sounding voice copies what it needs instead of keeping a row number, or finds its part again by
+`TableColumn::id()`.
+
+The last three columns need a `@opendaw/plugin-kit` newer than 0.0.13. With them a table of cables is enough to wire a table
+of modules: `target_id` says which module, `target_field` which of its slots. No box needs a number field of its own.
+[Synthkit](https://github.com/andremichelle/open-odplugs/tree/main/plugins/synthkit) does it.
 
 ```rust
 use abi::{Table, TableColumn};

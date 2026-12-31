@@ -1,0 +1,239 @@
+{
+ "id": "opendaw.synthkit",
+ "key": "Synthkit",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "name": "Synthkit",
+ "icon": "Piano",
+ "brief": "Modular synth",
+ "description": "A small modular synth on a grid, for learning and play.",
+ "manual": "",
+ "license": "MIT",
+ "tags": [
+  "synth",
+  "modular"
+ ],
+ "boxType": "opendaw.synthkit:SynthkitDeviceBox",
+ "module": "opendaw_synthkit.wasm",
+ "create": {
+  "patch": {
+   "type": "refer",
+   "target": "patch",
+   "field": "owner"
+  }
+ },
+ "createBoxes": [
+  {
+   "id": "patch",
+   "box": "opendaw.synthkit:PatchBox",
+   "into": "patches"
+  },
+  {
+   "id": "keys",
+   "box": "opendaw.synthkit:KeysBox",
+   "into": "modules",
+   "values": {
+    "patch": {
+     "type": "refer",
+     "target": "patch",
+     "field": "members"
+    },
+    "x": 2,
+    "y": 7
+   }
+  },
+  {
+   "id": "out",
+   "box": "opendaw.synthkit:OutBox",
+   "into": "modules",
+   "values": {
+    "patch": {
+     "type": "refer",
+     "target": "patch",
+     "field": "members"
+    },
+    "x": 36,
+    "y": 7
+   }
+  },
+  {
+   "id": "osc",
+   "box": "opendaw.synthkit:OscillatorBox",
+   "into": "modules",
+   "values": {
+    "patch": {
+     "type": "refer",
+     "target": "patch",
+     "field": "members"
+    },
+    "x": 10,
+    "y": 2
+   }
+  },
+  {
+   "id": "env",
+   "box": "opendaw.synthkit:EnvelopeBox",
+   "into": "modules",
+   "values": {
+    "patch": {
+     "type": "refer",
+     "target": "patch",
+     "field": "members"
+    },
+    "x": 10,
+    "y": 11
+   }
+  },
+  {
+   "id": "amp",
+   "box": "opendaw.synthkit:AmpBox",
+   "into": "modules",
+   "values": {
+    "patch": {
+     "type": "refer",
+     "target": "patch",
+     "field": "members"
+    },
+    "x": 30,
+    "y": 7
+   }
+  },
+  {
+   "id": "filter",
+   "box": "opendaw.synthkit:FilterBox",
+   "into": "modules",
+   "values": {
+    "patch": {
+     "type": "refer",
+     "target": "patch",
+     "field": "members"
+    },
+    "x": 20,
+    "y": 7
+   }
+  },
+  {
+   "box": "opendaw.synthkit:ConnectionBox",
+   "into": "connections",
+   "values": {
+    "patch": {
+     "type": "refer",
+     "target": "patch",
+     "field": "members"
+    },
+    "source": {
+     "type": "refer",
+     "target": "osc",
+     "field": "saw"
+    },
+    "target": {
+     "type": "refer",
+     "target": "filter",
+     "field": "input"
+    }
+   }
+  },
+  {
+   "box": "opendaw.synthkit:ConnectionBox",
+   "into": "connections",
+   "values": {
+    "patch": {
+     "type": "refer",
+     "target": "patch",
+     "field": "members"
+    },
+    "source": {
+     "type": "refer",
+     "target": "filter",
+     "field": "output"
+    },
+    "target": {
+     "type": "refer",
+     "target": "amp",
+     "field": "input"
+    }
+   }
+  },
+  {
+   "box": "opendaw.synthkit:ConnectionBox",
+   "into": "connections",
+   "values": {
+    "patch": {
+     "type": "refer",
+     "target": "patch",
+     "field": "members"
+    },
+    "source": {
+     "type": "refer",
+     "target": "env",
+     "field": "output"
+    },
+    "target": {
+     "type": "refer",
+     "target": "filter",
+     "field": "cutoffInput"
+    }
+   }
+  },
+  {
+   "box": "opendaw.synthkit:ConnectionBox",
+   "into": "connections",
+   "values": {
+    "patch": {
+     "type": "refer",
+     "target": "patch",
+     "field": "members"
+    },
+    "source": {
+     "type": "refer",
+     "target": "env",
+     "field": "output"
+    },
+    "target": {
+     "type": "refer",
+     "target": "amp",
+     "field": "level"
+    }
+   }
+  },
+  {
+   "box": "opendaw.synthkit:ConnectionBox",
+   "into": "connections",
+   "values": {
+    "patch": {
+     "type": "refer",
+     "target": "patch",
+     "field": "members"
+    },
+    "source": {
+     "type": "refer",
+     "target": "amp",
+     "field": "output"
+    },
+    "target": {
+     "type": "refer",
+     "target": "out",
+     "field": "left"
+    }
+   }
+  }
+ ],
+ "presets": "presets.json",
+ "editor": "editor.js",
+ "shortcuts": {
+  "delete": {
+   "code": "DeleteAction",
+   "description": "Delete the selected modules"
+  },
+  "duplicate": {
+   "code": "KeyD",
+   "ctrl": true,
+   "description": "Duplicate the selected modules"
+  },
+  "select-all": {
+   "code": "KeyA",
+   "ctrl": true,
+   "description": "Select all modules"
+  }
+ }
+}

@@ -35,6 +35,8 @@ the preset menu of the device's header (the folder icon), a submenu for each gro
 | `group` | no | the submenu. The groups come in the order the file names them first, presets without one below them |
 | `author` | no | who made it. It is kept in the file and not shown yet, so credit the authors in `NOTICE.md` too |
 | `values` | yes | the values by field path, written as in `create` of [plugin.json](./04-plugin-json.md#create) |
+| `boxes` | no | the plugin's other boxes, see [Presets with boxes](#presets-with-boxes) |
+| `pointers` | no | the device's own pointers to those boxes |
 
 ## Values
 
@@ -54,9 +56,49 @@ It sets the device's own fields (keys from 10) that hold a number, a switch or a
 - the device's name, whether it is on, and its place in the project,
 - automation, modulation and MIDI control. An automated field follows its automation again as soon as the song plays,
 - pointers: a chosen sample, a sidechain, the groove,
-- the plugin's own other boxes (a list of lanes, the slots of a sampler).
+- the plugin's own other boxes (a list of lanes, the modules of a synth), unless the preset has `boxes`.
 
-So the presets of a plugin whose sound lies in samples or in other boxes cannot be shipped this way yet.
+So the presets of a plugin whose sound lies in samples cannot be shipped this way yet.
+
+## Presets with boxes
+
+A sound that is built of boxes, the modules and cables of a modular synth, brings them in `boxes`: by their uuid, each with
+its name and its fields by key, the way `BoxGraph.toJSON` writes them. A pointer is an address, the uuid and the keys of the
+field joined with `/`. A uuid that is not in the list means the device:
+
+```json
+{"name": "One Tone", "group": "Lessons", "values": {}, "boxes": {
+    "0b0e5c3a-5a52-4d6e-8f0a-000000000001": {"name": "com.example.patch:OscillatorBox",
+        "fields": {"1": "0b0e5c3a-5a52-4d6e-8f0a-000000000000/10", "2": 0, "30": 440}}
+}}
+```
+
+1. They take the place of all other boxes of the plugin, in one undo step. The device stays, with its window and its automation.
+2. Every box gets a new uuid when the preset is chosen. Pointers to boxes of the preset follow.
+3. A field that is left out takes its default. A mandatory pointer has to be there, the kit checks it.
+4. Presets the user saves hold the boxes by themselves.
+
+Nobody writes this by hand, a script does. `presets.mjs` of
+[Synthkit](https://github.com/andremichelle/open-odplugs/tree/main/plugins/synthkit) turns a short list of modules and cables into it.
+
+**Live rooms.** When two people choose a preset at the same moment, the boxes of both arrive. So that one whole preset stays
+and not a mixture or nothing, give the plugin one box for the patch and let the device point at it:
+
+- the device has a pointer, `patch`, that is not mandatory,
+- the patch box has a field that must be pointed at, `owner` with `"mandatory": true` in its `pointerRules`,
+- every other box has a mandatory pointer to the patch box.
+
+A live room keeps the same one of two pointers for everybody. The patch box nothing points at any more is deleted, and with it
+everything that belongs to it. An `exclusive` field instead is not enough: with several presets in a row, each side can delete
+the last one of the other. The preset names the target in `pointers`, by the path of the device's field:
+
+```json
+{"name": "One Tone", "group": "Lessons", "values": {}, "boxes": {...}, "pointers": {"patch": "0b0e5c3a-5a52-4d6e-8f0a-000000000002/6"}}
+```
+
+A new device gets it by `create` in [plugin.json](./04-plugin-json.md#createboxes).
+
+`boxes` and `pointers` need a `@opendaw/plugin-kit` newer than 0.0.13.
 
 ## Many presets
 

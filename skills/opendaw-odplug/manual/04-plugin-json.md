@@ -121,3 +121,22 @@ collection field of the device box the new box points into, `values` its startin
     {"box": "com.example.steps:StepBox", "into": "steps", "values": {"label": "Step 1"}}
 ]
 ```
+
+Boxes that point at each other, the modules and cables of a modular synth, get an `id`. A `refer` in a later entry names
+that `id`, or `device` for the device box, and with `field` the path of one of its fields:
+
+```json
+"createBoxes": [
+    {"id": "osc", "box": "com.example.patch:OscillatorBox", "into": "modules"},
+    {"id": "out", "box": "com.example.patch:OutBox", "into": "modules"},
+    {"box": "com.example.patch:CableBox", "into": "cables", "values": {
+        "source": {"type": "refer", "target": "osc", "field": "output"},
+        "target": {"type": "refer", "target": "out", "field": "input"}
+    }}
+]
+```
+
+The device can point at one of them too: `"create": {"patch": {"type": "refer", "target": "patch", "field": "owner"}}` with the
+`id` of an entry waits until the boxes exist.
+
+`id` and `field` need a `@opendaw/plugin-kit` newer than 0.0.13.

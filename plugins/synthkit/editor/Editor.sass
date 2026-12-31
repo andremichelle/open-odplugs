@@ -1,0 +1,41 @@
+component
+  display: grid
+  grid-template: repeat(3, 56px) / 232px repeat(3, 56px)
+  row-gap: 4px
+  column-gap: 0
+  align-items: start
+  width: max-content
+  padding: 8px
+
+  > div.preview
+    grid-row: 1 / -1
+    height: 176px
+    margin-right: 8px
+    border-radius: 2px
+    background-color: rgba(black, 0.25)
+
+    > canvas
+      display: block
+      width: 100%
+      height: 100%
+
+  > div.unused
+    opacity: 0.45
+
+  > div.open
+    display: grid
+    height: 56px
+    align-items: center
+    justify-items: center
+
+    > button
+      width: 48px
+      height: 18px
+      padding: 0
+      border: none
+      border-radius: 3px
+      background-color: rgba(white, 0.08)
+      color: var(--color-cream)
+      font: inherit
+      font-size: 9px
+      line-height: 18px

@@ -1,0 +1,2744 @@
+[
+ {
+  "type": "box",
+  "class": {
+   "name": "opendaw.synthkit:SynthkitDeviceBox",
+   "fields": {
+    "1": {
+     "type": "pointer",
+     "name": "host",
+     "pointerType": "InstrumentHost",
+     "mandatory": true
+    },
+    "2": {
+     "type": "string",
+     "name": "label"
+    },
+    "3": {
+     "type": "string",
+     "name": "icon"
+    },
+    "4": {
+     "type": "boolean",
+     "name": "enabled",
+     "value": true
+    },
+    "5": {
+     "type": "boolean",
+     "name": "minimized",
+     "value": false
+    },
+    "10": {
+     "type": "field",
+     "name": "modules",
+     "pointerRules": {
+      "accepts": [
+       "ModuleCollection"
+      ],
+      "mandatory": false
+     }
+    },
+    "11": {
+     "type": "field",
+     "name": "connections",
+     "pointerRules": {
+      "accepts": [
+       "ConnectionCollection"
+      ],
+      "mandatory": false
+     }
+    },
+    "12": {
+     "type": "field",
+     "name": "links",
+     "pointerRules": {
+      "accepts": [
+       "FxBundlerMapping"
+      ],
+      "mandatory": false
+     }
+    },
+    "13": {
+     "type": "field",
+     "name": "patches",
+     "pointerRules": {
+      "accepts": [
+       "ModuleCollection"
+      ],
+      "mandatory": false
+     }
+    },
+    "14": {
+     "type": "pointer",
+     "name": "patch",
+     "pointerType": "ModuleCollection",
+     "mandatory": false
+    },
+    "20": {
+     "type": "float32",
+     "name": "macro1",
+     "pointerRules": {
+      "accepts": [
+       "Modulation",
+       "Automation",
+       "MIDIControl",
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0,
+     "constraints": "unipolar",
+     "unit": "",
+     "parameter": {
+      "name": "Macro 1"
+     }
+    },
+    "21": {
+     "type": "float32",
+     "name": "macro2",
+     "pointerRules": {
+      "accepts": [
+       "Modulation",
+       "Automation",
+       "MIDIControl",
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0,
+     "constraints": "unipolar",
+     "unit": "",
+     "parameter": {
+      "name": "Macro 2"
+     }
+    },
+    "22": {
+     "type": "float32",
+     "name": "macro3",
+     "pointerRules": {
+      "accepts": [
+       "Modulation",
+       "Automation",
+       "MIDIControl",
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0,
+     "constraints": "unipolar",
+     "unit": "",
+     "parameter": {
+      "name": "Macro 3"
+     }
+    },
+    "23": {
+     "type": "float32",
+     "name": "macro4",
+     "pointerRules": {
+      "accepts": [
+       "Modulation",
+       "Automation",
+       "MIDIControl",
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0,
+     "constraints": "unipolar",
+     "unit": "",
+     "parameter": {
+      "name": "Macro 4"
+     }
+    },
+    "24": {
+     "type": "float32",
+     "name": "macro5",
+     "pointerRules": {
+      "accepts": [
+       "Modulation",
+       "Automation",
+       "MIDIControl",
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0,
+     "constraints": "unipolar",
+     "unit": "",
+     "parameter": {
+      "name": "Macro 5"
+     }
+    },
+    "25": {
+     "type": "float32",
+     "name": "macro6",
+     "pointerRules": {
+      "accepts": [
+       "Modulation",
+       "Automation",
+       "MIDIControl",
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0,
+     "constraints": "unipolar",
+     "unit": "",
+     "parameter": {
+      "name": "Macro 6"
+     }
+    },
+    "26": {
+     "type": "float32",
+     "name": "macro7",
+     "pointerRules": {
+      "accepts": [
+       "Modulation",
+       "Automation",
+       "MIDIControl",
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0,
+     "constraints": "unipolar",
+     "unit": "",
+     "parameter": {
+      "name": "Macro 7"
+     }
+    },
+    "27": {
+     "type": "float32",
+     "name": "macro8",
+     "pointerRules": {
+      "accepts": [
+       "Modulation",
+       "Automation",
+       "MIDIControl",
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0,
+     "constraints": "unipolar",
+     "unit": "",
+     "parameter": {
+      "name": "Macro 8"
+     }
+    }
+   }
+  },
+  "pointerRules": {
+   "accepts": [
+    "Device",
+    "Selection",
+    "MetaData",
+    "SideChain"
+   ],
+   "mandatory": false
+  },
+  "tags": {
+   "type": "device",
+   "device-type": "instrument"
+  }
+ },
+ {
+  "type": "box",
+  "class": {
+   "name": "opendaw.synthkit:PatchBox",
+   "fields": {
+    "1": {
+     "type": "pointer",
+     "name": "device",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "2": {
+     "type": "int32",
+     "name": "index",
+     "constraints": "index",
+     "unit": ""
+    },
+    "3": {
+     "type": "int32",
+     "name": "voices",
+     "value": 8,
+     "constraints": {
+      "min": 1,
+      "max": 16
+     },
+     "unit": ""
+    },
+    "4": {
+     "type": "field",
+     "name": "members",
+     "pointerRules": {
+      "accepts": [
+       "ModuleCollection"
+      ],
+      "mandatory": false
+     }
+    },
+    "5": {
+     "type": "string",
+     "name": "text"
+    },
+    "6": {
+     "type": "field",
+     "name": "owner",
+     "pointerRules": {
+      "accepts": [
+       "ModuleCollection"
+      ],
+      "mandatory": true
+     }
+    },
+    "10": {
+     "type": "string",
+     "name": "macroName1"
+    },
+    "11": {
+     "type": "string",
+     "name": "macroName2"
+    },
+    "12": {
+     "type": "string",
+     "name": "macroName3"
+    },
+    "13": {
+     "type": "string",
+     "name": "macroName4"
+    },
+    "14": {
+     "type": "string",
+     "name": "macroName5"
+    },
+    "15": {
+     "type": "string",
+     "name": "macroName6"
+    },
+    "16": {
+     "type": "string",
+     "name": "macroName7"
+    },
+    "17": {
+     "type": "string",
+     "name": "macroName8"
+    }
+   }
+  }
+ },
+ {
+  "type": "box",
+  "class": {
+   "name": "opendaw.synthkit:ConnectionBox",
+   "fields": {
+    "1": {
+     "type": "pointer",
+     "name": "device",
+     "pointerType": "ConnectionCollection",
+     "mandatory": true
+    },
+    "2": {
+     "type": "int32",
+     "name": "index",
+     "constraints": "index",
+     "unit": ""
+    },
+    "3": {
+     "type": "pointer",
+     "name": "source",
+     "pointerType": "VoltageConnection",
+     "mandatory": true
+    },
+    "4": {
+     "type": "pointer",
+     "name": "target",
+     "pointerType": "VoltageConnection",
+     "mandatory": true
+    },
+    "5": {
+     "type": "pointer",
+     "name": "patch",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    }
+   }
+  }
+ },
+ {
+  "type": "box",
+  "class": {
+   "name": "opendaw.synthkit:LinkBox",
+   "fields": {
+    "1": {
+     "type": "pointer",
+     "name": "device",
+     "pointerType": "FxBundlerMapping",
+     "mandatory": true
+    },
+    "2": {
+     "type": "int32",
+     "name": "index",
+     "constraints": "index",
+     "unit": ""
+    },
+    "3": {
+     "type": "pointer",
+     "name": "target",
+     "pointerType": "MacroMapping",
+     "mandatory": true
+    },
+    "4": {
+     "type": "int32",
+     "name": "macro",
+     "value": 0,
+     "constraints": {
+      "length": 8
+     },
+     "unit": ""
+    },
+    "5": {
+     "type": "float32",
+     "name": "amount",
+     "value": 0,
+     "constraints": "bipolar",
+     "unit": ""
+    },
+    "6": {
+     "type": "pointer",
+     "name": "patch",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    }
+   }
+  }
+ },
+ {
+  "type": "box",
+  "class": {
+   "name": "opendaw.synthkit:KeysBox",
+   "fields": {
+    "1": {
+     "type": "pointer",
+     "name": "device",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "2": {
+     "type": "int32",
+     "name": "index",
+     "constraints": "index",
+     "unit": ""
+    },
+    "3": {
+     "type": "pointer",
+     "name": "patch",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "4": {
+     "type": "int32",
+     "name": "kind",
+     "value": 0,
+     "constraints": {
+      "values": [
+       0
+      ]
+     },
+     "unit": ""
+    },
+    "5": {
+     "type": "int32",
+     "name": "x",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "6": {
+     "type": "int32",
+     "name": "y",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "20": {
+     "type": "field",
+     "name": "pitch",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "21": {
+     "type": "field",
+     "name": "gate",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "22": {
+     "type": "field",
+     "name": "velocity",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "30": {
+     "type": "boolean",
+     "name": "legato",
+     "value": false
+    }
+   }
+  },
+  "pointerRules": {
+   "accepts": [
+    "Selection"
+   ],
+   "mandatory": false
+  }
+ },
+ {
+  "type": "box",
+  "class": {
+   "name": "opendaw.synthkit:OscillatorBox",
+   "fields": {
+    "1": {
+     "type": "pointer",
+     "name": "device",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "2": {
+     "type": "int32",
+     "name": "index",
+     "constraints": "index",
+     "unit": ""
+    },
+    "3": {
+     "type": "pointer",
+     "name": "patch",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "4": {
+     "type": "int32",
+     "name": "kind",
+     "value": 1,
+     "constraints": {
+      "values": [
+       1
+      ]
+     },
+     "unit": ""
+    },
+    "5": {
+     "type": "int32",
+     "name": "x",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "6": {
+     "type": "int32",
+     "name": "y",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "10": {
+     "type": "field",
+     "name": "pitch",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "11": {
+     "type": "field",
+     "name": "fm",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "12": {
+     "type": "field",
+     "name": "width",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "13": {
+     "type": "field",
+     "name": "sync",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "20": {
+     "type": "field",
+     "name": "sine",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "21": {
+     "type": "field",
+     "name": "triangle",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "22": {
+     "type": "field",
+     "name": "saw",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "23": {
+     "type": "field",
+     "name": "pulse",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "30": {
+     "type": "int32",
+     "name": "octave",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0,
+     "constraints": {
+      "min": -4,
+      "max": 4
+     },
+     "unit": ""
+    },
+    "31": {
+     "type": "int32",
+     "name": "semi",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0,
+     "constraints": {
+      "min": -12,
+      "max": 12
+     },
+     "unit": "st"
+    },
+    "32": {
+     "type": "float32",
+     "name": "fine",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0,
+     "constraints": {
+      "min": -100,
+      "max": 100,
+      "scaling": "linear"
+     },
+     "unit": "ct"
+    },
+    "33": {
+     "type": "float32",
+     "name": "pulseWidth",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0.5,
+     "constraints": {
+      "min": 0.03,
+      "max": 0.5,
+      "scaling": "linear"
+     },
+     "unit": "%"
+    },
+    "34": {
+     "type": "float32",
+     "name": "fmAmount",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0,
+     "constraints": {
+      "min": 0,
+      "max": 1,
+      "scaling": "linear"
+     },
+     "unit": "%"
+    },
+    "35": {
+     "type": "boolean",
+     "name": "fixed",
+     "value": false
+    }
+   }
+  },
+  "pointerRules": {
+   "accepts": [
+    "Selection"
+   ],
+   "mandatory": false
+  }
+ },
+ {
+  "type": "box",
+  "class": {
+   "name": "opendaw.synthkit:SupersawBox",
+   "fields": {
+    "1": {
+     "type": "pointer",
+     "name": "device",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "2": {
+     "type": "int32",
+     "name": "index",
+     "constraints": "index",
+     "unit": ""
+    },
+    "3": {
+     "type": "pointer",
+     "name": "patch",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "4": {
+     "type": "int32",
+     "name": "kind",
+     "value": 2,
+     "constraints": {
+      "values": [
+       2
+      ]
+     },
+     "unit": ""
+    },
+    "5": {
+     "type": "int32",
+     "name": "x",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "6": {
+     "type": "int32",
+     "name": "y",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "10": {
+     "type": "field",
+     "name": "pitch",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "20": {
+     "type": "field",
+     "name": "output",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "30": {
+     "type": "float32",
+     "name": "detune",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0.3,
+     "constraints": {
+      "min": 0,
+      "max": 1,
+      "scaling": "linear"
+     },
+     "unit": "%"
+    },
+    "31": {
+     "type": "float32",
+     "name": "mix",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0.7,
+     "constraints": {
+      "min": 0,
+      "max": 1,
+      "scaling": "linear"
+     },
+     "unit": "%"
+    }
+   }
+  },
+  "pointerRules": {
+   "accepts": [
+    "Selection"
+   ],
+   "mandatory": false
+  }
+ },
+ {
+  "type": "box",
+  "class": {
+   "name": "opendaw.synthkit:NoiseBox",
+   "fields": {
+    "1": {
+     "type": "pointer",
+     "name": "device",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "2": {
+     "type": "int32",
+     "name": "index",
+     "constraints": "index",
+     "unit": ""
+    },
+    "3": {
+     "type": "pointer",
+     "name": "patch",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "4": {
+     "type": "int32",
+     "name": "kind",
+     "value": 3,
+     "constraints": {
+      "values": [
+       3
+      ]
+     },
+     "unit": ""
+    },
+    "5": {
+     "type": "int32",
+     "name": "x",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "6": {
+     "type": "int32",
+     "name": "y",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "20": {
+     "type": "field",
+     "name": "output",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "30": {
+     "type": "boolean",
+     "name": "pink",
+     "value": false
+    }
+   }
+  },
+  "pointerRules": {
+   "accepts": [
+    "Selection"
+   ],
+   "mandatory": false
+  }
+ },
+ {
+  "type": "box",
+  "class": {
+   "name": "opendaw.synthkit:EnvelopeBox",
+   "fields": {
+    "1": {
+     "type": "pointer",
+     "name": "device",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "2": {
+     "type": "int32",
+     "name": "index",
+     "constraints": "index",
+     "unit": ""
+    },
+    "3": {
+     "type": "pointer",
+     "name": "patch",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "4": {
+     "type": "int32",
+     "name": "kind",
+     "value": 4,
+     "constraints": {
+      "values": [
+       4
+      ]
+     },
+     "unit": ""
+    },
+    "5": {
+     "type": "int32",
+     "name": "x",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "6": {
+     "type": "int32",
+     "name": "y",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "10": {
+     "type": "field",
+     "name": "gate",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "20": {
+     "type": "field",
+     "name": "output",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "30": {
+     "type": "float32",
+     "name": "attack",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 4,
+     "constraints": {
+      "min": 0.5,
+      "max": 10000,
+      "scaling": "exponential"
+     },
+     "unit": "ms"
+    },
+    "31": {
+     "type": "float32",
+     "name": "decay",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 480,
+     "constraints": {
+      "min": 1,
+      "max": 20000,
+      "scaling": "exponential"
+     },
+     "unit": "ms"
+    },
+    "32": {
+     "type": "float32",
+     "name": "sustain",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0.45,
+     "constraints": {
+      "min": 0,
+      "max": 1,
+      "scaling": "linear"
+     },
+     "unit": "%"
+    },
+    "33": {
+     "type": "float32",
+     "name": "release",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 300,
+     "constraints": {
+      "min": 1,
+      "max": 20000,
+      "scaling": "exponential"
+     },
+     "unit": "ms"
+    }
+   }
+  },
+  "pointerRules": {
+   "accepts": [
+    "Selection"
+   ],
+   "mandatory": false
+  }
+ },
+ {
+  "type": "box",
+  "class": {
+   "name": "opendaw.synthkit:LfoBox",
+   "fields": {
+    "1": {
+     "type": "pointer",
+     "name": "device",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "2": {
+     "type": "int32",
+     "name": "index",
+     "constraints": "index",
+     "unit": ""
+    },
+    "3": {
+     "type": "pointer",
+     "name": "patch",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "4": {
+     "type": "int32",
+     "name": "kind",
+     "value": 5,
+     "constraints": {
+      "values": [
+       5
+      ]
+     },
+     "unit": ""
+    },
+    "5": {
+     "type": "int32",
+     "name": "x",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "6": {
+     "type": "int32",
+     "name": "y",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "10": {
+     "type": "field",
+     "name": "restart",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "20": {
+     "type": "field",
+     "name": "output",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "30": {
+     "type": "int32",
+     "name": "wave",
+     "value": 0,
+     "constraints": {
+      "length": 4
+     },
+     "unit": ""
+    },
+    "31": {
+     "type": "float32",
+     "name": "rate",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 2,
+     "constraints": {
+      "min": 0.03,
+      "max": 30,
+      "scaling": "exponential"
+     },
+     "unit": "Hz"
+    },
+    "32": {
+     "type": "int32",
+     "name": "sync",
+     "value": 0,
+     "constraints": {
+      "length": 17
+     },
+     "unit": ""
+    },
+    "33": {
+     "type": "float32",
+     "name": "phase",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0,
+     "constraints": {
+      "min": 0,
+      "max": 360,
+      "scaling": "linear"
+     },
+     "unit": "°"
+    },
+    "34": {
+     "type": "float32",
+     "name": "depth",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 1,
+     "constraints": {
+      "min": 0,
+      "max": 1,
+      "scaling": "linear"
+     },
+     "unit": "%"
+    },
+    "35": {
+     "type": "boolean",
+     "name": "keys",
+     "value": false
+    }
+   }
+  },
+  "pointerRules": {
+   "accepts": [
+    "Selection"
+   ],
+   "mandatory": false
+  }
+ },
+ {
+  "type": "box",
+  "class": {
+   "name": "opendaw.synthkit:SampleHoldBox",
+   "fields": {
+    "1": {
+     "type": "pointer",
+     "name": "device",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "2": {
+     "type": "int32",
+     "name": "index",
+     "constraints": "index",
+     "unit": ""
+    },
+    "3": {
+     "type": "pointer",
+     "name": "patch",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "4": {
+     "type": "int32",
+     "name": "kind",
+     "value": 6,
+     "constraints": {
+      "values": [
+       6
+      ]
+     },
+     "unit": ""
+    },
+    "5": {
+     "type": "int32",
+     "name": "x",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "6": {
+     "type": "int32",
+     "name": "y",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "10": {
+     "type": "field",
+     "name": "input",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "11": {
+     "type": "field",
+     "name": "clock",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "20": {
+     "type": "field",
+     "name": "output",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "30": {
+     "type": "float32",
+     "name": "rate",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 2,
+     "constraints": {
+      "min": 0.03,
+      "max": 30,
+      "scaling": "exponential"
+     },
+     "unit": "Hz"
+    },
+    "31": {
+     "type": "int32",
+     "name": "sync",
+     "value": 0,
+     "constraints": {
+      "length": 17
+     },
+     "unit": ""
+    },
+    "32": {
+     "type": "float32",
+     "name": "smooth",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0,
+     "constraints": {
+      "min": 0,
+      "max": 1,
+      "scaling": "linear"
+     },
+     "unit": "%"
+    }
+   }
+  },
+  "pointerRules": {
+   "accepts": [
+    "Selection"
+   ],
+   "mandatory": false
+  }
+ },
+ {
+  "type": "box",
+  "class": {
+   "name": "opendaw.synthkit:FilterBox",
+   "fields": {
+    "1": {
+     "type": "pointer",
+     "name": "device",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "2": {
+     "type": "int32",
+     "name": "index",
+     "constraints": "index",
+     "unit": ""
+    },
+    "3": {
+     "type": "pointer",
+     "name": "patch",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "4": {
+     "type": "int32",
+     "name": "kind",
+     "value": 7,
+     "constraints": {
+      "values": [
+       7
+      ]
+     },
+     "unit": ""
+    },
+    "5": {
+     "type": "int32",
+     "name": "x",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "6": {
+     "type": "int32",
+     "name": "y",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "10": {
+     "type": "field",
+     "name": "input",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "11": {
+     "type": "field",
+     "name": "cutoffInput",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "12": {
+     "type": "field",
+     "name": "pitch",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "20": {
+     "type": "field",
+     "name": "output",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "30": {
+     "type": "float32",
+     "name": "cutoff",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 640,
+     "constraints": {
+      "min": 20,
+      "max": 20000,
+      "scaling": "exponential"
+     },
+     "unit": "Hz"
+    },
+    "31": {
+     "type": "float32",
+     "name": "resonance",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0.2,
+     "constraints": {
+      "min": 0,
+      "max": 1,
+      "scaling": "linear"
+     },
+     "unit": "%"
+    },
+    "32": {
+     "type": "float32",
+     "name": "amount",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0.6,
+     "constraints": {
+      "min": -1,
+      "max": 1,
+      "scaling": "linear"
+     },
+     "unit": "%"
+    },
+    "33": {
+     "type": "float32",
+     "name": "keyFollow",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0,
+     "constraints": {
+      "min": 0,
+      "max": 1,
+      "scaling": "linear"
+     },
+     "unit": "%"
+    },
+    "34": {
+     "type": "int32",
+     "name": "mode",
+     "value": 0,
+     "constraints": {
+      "length": 4
+     },
+     "unit": ""
+    },
+    "35": {
+     "type": "boolean",
+     "name": "steep",
+     "value": true
+    }
+   }
+  },
+  "pointerRules": {
+   "accepts": [
+    "Selection"
+   ],
+   "mandatory": false
+  }
+ },
+ {
+  "type": "box",
+  "class": {
+   "name": "opendaw.synthkit:AmpBox",
+   "fields": {
+    "1": {
+     "type": "pointer",
+     "name": "device",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "2": {
+     "type": "int32",
+     "name": "index",
+     "constraints": "index",
+     "unit": ""
+    },
+    "3": {
+     "type": "pointer",
+     "name": "patch",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "4": {
+     "type": "int32",
+     "name": "kind",
+     "value": 8,
+     "constraints": {
+      "values": [
+       8
+      ]
+     },
+     "unit": ""
+    },
+    "5": {
+     "type": "int32",
+     "name": "x",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "6": {
+     "type": "int32",
+     "name": "y",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "10": {
+     "type": "field",
+     "name": "input",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "11": {
+     "type": "field",
+     "name": "level",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "20": {
+     "type": "field",
+     "name": "output",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "30": {
+     "type": "float32",
+     "name": "gain",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0,
+     "constraints": {
+      "min": -60,
+      "max": 12,
+      "scaling": "linear"
+     },
+     "unit": "dB"
+    }
+   }
+  },
+  "pointerRules": {
+   "accepts": [
+    "Selection"
+   ],
+   "mandatory": false
+  }
+ },
+ {
+  "type": "box",
+  "class": {
+   "name": "opendaw.synthkit:MixerBox",
+   "fields": {
+    "1": {
+     "type": "pointer",
+     "name": "device",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "2": {
+     "type": "int32",
+     "name": "index",
+     "constraints": "index",
+     "unit": ""
+    },
+    "3": {
+     "type": "pointer",
+     "name": "patch",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "4": {
+     "type": "int32",
+     "name": "kind",
+     "value": 9,
+     "constraints": {
+      "values": [
+       9
+      ]
+     },
+     "unit": ""
+    },
+    "5": {
+     "type": "int32",
+     "name": "x",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "6": {
+     "type": "int32",
+     "name": "y",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "10": {
+     "type": "field",
+     "name": "input1",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "11": {
+     "type": "field",
+     "name": "input2",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "12": {
+     "type": "field",
+     "name": "input3",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "13": {
+     "type": "field",
+     "name": "input4",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "14": {
+     "type": "field",
+     "name": "input5",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "20": {
+     "type": "field",
+     "name": "output",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "30": {
+     "type": "float32",
+     "name": "level1",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0.7,
+     "constraints": {
+      "min": 0,
+      "max": 1,
+      "scaling": "linear"
+     },
+     "unit": "%"
+    },
+    "31": {
+     "type": "float32",
+     "name": "level2",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0.7,
+     "constraints": {
+      "min": 0,
+      "max": 1,
+      "scaling": "linear"
+     },
+     "unit": "%"
+    },
+    "32": {
+     "type": "float32",
+     "name": "level3",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0.7,
+     "constraints": {
+      "min": 0,
+      "max": 1,
+      "scaling": "linear"
+     },
+     "unit": "%"
+    },
+    "33": {
+     "type": "float32",
+     "name": "level4",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0.7,
+     "constraints": {
+      "min": 0,
+      "max": 1,
+      "scaling": "linear"
+     },
+     "unit": "%"
+    },
+    "34": {
+     "type": "float32",
+     "name": "level5",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0.7,
+     "constraints": {
+      "min": 0,
+      "max": 1,
+      "scaling": "linear"
+     },
+     "unit": "%"
+    }
+   }
+  },
+  "pointerRules": {
+   "accepts": [
+    "Selection"
+   ],
+   "mandatory": false
+  }
+ },
+ {
+  "type": "box",
+  "class": {
+   "name": "opendaw.synthkit:ShaperBox",
+   "fields": {
+    "1": {
+     "type": "pointer",
+     "name": "device",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "2": {
+     "type": "int32",
+     "name": "index",
+     "constraints": "index",
+     "unit": ""
+    },
+    "3": {
+     "type": "pointer",
+     "name": "patch",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "4": {
+     "type": "int32",
+     "name": "kind",
+     "value": 10,
+     "constraints": {
+      "values": [
+       10
+      ]
+     },
+     "unit": ""
+    },
+    "5": {
+     "type": "int32",
+     "name": "x",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "6": {
+     "type": "int32",
+     "name": "y",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "10": {
+     "type": "field",
+     "name": "input",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "11": {
+     "type": "field",
+     "name": "driveInput",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "20": {
+     "type": "field",
+     "name": "output",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "30": {
+     "type": "int32",
+     "name": "shape",
+     "value": 0,
+     "constraints": {
+      "length": 3
+     },
+     "unit": ""
+    },
+    "31": {
+     "type": "float32",
+     "name": "drive",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 12,
+     "constraints": {
+      "min": 0,
+      "max": 36,
+      "scaling": "linear"
+     },
+     "unit": "dB"
+    }
+   }
+  },
+  "pointerRules": {
+   "accepts": [
+    "Selection"
+   ],
+   "mandatory": false
+  }
+ },
+ {
+  "type": "box",
+  "class": {
+   "name": "opendaw.synthkit:ValueBox",
+   "fields": {
+    "1": {
+     "type": "pointer",
+     "name": "device",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "2": {
+     "type": "int32",
+     "name": "index",
+     "constraints": "index",
+     "unit": ""
+    },
+    "3": {
+     "type": "pointer",
+     "name": "patch",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "4": {
+     "type": "int32",
+     "name": "kind",
+     "value": 11,
+     "constraints": {
+      "values": [
+       11
+      ]
+     },
+     "unit": ""
+    },
+    "5": {
+     "type": "int32",
+     "name": "x",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "6": {
+     "type": "int32",
+     "name": "y",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "20": {
+     "type": "field",
+     "name": "output",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "30": {
+     "type": "float32",
+     "name": "value",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0,
+     "constraints": {
+      "min": -128,
+      "max": 128,
+      "scaling": "linear"
+     },
+     "unit": ""
+    }
+   }
+  },
+  "pointerRules": {
+   "accepts": [
+    "Selection"
+   ],
+   "mandatory": false
+  }
+ },
+ {
+  "type": "box",
+  "class": {
+   "name": "opendaw.synthkit:AddBox",
+   "fields": {
+    "1": {
+     "type": "pointer",
+     "name": "device",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "2": {
+     "type": "int32",
+     "name": "index",
+     "constraints": "index",
+     "unit": ""
+    },
+    "3": {
+     "type": "pointer",
+     "name": "patch",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "4": {
+     "type": "int32",
+     "name": "kind",
+     "value": 12,
+     "constraints": {
+      "values": [
+       12
+      ]
+     },
+     "unit": ""
+    },
+    "5": {
+     "type": "int32",
+     "name": "x",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "6": {
+     "type": "int32",
+     "name": "y",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "10": {
+     "type": "field",
+     "name": "a",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "11": {
+     "type": "field",
+     "name": "b",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "20": {
+     "type": "field",
+     "name": "output",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    }
+   }
+  },
+  "pointerRules": {
+   "accepts": [
+    "Selection"
+   ],
+   "mandatory": false
+  }
+ },
+ {
+  "type": "box",
+  "class": {
+   "name": "opendaw.synthkit:MultiplyBox",
+   "fields": {
+    "1": {
+     "type": "pointer",
+     "name": "device",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "2": {
+     "type": "int32",
+     "name": "index",
+     "constraints": "index",
+     "unit": ""
+    },
+    "3": {
+     "type": "pointer",
+     "name": "patch",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "4": {
+     "type": "int32",
+     "name": "kind",
+     "value": 13,
+     "constraints": {
+      "values": [
+       13
+      ]
+     },
+     "unit": ""
+    },
+    "5": {
+     "type": "int32",
+     "name": "x",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "6": {
+     "type": "int32",
+     "name": "y",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "10": {
+     "type": "field",
+     "name": "a",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "11": {
+     "type": "field",
+     "name": "b",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "20": {
+     "type": "field",
+     "name": "output",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    }
+   }
+  },
+  "pointerRules": {
+   "accepts": [
+    "Selection"
+   ],
+   "mandatory": false
+  }
+ },
+ {
+  "type": "box",
+  "class": {
+   "name": "opendaw.synthkit:RangeBox",
+   "fields": {
+    "1": {
+     "type": "pointer",
+     "name": "device",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "2": {
+     "type": "int32",
+     "name": "index",
+     "constraints": "index",
+     "unit": ""
+    },
+    "3": {
+     "type": "pointer",
+     "name": "patch",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "4": {
+     "type": "int32",
+     "name": "kind",
+     "value": 14,
+     "constraints": {
+      "values": [
+       14
+      ]
+     },
+     "unit": ""
+    },
+    "5": {
+     "type": "int32",
+     "name": "x",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "6": {
+     "type": "int32",
+     "name": "y",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "10": {
+     "type": "field",
+     "name": "input",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "20": {
+     "type": "field",
+     "name": "output",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "30": {
+     "type": "float32",
+     "name": "from",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 0,
+     "constraints": {
+      "min": -128,
+      "max": 128,
+      "scaling": "linear"
+     },
+     "unit": ""
+    },
+    "31": {
+     "type": "float32",
+     "name": "to",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 1,
+     "constraints": {
+      "min": -128,
+      "max": 128,
+      "scaling": "linear"
+     },
+     "unit": ""
+    },
+    "32": {
+     "type": "boolean",
+     "name": "bipolar",
+     "value": false
+    }
+   }
+  },
+  "pointerRules": {
+   "accepts": [
+    "Selection"
+   ],
+   "mandatory": false
+  }
+ },
+ {
+  "type": "box",
+  "class": {
+   "name": "opendaw.synthkit:QuantizeBox",
+   "fields": {
+    "1": {
+     "type": "pointer",
+     "name": "device",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "2": {
+     "type": "int32",
+     "name": "index",
+     "constraints": "index",
+     "unit": ""
+    },
+    "3": {
+     "type": "pointer",
+     "name": "patch",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "4": {
+     "type": "int32",
+     "name": "kind",
+     "value": 15,
+     "constraints": {
+      "values": [
+       15
+      ]
+     },
+     "unit": ""
+    },
+    "5": {
+     "type": "int32",
+     "name": "x",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "6": {
+     "type": "int32",
+     "name": "y",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "10": {
+     "type": "field",
+     "name": "input",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "20": {
+     "type": "field",
+     "name": "output",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "30": {
+     "type": "boolean",
+     "name": "songKey",
+     "value": false
+    }
+   }
+  },
+  "pointerRules": {
+   "accepts": [
+    "Selection"
+   ],
+   "mandatory": false
+  }
+ },
+ {
+  "type": "box",
+  "class": {
+   "name": "opendaw.synthkit:CompareBox",
+   "fields": {
+    "1": {
+     "type": "pointer",
+     "name": "device",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "2": {
+     "type": "int32",
+     "name": "index",
+     "constraints": "index",
+     "unit": ""
+    },
+    "3": {
+     "type": "pointer",
+     "name": "patch",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "4": {
+     "type": "int32",
+     "name": "kind",
+     "value": 16,
+     "constraints": {
+      "values": [
+       16
+      ]
+     },
+     "unit": ""
+    },
+    "5": {
+     "type": "int32",
+     "name": "x",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "6": {
+     "type": "int32",
+     "name": "y",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "10": {
+     "type": "field",
+     "name": "a",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "11": {
+     "type": "field",
+     "name": "b",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "20": {
+     "type": "field",
+     "name": "gate",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    }
+   }
+  },
+  "pointerRules": {
+   "accepts": [
+    "Selection"
+   ],
+   "mandatory": false
+  }
+ },
+ {
+  "type": "box",
+  "class": {
+   "name": "opendaw.synthkit:GlideBox",
+   "fields": {
+    "1": {
+     "type": "pointer",
+     "name": "device",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "2": {
+     "type": "int32",
+     "name": "index",
+     "constraints": "index",
+     "unit": ""
+    },
+    "3": {
+     "type": "pointer",
+     "name": "patch",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "4": {
+     "type": "int32",
+     "name": "kind",
+     "value": 17,
+     "constraints": {
+      "values": [
+       17
+      ]
+     },
+     "unit": ""
+    },
+    "5": {
+     "type": "int32",
+     "name": "x",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "6": {
+     "type": "int32",
+     "name": "y",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "10": {
+     "type": "field",
+     "name": "input",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "20": {
+     "type": "field",
+     "name": "output",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "30": {
+     "type": "float32",
+     "name": "time",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": 120,
+     "constraints": {
+      "min": 1,
+      "max": 5000,
+      "scaling": "exponential"
+     },
+     "unit": "ms"
+    },
+    "31": {
+     "type": "boolean",
+     "name": "tied",
+     "value": false
+    }
+   }
+  },
+  "pointerRules": {
+   "accepts": [
+    "Selection"
+   ],
+   "mandatory": false
+  }
+ },
+ {
+  "type": "box",
+  "class": {
+   "name": "opendaw.synthkit:ScopeBox",
+   "fields": {
+    "1": {
+     "type": "pointer",
+     "name": "device",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "2": {
+     "type": "int32",
+     "name": "index",
+     "constraints": "index",
+     "unit": ""
+    },
+    "3": {
+     "type": "pointer",
+     "name": "patch",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "4": {
+     "type": "int32",
+     "name": "kind",
+     "value": 18,
+     "constraints": {
+      "values": [
+       18
+      ]
+     },
+     "unit": ""
+    },
+    "5": {
+     "type": "int32",
+     "name": "x",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "6": {
+     "type": "int32",
+     "name": "y",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "10": {
+     "type": "field",
+     "name": "input",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    }
+   }
+  },
+  "pointerRules": {
+   "accepts": [
+    "Selection"
+   ],
+   "mandatory": false
+  }
+ },
+ {
+  "type": "box",
+  "class": {
+   "name": "opendaw.synthkit:OutBox",
+   "fields": {
+    "1": {
+     "type": "pointer",
+     "name": "device",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "2": {
+     "type": "int32",
+     "name": "index",
+     "constraints": "index",
+     "unit": ""
+    },
+    "3": {
+     "type": "pointer",
+     "name": "patch",
+     "pointerType": "ModuleCollection",
+     "mandatory": true
+    },
+    "4": {
+     "type": "int32",
+     "name": "kind",
+     "value": 19,
+     "constraints": {
+      "values": [
+       19
+      ]
+     },
+     "unit": ""
+    },
+    "5": {
+     "type": "int32",
+     "name": "x",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "6": {
+     "type": "int32",
+     "name": "y",
+     "value": 0,
+     "constraints": "any",
+     "unit": ""
+    },
+    "10": {
+     "type": "field",
+     "name": "left",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "11": {
+     "type": "field",
+     "name": "right",
+     "pointerRules": {
+      "accepts": [
+       "VoltageConnection"
+      ],
+      "mandatory": false
+     }
+    },
+    "30": {
+     "type": "float32",
+     "name": "volume",
+     "pointerRules": {
+      "accepts": [
+       "MacroMapping"
+      ],
+      "mandatory": false
+     },
+     "value": -6,
+     "constraints": {
+      "min": -60,
+      "max": 6,
+      "scaling": "linear"
+     },
+     "unit": "dB"
+    }
+   }
+  },
+  "pointerRules": {
+   "accepts": [
+    "Selection"
+   ],
+   "mandatory": false
+  }
+ }
+]

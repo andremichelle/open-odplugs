@@ -361,6 +361,10 @@ export default (context: PluginEditorContext): HTMLElement => {
 }
 ```
 
+A window keeps its size unless the spec says `resizable: true`. `minWidth` and `minHeight` are the smallest size the user
+can give it. The content has to follow: lay it out with `width: 100%` and `height: 100%`, and draw canvases again when their
+size changes. It needs a `@opendaw/plugin-kit` newer than 0.0.13.
+
 A dialog or a window cannot open another dialog or window.
 
 `context.services.select(spec)` is a dialog choosing one of `choices`, it resolves with the chosen value or none:

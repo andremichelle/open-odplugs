@@ -147,10 +147,11 @@ More in [Sharing](skills/opendaw-odplug/manual/22-sharing.md).
 | [Oxo Synth2](plugins/oxo-synth2) | A recreation of Synth1, ported from Oxo Synth2 of Francois Chabloz. Two oscillators with FM, sync and ring modulation, five filters, two LFOs, unison, an arpeggiator, ten effects, an equalizer, a delay and a chorus, with 186 presets | MIT |
 | [Pro54](plugins/pro54) | The Pro-53 of Native Instruments, ported from Pro54 of Cmajor Software. Two oscillators with sync, poly and wheel modulation, a filter in three versions, unison, up to 32 voices, a delay with four moving taps, the 512 programs and the original's front as its window | GPL-3.0 |
 | [Surge XT](plugins/surge-xt) | The hybrid synthesizer of the Surge Synth Team with its own engine and dark skin. Two scenes, twelve oscillator types, MSEG and formula modulators, sixteen effects, with 611 presets | GPL-3.0-or-later |
+| [Synthkit](plugins/synthkit) | Build a polyphonic synthesizer from blocks and cables, made for learning. Twenty blocks on a grid in a window that can be resized, eight macros, a preview in the device panel, and 37 presets, eight of them lessons | MIT |
 
 ## License
 
-The site, the scripts, Tremolo, Coopiano, ProTracker, Xenon, Radar and Oxo Synth2 are MIT ([LICENSE](LICENSE)). Ro Mono 303 and Ro Mono 101
+The site, the scripts, Tremolo, Coopiano, ProTracker, Xenon, Radar, Oxo Synth2 and Synthkit are MIT ([LICENSE](LICENSE)). Ro Mono 303 and Ro Mono 101
 are AGPL-3.0 ([LICENSE](plugins/ro-mono-303/LICENSE)), Helm, OB-Xf, Six Sines, Odin 2 and Surge XT are GPL-3.0-or-later
 ([LICENSE](plugins/helm/LICENSE)). The files in [`site/vendor`](site/vendor) and the
 manual with its skill in [`skills`](skills) come from openDAW and are LGPL-3.0-or-later. The site runs on the [openDAW SDK](https://www.npmjs.com/package/@opendaw/studio-sdk), whose
