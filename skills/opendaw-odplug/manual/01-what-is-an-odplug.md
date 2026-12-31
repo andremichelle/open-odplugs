@@ -37,8 +37,9 @@ This is what makes an odPlug feel native:
 openDAW also hosts WebCLAP plugins, a format meant to run in many hosts. A WebCLAP runs in a WebAssembly instance of
 its own, so its audio is copied in and out of its memory every block. CLAP knows nothing of the project key, the
 chord track or grooves, so a WebCLAP cannot follow them. It keeps its state as one block of data of its own, which
-scripts cannot read by name. Choose WebCLAP when one plugin should run everywhere. Choose odPlug when it should be
-part of openDAW: stored in the project, drawn in the device panel and connected to everything above.
+scripts cannot read by name. So far only openDAW runs odPlugs, but nothing ties them to it: any host can write a
+bridge. Choose WebCLAP when one build should run in several hosts today. Choose odPlug when it should be part of
+openDAW: stored in the project, drawn in the device panel and connected to everything above.
 
 ## The parts
 
