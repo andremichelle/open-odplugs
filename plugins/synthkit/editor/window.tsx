@@ -176,7 +176,7 @@ export const SynthkitWindow = (context: PluginEditorContext): HTMLElement => {
     }
     const startMarquee = (event: PointerEvent): void => {
         const start = toWorld(event)
-        const kept = event.shiftKey ? Array.from(selection) : []
+        const kept = Array.from(selection)
         const update = (event: PointerEvent, isEnd: boolean): void => {
             const now = toWorld(event)
             const [x0, x1, y0, y1] = [Math.min(start.x, now.x), Math.max(start.x, now.x), Math.min(start.y, now.y), Math.max(start.y, now.y)]
@@ -192,10 +192,17 @@ export const SynthkitWindow = (context: PluginEditorContext): HTMLElement => {
     }
     const startPanning = (event: PointerEvent): void => {
         const start = {x: view.x - event.clientX, y: view.y - event.clientY}
-        follow(event, ({clientX, clientY}) => {
-            view.x = start.x + clientX
-            view.y = start.y + clientY
-            place()
+        const drag = {isMoving: false}
+        follow(event, ({clientX, clientY}, isEnd) => {
+            drag.isMoving ||= Math.hypot(clientX - event.clientX, clientY - event.clientY) >= 3
+            grid.classList.toggle("panning", drag.isMoving && !isEnd)
+            if (drag.isMoving) {
+                view.x = start.x + clientX
+                view.y = start.y + clientY
+                place()
+            } else if (isEnd && event.button === 0) {
+                select([])
+            }
         }, undefined)
     }
     grid.addEventListener("pointerdown", event => {
@@ -207,7 +214,8 @@ export const SynthkitWindow = (context: PluginEditorContext): HTMLElement => {
         picker.hide()
         const uuid = event.target.closest<HTMLElement>("section.module")?.dataset.uuid
         if (isDefined(uuid)) {return startMoving(uuid, event)}
-        startMarquee(event)
+        // the empty board: a drag moves it, with Shift it selects, a click selects nothing
+        if (event.shiftKey) {startMarquee(event)} else {startPanning(event)}
     })
     grid.addEventListener("wheel", event => {
         event.preventDefault()

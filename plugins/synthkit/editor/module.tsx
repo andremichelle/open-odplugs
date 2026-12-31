@@ -63,6 +63,12 @@ export const ModuleView = (desk: Desk, first: Module) => {
                 if (typeof tag !== "string") {label.textContent = tag.names[values[tag.field]]}
             })
         }
+        if (isDefined(slot.alone)) {
+            const label: HTMLElement = <b>{slot.alone}</b>
+            row.append(label)
+            updates.push(() => label.classList.toggle("hidden",
+                !inputs.every(({name}) => (model.cablesAt({module: uuid, name, isInput: true}).length > 0) === (name === slot.name))))
+        }
         updates.push(() => dot.classList.toggle("wired", model.cablesAt(place).length > 0))
         at(row, 1 + index)
     }

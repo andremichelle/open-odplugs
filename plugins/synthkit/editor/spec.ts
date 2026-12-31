@@ -7,6 +7,8 @@ export type SlotSpec = {
     /** what the slot takes while it has no cable, `field` is a switch between two of them */
     readonly tag?: string | { readonly field: string, readonly names: readonly [string, string] }
     readonly wave?: int
+    /** shown while this is the only input with a cable */
+    readonly alone?: string
 }
 export type KnobSpec = { readonly field: string, readonly label: string, readonly names?: ReadonlyArray<string> }
 export type ChoiceSpec = { readonly field: string, readonly names: ReadonlyArray<string> }
@@ -130,7 +132,7 @@ export const Modules: ReadonlyArray<ModuleSpec> = [
     spec("Scope", {title: "Scope", signal: "sound", group: "Tools", width: 8, display: 4, inputs: [slot("input", "In", "sound")]}),
     spec("Out", {
         title: "Out", signal: "sound", group: "", width: 5,
-        inputs: [slot("left", "Left", "sound"), slot("right", "Right", "sound", "Left")], knobs: [[knob("volume", "Volume")]]
+        inputs: [{...slot("left", "Left", "sound"), alone: "Mono"}, slot("right", "Right", "sound")], knobs: [[knob("volume", "Volume")]]
     })
 ]
 
