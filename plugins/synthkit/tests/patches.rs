@@ -287,3 +287,16 @@ fn dirt(output: u32, kind: usize, note: f32) -> f32 {
     println!("{} modules, 16 voices: {:.1} % of real time, peak {}", rig.modules.len(), share * 100.0, peak(&sound));
     assert!(share < 0.5);
 }
+
+#[test] fn every_octave_and_semitone_tunes_the_oscillator() {
+    for (knob, steps, span) in [(0, 12.0, 4), (1, 1.0, 12)] {
+        for value in -span..=span {
+            let mut rig = basic();
+            rig.modules[2][2 + knob] = value as u32;
+            rig.send();
+            rig.engine.note_on(1, 69.0, 1.0);
+            let (found, wanted) = (hertz(&rig.play(1.0)[4800..]), 440.0 * (value as f32 * steps / 12.0).exp2());
+            assert!((found / wanted - 1.0).abs() < 0.002, "knob {knob} at {value}: {found} Hz, not {wanted}");
+        }
+    }
+}

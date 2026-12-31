@@ -106,7 +106,8 @@ impl Patch {
             for knob in 0..KNOBS {
                 let spec = &SPEC[kind][knob];
                 let word = table.word(row, 2 + knob);
-                let value = if word == TABLE_NONE {spec.value} else {
+                // an int of -1 has the bits of `TABLE_NONE`
+                let value = if word == TABLE_NONE && spec.scale != Scale::Whole {spec.value} else {
                     match spec.scale {
                         Scale::Linear | Scale::Exponential => f32::from_bits(word),
                         Scale::Whole | Scale::Choice => word as i32 as f32
