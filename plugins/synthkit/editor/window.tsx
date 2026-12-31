@@ -486,7 +486,7 @@ export const SynthkitWindow = (context: PluginEditorContext): HTMLElement => {
         </div>,
         <div className="middle">{list}{grid}{column.element}</div>,
         <div className="macros">
-            <div><h4>Macros</h4><p>Click a name to set its knobs</p></div>
+            <div><h4>Macros</h4><p>Click a name to set its targets</p></div>
             {macros.map(({element}) => element)}
         </div>)
     lifecycle.ownAll(
