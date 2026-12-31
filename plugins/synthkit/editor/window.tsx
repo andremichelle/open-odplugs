@@ -38,9 +38,12 @@ export const SynthkitWindow = (context: PluginEditorContext): HTMLElement => {
         const {left, top} = grid.getBoundingClientRect()
         return {x: (clientX - left - view.x) / state.zoom, y: (clientY - top - view.y) / state.zoom}
     }
-    const percent: HTMLElement = <button/>
+    const percent: HTMLElement = <button className="trigger"/>
     const place = (): void => {
         world.style.transform = `translate(${view.x}px, ${view.y}px) scale(${state.zoom})`
+        world.style.setProperty("--zoom", String(state.zoom))
+        // from afar the dots stand close together
+        grid.style.setProperty("--dots", String(0.4 * Math.min(1, Math.max(0.1, (state.zoom - 0.3) / 0.7))))
         const step = Cell * state.zoom
         grid.style.backgroundSize = `${step}px ${step}px`
         grid.style.backgroundPosition = `${view.x - step / 2}px ${view.y - step / 2}px`
@@ -325,7 +328,7 @@ export const SynthkitWindow = (context: PluginEditorContext): HTMLElement => {
 
     const column = Column(desk, () => Array.from(selection))
     const columnState = {isOpen: true}
-    const explain: HTMLElement = <button>Explain</button>
+    const explain: HTMLElement = <button className="toggle"><i/>Explain</button>
     const showColumn = (): void => {
         const isOpen = columnState.isOpen || isDefined(state.picked)
         column.element.classList.toggle("hidden", !isOpen)
@@ -458,7 +461,7 @@ export const SynthkitWindow = (context: PluginEditorContext): HTMLElement => {
                 mark.style.backgroundColor = colorOf(signal)
                 return <span>{mark}{`${signal.charAt(0).toUpperCase()}${signal.substring(1)}`}</span>
             })}</div>
-            {explain}<button onclick={fit}>Fit</button>{percent}
+            {explain}<button className="trigger" onclick={fit}>Fit</button>{percent}
         </div>,
         <div className="middle">{list}{grid}{column.element}</div>,
         <div className="macros">

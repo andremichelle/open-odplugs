@@ -202,12 +202,9 @@ export const Picker = (desk: Desk, {root, grid, layer, cables, toWorld, slotElem
         if (!isDefined(center)) {return}
         hide()
         state.subject = slot
-        // by the direction a cable leaves, so the pills do not cross
-        const angleOf = (cable: Cable): number => {
-            const other = centerOf(desk, otherOf(cable, slot)) ?? center
-            return Math.abs(Math.atan2(other.y - center.y, other.x - center.x) - Math.PI * 0.5)
-        }
-        const own = model.cablesAt(slot).slice().sort((a, b) => angleOf(b) - angleOf(a))
+        // from top to bottom as the slots at the other ends
+        const own = model.cablesAt(slot).map(cable => ({cable, end: centerOf(desk, otherOf(cable, slot)) ?? center}))
+            .sort((a, b) => a.end.y - b.end.y || a.end.x - b.end.x).map(({cable}) => cable)
         all.classList.toggle("hidden", own.length < 2)
         pills.classList.toggle("hidden", own.length === 0)
         pills.replaceChildren(...own.map(pillOf))

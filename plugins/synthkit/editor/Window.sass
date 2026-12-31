@@ -54,6 +54,53 @@ component
     > div.number
       width: 32px
 
+    > button.trigger
+      box-sizing: border-box
+      width: 52px
+      padding: 0
+      text-align: center
+
+      &:hover
+        background-color: rgba(white, 0.12)
+
+      &:active
+        background-color: rgba(white, 0.24)
+
+    > button.toggle
+      display: flex
+      align-items: center
+      gap: 7px
+      margin-right: 8px
+      padding: 0
+      background: none
+      color: var(--color-gray)
+
+      > i
+        box-sizing: border-box
+        width: 22px
+        height: 12px
+        padding: 2px
+        border-radius: 6px
+        background-color: rgba(white, 0.14)
+
+        &::before
+          content: ""
+          display: block
+          width: 8px
+          height: 8px
+          border-radius: 4px
+          background-color: var(--color-gray)
+
+      &:hover, &.active
+        color: var(--color-cream)
+
+      &.active > i
+        background-color: var(--color-cream)
+
+        &::before
+          margin-left: 10px
+          background-color: hsl(204, 14%, 9%)
+
     > div.legend
       flex: 1
       display: flex
@@ -248,13 +295,13 @@ component
     contain: strict
     height: 100%
     background-color: hsl(204, 14%, 9%)
-    background-image: radial-gradient(circle, hsla(200, 14%, 50%, 0.4) 1px, transparent 1.2px)
+    background-image: radial-gradient(circle, hsla(200, 14%, 50%, var(--dots)) 1px, transparent 1.2px)
     touch-action: none
 
     > div.marquee
       position: absolute
-      border: 1px solid rgba(white, 0.3)
-      background-color: rgba(white, 0.04)
+      border: 1px solid var(--color-cream)
+      background-color: rgba(white, 0.06)
       pointer-events: none
 
     > div.bubble
@@ -336,7 +383,7 @@ component
     touch-action: none
 
     &.selected
-      box-shadow: 0 0 0 1px var(--color-cream), 0 6px 16px rgba(black, 0.35)
+      box-shadow: 0 0 0 calc(0.5px / var(--zoom)) var(--color-cream), 0 6px 16px rgba(black, 0.35)
 
     > header
       height: 24px
