@@ -55,12 +55,10 @@ const wiresOf = chains => chains.flatMap(chain => {
     const [from, ...to] = chain.split(" > ")
     return to.map(target => [...from.split("."), ...target.split(".")])
 })
-const patch = (name, group, voices, modules, chains, {links = [], names = {}, macros = {}, down = {}, text} = {}) => {
+const patch = (name, group, voices, modules, chains, {links = [], names = {}, macros = {}, text} = {}) => {
     const cables = wiresOf(chains)
     const all = {keys: ["Keys"], out: ["Out"], ...modules}
     const places = layout(Object.fromEntries(Object.entries(all).map(([label, [kind]]) => [label, kind])), cables)
-    // a module that a cable would cross goes down some rows
-    Object.entries(down).forEach(([label, rows]) => places[label].y += rows)
     const uuid = what => {
         const h = createHash("sha256").update(`${name}/${what}`).digest("hex")
         return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${h.slice(17, 20)}-${h.slice(20, 32)}`
@@ -215,19 +213,6 @@ const classics = [
         "env.output > mod.input1 > amp.level", "mod.output > filter.cutoffInput", "mix.output > filter.input", "filter.output > amp.input", ...tail],
         {links: [[1, "filter.cutoff", 0.5], [2, "filter.resonance", 0.45], [3, "mod.level2", 0.6], [4, "env.decay", 0.3], [8, "bender.value", 12 / 256]],
             names: {1: "Cutoff", 2: "Reso", 3: "Wobble", 4: "Longer", 8: "Bend"}}),
-    // measured against the circuit of Ro Mono 303: its five knobs from 0 to 10 are the macros from 0 to 100%
-    patch("TB-303", "Classics", 1, {
-        keys: ["Keys", {legato: true}], glide: ["Glide", {time: 101, tied: true}], osc: ["Oscillator", {pulseWidth: 0.477}], wave: ["Mixer", {level1: 1, level2: 0}],
-        thin: ["Filter", {mode: 2, steep: false, cutoff: 89, resonance: 0, amount: 0}], filter: ["Filter", {cutoff: 245, resonance: 0.185, amount: 0}],
-        env: ["Envelope", {attack: 1.5, decay: 473, sustain: 0, release: 60}], loud: ["Envelope", {attack: 3, decay: 12300, sustain: 0, release: 6}],
-        hard: ["Value", {value: 0.78}], accented: ["Compare"], accent: ["Envelope", {attack: 7.9, decay: 338, sustain: 0, release: 60}],
-        sweep: ["Mixer", {level1: 1, level2: 0}], level: ["Mixer", {level1: 0.26, level2: 0}], amp: ["Amp", {gain: 4}], drive: ["Shaper", {drive: 0}]
-    }, ["keys.pitch > glide.input", "glide.output > osc.pitch", "osc.saw > wave.input1", "osc.pulse > wave.input2", "wave.output > thin.input", "thin.output > filter.input",
-        "keys.velocity > accented.a", "hard.output > accented.b", "accented.gate > accent.gate", "env.output > sweep.input1", "accent.output > sweep.input2 > level.input2", "loud.output > level.input1",
-        "sweep.output > filter.cutoffInput", "filter.output > amp.input", "level.output > amp.level", "amp.output > drive.input", "drive.output > out.left"], {
-        links: [[1, "filter.cutoff", 0.283], [2, "filter.resonance", 0.784], [3, "filter.amount", 0.388], [3, "filter.cutoff", -0.111], [4, "env.decay", 0.25], [5, "sweep.level2", 0.393], [5, "level.level2", 0.666],
-            [6, "wave.level1", -1], [6, "wave.level2", 0.483], [7, "drive.drive", 0.6]],
-        names: {1: "Cutoff", 2: "Reso", 3: "Env Mod", 4: "Decay", 5: "Accent", 6: "Square", 7: "Dirt"}, macros: {1: 0.4, 2: 0.75, 3: 0.6, 4: 0.4, 5: 0.6}, down: {loud: 3}}),
     patch("Minimoog", "Classics", 1, {
         glide: ["Glide", {time: 80}], a: ["Oscillator", {octave: -1}], b: ["Oscillator", {octave: -1, fine: 7}], c: ["Oscillator", {octave: -2, fine: -5}], noise: ["Noise", {pink: true}],
         mix: ["Mixer", {level4: 0.03, level5: 0.2}], filter: ["Filter", {cutoff: 350, resonance: 0.25, amount: 0.5, keyFollow: 0.33}], env: ["Envelope", {attack: 5, decay: 700, sustain: 0.2}],
