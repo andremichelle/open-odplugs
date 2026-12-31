@@ -1,4 +1,4 @@
-// ../../openDAW/packages/studio/icons/src/IconLibrary.tsx
+// ../../../../../../private/tmp/claude-501/s/444471830809/scratchpad/dry/openDAW/packages/studio/icons/src/IconLibrary.tsx
 import { createElement } from "@opendaw/lib-jsx";
 import { IconSymbol } from "@opendaw/studio-enums";
 var IconLibrary = () => /* @__PURE__ */ createElement("symbol", { width: "0", height: "0", display: "none" }, /* @__PURE__ */ createElement("defs", null, /* @__PURE__ */ createElement(

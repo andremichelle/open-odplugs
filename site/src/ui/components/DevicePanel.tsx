@@ -9,8 +9,10 @@ import {
 } from "@opendaw/lib-std"
 import {createElement} from "@opendaw/lib-jsx"
 import {AnimationFrame, Dragging, Events, Html, Shortcut} from "@opendaw/lib-dom"
-import {Address, applyUpdateTasks, Box, PointerField, PrimitiveField, PrimitiveType, SchemaRegistry, UpdateTasks, Vertex} from "@opendaw/lib-box"
-import {AudioFileBoxAdapter, Grooves, NoteStreamReceiver, PluginDevices} from "@opendaw/studio-adapters"
+import {
+    Address, applyUpdateTasks, Box, BoxSchema, PointerField, PointerTypes, PrimitiveField, PrimitiveType, SchemaRegistry, UpdateTasks, Vertex
+} from "@opendaw/lib-box"
+import {AudioFileBoxAdapter, Grooves, NoteStreamReceiver, PluginBoxNames, PluginDevices} from "@opendaw/studio-adapters"
 import {AudioFileBox} from "@opendaw/studio-boxes"
 import {Pointers} from "@opendaw/studio-enums"
 import {WasmWorker} from "@opendaw/lib-wasm-worker"
@@ -125,6 +127,14 @@ export const DevicePanel = ({
     }
     const editorUrl = plugin.url(manifest.editor)
     const ownTypes = (manifest.boxes ?? []).map(({class: {name}}) => name)
+    // a plugin's code knows its box types without the build, the names change on the way to its frame and back
+    const {plainOf} = PluginBoxNames
+    const departing = (tasks: FrameTasks): FrameTasks =>
+        tasks.map(task => task.type === "new" ? {...task, name: plainOf(task.name)} : task)
+    const arriving = (tasks: FrameTasks): FrameTasks => tasks.map(task => task.type === "new"
+        ? {...task, name: ownTypes.find(type => plainOf(type) === task.name) ?? task.name} : task)
+    const plainSchema = (schema: BoxSchema<PointerTypes>): BoxSchema<PointerTypes> =>
+        ({...schema, class: {...schema.class, name: plainOf(schema.class.name)}})
     const parameters = session.parameters()
     const keyOf = ({field: {address: {fieldKeys}}}: typeof parameters[number]): string => FrameProtocol.keyOf(fieldKeys)
     const frame: HTMLIFrameElement = <iframe sandbox="allow-scripts" title={`${manifest.name} editor`}/>
@@ -182,7 +192,8 @@ export const DevicePanel = ({
         touched.clear()
         if (tasks.length > 0) {send({type: "updates", tasks})}
     }
-    const transaction = ({tasks, mark, releases}: Message<"transaction">): void => {
+    const transaction = ({tasks: sent, mark, releases}: Message<"transaction">): void => {
+        const tasks = arriving(sent)
         const added = tasks.flatMap(task => task.type === "new" && ownTypes.includes(task.name) ? [task.uuid] : [])
         const allowed = tasks.every(task => {
             const uuid = task.type === "new" || task.type === "delete" ? task.uuid : task.address[0]
@@ -626,16 +637,16 @@ export const DevicePanel = ({
                     Arrays.clear(updates)
                     // a pointer that changes finds its file in the frame
                     sendAudioFiles()
-                    if (tasks.length > 0) {send({type: "updates", tasks})}
+                    if (tasks.length > 0) {send({type: "updates", tasks: departing(tasks)})}
                 }
             }))
         const ordered = [device, ...Array.from(state.members).filter(member => member !== device)]
         target.postMessage("connect", "*", [channel.port2])
         send({
-            type: "init", editor, ownTypes, device: device.address.uuid,
-            schemas: [device.schema, ...ownTypes.map(name => SchemaRegistry.find(name).unwrap(`${name} is not registered`))],
+            type: "init", editor, ownTypes: ownTypes.map(plainOf), device: device.address.uuid,
+            schemas: [device.schema, ...ownTypes.map(name => SchemaRegistry.find(name).unwrap(`${name} is not registered`))].map(plainSchema),
             tasks: ordered.map(member => ({
-                type: "new", name: member.name, uuid: member.address.uuid, buffer: member.toArrayBuffer()
+                type: "new", name: plainOf(member.name), uuid: member.address.uuid, buffer: member.toArrayBuffer()
             })),
             controlled: parameters.map(parameter => ({key: keyOf(parameter), value: parameter.getControlledUnitValue()})),
             sources: parameters.map(parameter => ({key: keyOf(parameter), sources: []})),
