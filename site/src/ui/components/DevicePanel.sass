@@ -26,8 +26,6 @@ component
       border: none
       cursor: pointer
 
-    > div + button
-      margin-left: 0
 
   // a window of the plugin, moved by its title
   &.window
@@ -38,7 +36,22 @@ component
 
     > .titlebar
       flex: none
+      display: grid
+      grid-template-columns: 1fr auto 1fr
       cursor: move
+
+      > div
+        margin: 0
+
+        > .name
+          width: 11em
+          text-align: right
+          overflow: hidden
+          text-overflow: ellipsis
+
+      > .close
+        grid-column: 3
+        justify-self: end
 
     > .viewport
       overflow-y: auto
