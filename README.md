@@ -14,6 +14,53 @@ inside openDAW's audio engine, the panel is written in TypeScript. This reposito
 file on the [openDAW Community](https://opendaw.community). The site lists every odPlug shared there and is online at
 [odplugs.opendaw.studio](https://odplugs.opendaw.studio). Your own builds show up only in the site on your computer.
 
+## Why odPlug
+
+openDAW runs in the browser, where VST and CLAP plugins cannot run: they are native programs. Its own devices are
+WebAssembly modules that are loaded into the audio engine. odPlug is that format, opened to everyone, so your plugin is
+built, loaded and drawn like the devices that ship with openDAW.
+
+- **Part of the engine.** The DSP shares the engine's memory and is called directly: no bridge, no copies of the audio,
+  no extra latency.
+- **The project owns the state.** You declare the values in a schema. Saving, undo, copy and paste and presets then work
+  without code of yours.
+- **Every parameter is connected.** openDAW does automation, modulation and MIDI learn, sample accurate. Scripts reach
+  every value by its name.
+- **It knows the music.** The DSP can read the tempo, bar, key and chords, and follow the project's grooves.
+- **At home in the device panel.** The panel uses the same knobs and displays as the stock devices. A bigger window is
+  optional.
+- **Nothing to install on the system.** One file runs wherever openDAW runs. Its panel and scripts are sandboxed, without
+  access to the internet or to other projects.
+
+### Compared with WebCLAP and CLAP/VST
+
+[WebCLAP](https://github.com/WebCLAP) is CLAP compiled to WebAssembly. openDAW hosts it too.
+
+| | odPlug | WebCLAP | CLAP / VST3 |
+|---|---|---|---|
+| Runs in | openDAW today, any other host can write a bridge | openDAW and other WebCLAP hosts, native DAWs through [wclap-bridge](https://github.com/WebCLAP/wclap-bridge) | native DAWs, not in the browser |
+| Builds | one file for every system | one file for every system | one per operating system, often per processor too |
+| Written in | Rust, which can link C++, the panel in TypeScript | mostly C++, any language that compiles to a WebAssembly CLAP | mostly C++, any language that compiles to a native library |
+| Memory | shared with openDAW's engine | its own, openDAW copies the audio in and out every block | the host's process, or one of its own if the host separates plugins |
+| State | named fields in the project | a block of data only the plugin understands | a block of data only the plugin understands |
+| Upgrading old projects | new fields need nothing, an optional migration does the rest | the plugin reads its old data | the plugin reads its old data |
+| Modulation by the host | done by openDAW, the DSP gets the result | part of CLAP, the plugin applies it | part of CLAP, not of VST3 |
+| Key, chords and grooves of an openDAW project | yes | no | no |
+| Interface | in the device panel, a window if you want one | a web page of its own | a native window of its own |
+| Access to your system | none | none beyond what the host offers | usually that of the DAW |
+
+So far only openDAW runs odPlugs, but nothing ties them to it: any host can write a bridge. The DSP follows a few rules:
+128 frames per call and no heap on the audio thread. An existing plugin has to be [ported](skills/opendaw-odplug/manual/20-porting.md): its DSP rewritten in
+Rust or, as in [Surge XT](plugins/surge-xt), its C++ engine linked in, and its panel made anew. A CLAP can often be compiled
+to a WebCLAP with much of its code unchanged.
+
+- **Choose odPlug** when the plugin should be part of openDAW.
+- **Choose WebCLAP** when one build should run in several hosts today, or when you have a CLAP already.
+- **Choose CLAP or VST3** when it is for native DAWs and needs their full speed or access to the system.
+
+If you know CLAP or VST3, [this chapter](skills/opendaw-odplug/manual/02-for-vst-and-clap-developers.md) maps their
+concepts to odPlug.
+
 ## Requirements
 
 1. Node 22 or newer.
